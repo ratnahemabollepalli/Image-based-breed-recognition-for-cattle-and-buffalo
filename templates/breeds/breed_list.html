@@ -1,0 +1,68 @@
+{% extends 'partials/base_user.html' %}
+
+{% block content %}
+<div class="bg-gradient-to-r from-[#14B8A6] to-[#0F9D58] -mx-6 -mt-6 p-8 mb-8 text-white rounded-b-[2rem] shadow-lg">
+    <div class="flex items-center gap-4 mb-2">
+        <a href="{% url 'portal:user_dashboard' %}" class="hover:opacity-80"><i class="fa-solid fa-arrow-left"></i></a>
+        <h1 class="text-2xl font-bold">Breed Information</h1>
+    </div>
+    <p class="opacity-90 text-sm">Learn about Indian cattle & buffalo breeds</p>
+</div>
+
+<form method="GET" class="mb-8">
+    <div class="relative group">
+        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#14B8A6] transition-colors"></i>
+        <input type="text" name="search" value="{{ query }}" placeholder="Search breed or location..." 
+               class="w-full pl-12 pr-4 py-4 bg-white border border-gray-200 rounded-xl shadow-soft focus:border-[#14B8A6] outline-none transition-all">
+    </div>
+
+    <div class="flex gap-4 mt-6 overflow-x-auto pb-2">
+        <a href="?category=All" class="px-6 py-2 rounded-full text-xs font-bold uppercase tracking-widest transition-all {% if category_filter == 'All' %}bg-[#14B8A6] text-white shadow-md{% else %}bg-white text-gray-500 border border-gray-100{% endif %}">
+            All ({{ total_count }})
+        </a>
+        <a href="?category=Cattle" class="px-6 py-2 rounded-full text-xs font-bold uppercase tracking-widest transition-all {% if category_filter == 'Cattle' %}bg-[#14B8A6] text-white shadow-md{% else %}bg-white text-gray-500 border border-gray-100{% endif %}">
+            Cattle
+        </a>
+        <a href="?category=Buffalo" class="px-6 py-2 rounded-full text-xs font-bold uppercase tracking-widest transition-all {% if category_filter == 'Buffalo' %}bg-[#14B8A6] text-white shadow-md{% else %}bg-white text-gray-500 border border-gray-100{% endif %}">
+            Buffalo
+        </a>
+    </div>
+</form>
+
+<div class="grid grid-cols-1 gap-6">
+    {% for breed in breeds %}
+    <a href="{% url 'breeds:breed_detail' breed.pk %}" class="group bg-white p-4 rounded-agri shadow-soft border border-gray-100 flex gap-6 hover:shadow-xl transition-all">
+        <div class="w-32 h-32 flex-shrink-0 overflow-hidden rounded-lg bg-gray-50">
+            {% if breed.thumbnail %}
+                <img src="{{ breed.thumbnail.url }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            {% else %}
+                <i class="fa-solid fa-cow text-gray-200 text-4xl flex items-center justify-center h-full"></i>
+            {% endif %}
+        </div>
+        <div class="flex-grow py-2 relative">
+            <div class="flex justify-between items-start">
+                <div>
+                    <span class="inline-block bg-teal-50 text-[#14B8A6] text-[9px] font-black uppercase px-2 py-0.5 rounded-md mb-1">{{ breed.category }}</span>
+                    <h3 class="text-xl font-bold text-gray-900">{{ breed.name }}</h3>
+                </div>
+                <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-[#14B8A6] transition-colors"></i>
+            </div>
+            <p class="text-xs text-gray-500 mt-2 line-clamp-2">{{ breed.description }}</p>
+            <div class="flex gap-6 mt-4">
+                <div class="flex items-center gap-2 text-[10px] text-gray-400 font-bold uppercase">
+                    <i class="fa-solid fa-location-dot text-[#14B8A6]"></i> {{ breed.origin_location }}
+                </div>
+                <div class="flex items-center gap-2 text-[10px] text-gray-400 font-bold uppercase">
+                    <i class="fa-solid fa-droplet text-blue-400"></i> {{ breed.milk_yield }}
+                </div>
+            </div>
+        </div>
+    </a>
+    {% empty %}
+    <div class="text-center py-20 bg-white rounded-agri shadow-soft border border-dashed border-gray-200">
+        <i class="fa-solid fa-magnifying-glass text-4xl text-gray-200 mb-4"></i>
+        <p class="text-gray-400 font-bold">No breeds found Matching your criteria.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

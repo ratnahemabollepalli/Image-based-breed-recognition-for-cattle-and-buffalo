@@ -1,0 +1,41 @@
+{% extends 'partials/base_admin.html' %}
+
+{% block content %}
+<div class="flex justify-between items-center mb-8">
+    <div>
+        <h1 class="text-3xl font-bold text-gray-900">Breed Management</h1>
+        <p class="text-gray-500 text-sm">Update the primary livestock database</p>
+    </div>
+    <a href="{% url 'breeds:add_breed' %}" class="bg-[#0F9D58] text-white px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-widest flex items-center gap-2 shadow-lg shadow-[#0F9D58]/20">
+        <i class="fa-solid fa-plus"></i> Add New Breed
+    </a>
+</div>
+
+<div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+    <table class="w-full text-left">
+        <thead class="bg-gray-50 text-[10px] font-black text-gray-400 uppercase tracking-widest">
+            <tr>
+                <th class="p-4">Breed Name</th>
+                <th class="p-4">Category</th>
+                <th class="p-4">Origin</th>
+                <th class="p-4 text-right">Actions</th>
+            </tr>
+        </thead>
+        <tbody class="text-sm">
+            {% for breed in breeds %}
+            <tr class="border-b border-gray-50 hover:bg-gray-50">
+                <td class="p-4 font-semibold text-gray-900">{{ breed.name }}</td>
+                <td class="p-4">
+                    <span class="bg-teal-50 text-[#14B8A6] px-2 py-0.5 rounded text-[10px] font-bold uppercase">{{ breed.category }}</span>
+                </td>
+                <td class="p-4 text-gray-500">{{ breed.origin_location }}</td>
+                <td class="p-4 text-right space-x-3">
+                    <button class="text-blue-500 hover:text-blue-700 transition"><i class="fa-solid fa-pen-to-square"></i></button>
+                    <button class="text-red-400 hover:text-red-600 transition"><i class="fa-solid fa-trash-can"></i></button>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

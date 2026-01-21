@@ -1,0 +1,68 @@
+{% extends 'partials/base_admin.html' %}
+
+{% block content %}
+<div class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-900">Dataset Hub</h1>
+    <p class="text-gray-500 text-sm">Manage and expand the AI training repository</p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+    <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
+        <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1">Total Dataset</p>
+        <h3 class="text-2xl font-bold text-[#0F9D58]">4,250</h3>
+    </div>
+    <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
+        <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1">Validated</p>
+        <h3 class="text-2xl font-bold text-blue-500">3,800</h3>
+    </div>
+    <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
+        <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1">Pending Review</p>
+        <h3 class="text-2xl font-bold text-orange-500">450</h3>
+    </div>
+    <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
+        <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1">Model Version</p>
+        <h3 class="text-2xl font-bold text-indigo-500">v2.1-stable</h3>
+    </div>
+</div>
+
+<div class="bg-white p-10 rounded-[2rem] border-2 border-dashed border-gray-200 text-center mb-8 hover:border-[#0F9D58] hover:bg-[#F6FFF8] transition-all group" id="drop-zone">
+    <input type="file" id="dataset-input" class="hidden" multiple>
+    <div class="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+        <i class="fa-solid fa-cloud-arrow-up text-3xl text-gray-300 group-hover:text-[#0F9D58]"></i>
+    </div>
+    <h3 class="text-xl font-bold text-gray-900 mb-2">Drag & Drop Training Images</h3>
+    <p class="text-gray-400 text-sm mb-6">Support for JPG, PNG (Max 10MB per image)</p>
+    <button onclick="document.getElementById('dataset-input').click()" class="bg-[#0F9D58] text-white px-8 py-3 rounded-xl font-bold text-xs uppercase tracking-widest shadow-lg shadow-[#0F9D58]/20">
+        Select Files
+    </button>
+</div>
+
+<div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+    <div class="p-6 border-b border-gray-50">
+        <h3 class="font-bold text-gray-900">Recent Uploads for Validation</h3>
+    </div>
+    <div class="overflow-x-auto">
+        <table class="w-full text-left">
+            <thead class="bg-gray-50 text-[10px] font-black text-gray-400 uppercase tracking-widest">
+                <tr>
+                    <th class="p-4">Preview</th>
+                    <th class="p-4">Target Breed</th>
+                    <th class="p-4">Upload Date</th>
+                    <th class="p-4">Action</th>
+                </tr>
+            </thead>
+            <tbody class="text-sm">
+                <tr class="border-b border-gray-50">
+                    <td class="p-4"><div class="w-12 h-12 bg-gray-100 rounded-lg"></div></td>
+                    <td class="p-4 font-semibold">Ongole Cattle</td>
+                    <td class="p-4 text-gray-500">21 Jan, 2026</td>
+                    <td class="p-4">
+                        <button class="text-[#0F9D58] font-bold text-[10px] uppercase mr-3">Validate</button>
+                        <button class="text-red-500 font-bold text-[10px] uppercase">Discard</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

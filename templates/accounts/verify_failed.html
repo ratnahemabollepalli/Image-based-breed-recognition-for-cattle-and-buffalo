@@ -1,0 +1,35 @@
+{% extends 'base1.html' %}
+{% load i18n %}
+{% block title %}Verification Failed | CattleBreed AI System{% endblock %}
+
+{% block content %}
+<div class="flex items-center justify-center py-24 px-4 min-h-[80vh]">
+    <div class="max-w-md w-full text-center bg-white p-12 rounded-[3rem] border border-red-100 shadow-2xl transition-all duration-500 hover:shadow-red-500/5">
+        
+        <div class="w-20 h-20 bg-red-50 border-2 border-red-500/20 rounded-full flex items-center justify-center mx-auto mb-8 animate-pulse">
+            <i class="fa-solid fa-triangle-exclamation text-4xl text-red-500"></i>
+        </div>
+
+        <h1 class="text-2xl font-bold text-gray-900 mb-6 tracking-tight">
+            Verification <span class="text-red-500">Failed</span>
+        </h1>
+
+        <p class="text-[11px] font-bold text-gray-400 uppercase tracking-[0.2em] leading-relaxed mb-10 px-4">
+            The security OTP is either invalid or has reached its 10-minute expiration threshold.  <br>
+            <span class="text-gray-500">Please re-register to re-initialize your account verification.</span>
+        </p>
+        
+        <a href="{% url 'signup' %}"
+           class="btn-glow-error bg-red-500 text-white px-10 py-4 rounded-xl font-bold uppercase tracking-[0.2em] text-xs inline-flex items-center justify-center transition-all hover:bg-red-600 active:scale-95 shadow-lg shadow-red-500/20">
+            <i class="fa-solid fa-rotate-right mr-3"></i> Restart Registration
+        </a>
+    </div>
+</div>
+
+<style>
+    /* Specialized Error Glow for the Failed State based on design system rules */
+    .btn-glow-error:hover {
+        box-shadow: 0 0 25px rgba(239, 68, 68, 0.4);
+    }
+</style>
+{% endblock %}

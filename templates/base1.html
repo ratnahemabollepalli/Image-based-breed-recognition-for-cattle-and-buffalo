@@ -1,0 +1,114 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CattleBreed AI | Breed Recognition{% endblock %}</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+            --primary-green: #0F9D58;
+            --accent-teal: #14B8A6;
+            --soft-mint: #F6FFF8;
+            --text-dark: #1F2937;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--soft-mint);
+            color: var(--text-dark);
+        }
+
+        /* Glowing Button Effect */
+        .btn-glow {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(15, 157, 88, 0.2);
+        }
+        .btn-glow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px rgba(15, 157, 88, 0.5);
+        }
+
+        /* Nav Link Animation */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: white;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Custom Rounded Corners per Design System */
+        .rounded-agri {
+            border-radius: 14px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <nav class="bg-[#0F9D58] text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center gap-3">
+                    <div class="bg-white p-2 rounded-lg shadow-inner">
+                        <i class="fa-solid fa-cow text-[#0F9D58] text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-bold tracking-tight block leading-none">CattleBreed AI</span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] opacity-80">Precision Recognition</span>
+                    </div>
+                </div>
+
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="{% url 'portal:landing' %}" class="nav-link text-sm font-medium">Home</a>
+                    <a href="#features" class="nav-link text-sm font-medium">Features</a>
+                    <a href="#about" class="nav-link text-sm font-medium">About</a>
+                    
+                    <div class="flex items-center gap-4 ml-4">
+                        <a href="{% url 'login' %}" class="text-sm font-semibold hover:opacity-80 transition-opacity">Login</a>
+                        <a href="{% url 'signup' %}" class="btn-glow bg-white text-[#0F9D58] px-6 py-2.5 rounded-agri text-sm font-bold">
+                            Join System
+                        </a>
+                    </div>
+                </div>
+
+                <div class="md:hidden">
+                    <button class="text-white p-2 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 py-12 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="flex justify-center gap-6 mb-6">
+                <a href="#" class="text-gray-400 hover:text-[#0F9D58] transition-colors"><i class="fa-brands fa-linkedin text-xl"></i></a>
+                <a href="#" class="text-gray-400 hover:text-[#0F9D58] transition-colors"><i class="fa-brands fa-github text-xl"></i></a>
+            </div>
+            <p class="text-sm text-gray-500 font-medium">&copy; 2026 CattleBreed AI System. B.Tech Final Year Project.</p>
+            <p class="text-[11px] text-gray-400 mt-2 uppercase tracking-widest">Empowering Indian Livestock Management</p>
+        </div>
+    </footer>
+
+</body>
+</html>

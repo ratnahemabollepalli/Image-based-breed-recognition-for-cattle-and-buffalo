@@ -1,0 +1,19 @@
+from django.urls import path
+from . import views
+
+app_name = 'portal'
+
+urlpatterns = [
+    # Public & Farmer Portal
+    path('', views.landing_view, name='landing'),
+    path('dashboard/', views.user_dashboard, name='user_dashboard'),
+    
+    # AI Recognition Module
+    path('ai-lens/', views.ai_lens_view, name='ai_lens'),
+    path('api/recognize/', views.api_recognize_breed, name='api_recognize'),
+    
+    # Management / System Admin (Unique path to avoid Django Admin conflict)
+    path('management/dashboard/', views.admin_dashboard_view, name='admin_dashboard'),
+    path('management/analytics/', views.admin_analytics_view, name='admin_analytics'),
+    path('management/toggle-user/<int:user_id>/', views.toggle_user_status, name='toggle_user'),
+]

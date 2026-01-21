@@ -1,0 +1,51 @@
+{% extends 'base1.html' %}
+{% load i18n %}
+{% block title %}Verify Identity | CattleBreed AI System{% endblock %}
+
+{% block content %}
+<div class="flex items-center justify-center py-24 px-4 min-h-[85vh]">
+    <div class="max-w-md w-full bg-white p-10 rounded-[2.5rem] border border-gray-100 shadow-2xl transition-all duration-500 hover:shadow-[#0F9D58]/10 text-center">
+        
+        <div class="w-20 h-20 bg-[#F6FFF8] border-2 border-[#0F9D58]/20 rounded-3xl flex items-center justify-center mx-auto mb-8 shadow-sm">
+            <i class="fa-solid fa-key text-3xl text-[#0F9D58] animate-pulse"></i>
+        </div>
+
+        <h2 class="text-3xl font-bold text-gray-900 mb-2 tracking-tight">
+            Verify <span class="text-[#0F9D58]">Identity</span>
+        </h2>
+        <p class="text-[11px] font-bold text-gray-400 uppercase tracking-[0.2em] mb-10">
+            Check your email for the 6-digit access code
+        </p>
+
+        <form method="POST" class="space-y-8">
+            {% csrf_token %}
+            <div class="relative group">
+                <input name="otp" maxlength="6" required placeholder="000000"
+                       class="w-full text-center text-4xl tracking-[0.5em] py-5 bg-gray-50 border border-gray-200 rounded-2xl focus:border-[#0F9D58] focus:ring-4 focus:ring-[#0F9D58]/10 outline-none font-bold text-[#0F9D58] placeholder-gray-200 transition-all">
+            </div>
+
+            <button type="submit" class="btn-glow w-full bg-[#0F9D58] text-white font-bold py-4 rounded-xl uppercase tracking-[0.2em] text-xs active:scale-95 transition-all shadow-lg shadow-[#0F9D58]/20">
+                Activate Access Portal
+            </button>
+        </form>
+
+        <div class="mt-10">
+            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
+                Didn't receive the transmission? 
+                <a href="#" class="text-[#14B8A6] hover:text-[#0F9D58] ml-1 transition-colors underline underline-offset-4">Resend Code</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Styling for the OTP input specifically for the agri-theme */
+    input[name="otp"]::placeholder {
+        color: #E5E7EB;
+    }
+    
+    .btn-glow:hover {
+        box-shadow: 0 0 25px rgba(15, 157, 88, 0.4);
+    }
+</style>
+{% endblock %}
