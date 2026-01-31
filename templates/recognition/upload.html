@@ -25,57 +25,64 @@
 <form method="POST" enctype="multipart/form-data" id="uploadForm">
     {% csrf_token %}
 
-    <!-- CAMERA INPUT (MOBILE ONLY) -->
-    <input
-        type="file"
-        name="cattle_image"
-        id="cameraInput"
-        class="hidden"
-        accept="image/*"
-        capture="environment"
-        onchange="document.getElementById('uploadForm').submit()"
-    >
+    <input type="file" name="cattle_image" id="cameraInput" class="hidden"
+           accept="image/*" capture="environment">
 
-    <!-- GALLERY INPUT -->
-    <input
-        type="file"
-        name="cattle_image"
-        id="galleryInput"
-        class="hidden"
-        accept="image/*"
-        onchange="document.getElementById('uploadForm').submit()"
-    >
+    <input type="file" name="cattle_image" id="galleryInput" class="hidden"
+           accept="image/*">
 
-    <!-- OPTIONS -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-        <!-- TAKE PHOTO -->
-        <div
-            onclick="document.getElementById('cameraInput').click()"
-            class="bg-white p-10 rounded-agri border-2 border-dashed border-[#0F9D58]
-                   text-center cursor-pointer hover:bg-green-50 transition-colors shadow-soft">
+        <div onclick="triggerUpload('cameraInput')"
+             class="upload-card bg-white p-10 rounded-agri border-2 border-dashed border-[#0F9D58]
+                    text-center cursor-pointer hover:bg-green-50 transition-colors shadow-soft">
 
             <i class="fa-solid fa-camera text-4xl text-[#0F9D58] mb-4"></i>
             <h3 class="font-bold text-gray-900">Take Photo</h3>
-            <p class="text-xs text-gray-500 mt-1">
-                Uses device camera (mobile)
-            </p>
+            <p class="text-xs text-gray-500 mt-1">Uses device camera (mobile)</p>
         </div>
 
-        <!-- CHOOSE FROM GALLERY -->
-        <div
-            onclick="document.getElementById('galleryInput').click()"
-            class="bg-white p-10 rounded-agri border-2 border-dashed border-gray-200
-                   text-center cursor-pointer hover:bg-gray-50 transition-colors shadow-soft">
+        <div onclick="triggerUpload('galleryInput')"
+             class="upload-card bg-white p-10 rounded-agri border-2 border-dashed border-gray-200
+                    text-center cursor-pointer hover:bg-gray-50 transition-colors shadow-soft">
 
             <i class="fa-solid fa-images text-4xl text-gray-400 mb-4"></i>
             <h3 class="font-bold text-gray-900">Choose from Gallery</h3>
-            <p class="text-xs text-gray-500 mt-1">
-                Select existing image
-            </p>
+            <p class="text-xs text-gray-500 mt-1">Select existing image</p>
         </div>
 
     </div>
 </form>
+
+<!-- LOADING OVERLAY -->
+<div id="loadingOverlay" class="hidden fixed inset-0 bg-white/95 flex items-center justify-center z-50">
+    <div class="text-center">
+        <i class="fa-solid fa-spinner fa-spin text-5xl text-[#0F9D58]"></i>
+        <p class="mt-6 font-bold text-gray-700 text-lg">Analyzing Image...</p>
+        <p class="text-xs text-gray-400 mt-2">AI is identifying breed</p>
+    </div>
+</div>
+
+<script>
+function triggerUpload(inputId) {
+    document.getElementById(inputId).click();
+}
+
+document.getElementById('cameraInput').addEventListener('change', submitForm);
+document.getElementById('galleryInput').addEventListener('change', submitForm);
+
+function submitForm() {
+    const overlay = document.getElementById('loadingOverlay');
+    overlay.classList.remove('hidden');
+
+    // disable cards to prevent double upload
+    document.querySelectorAll('.upload-card').forEach(card => {
+        card.style.pointerEvents = "none";
+        card.style.opacity = "0.5";
+    });
+
+    document.getElementById('uploadForm').submit();
+}
+</script>
 
 {% endblock %}

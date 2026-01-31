@@ -16,4 +16,6 @@ urlpatterns = [
     path('management/dashboard/', views.admin_dashboard_view, name='admin_dashboard'),
     path('management/analytics/', views.admin_analytics_view, name='admin_analytics'),
     path('management/toggle-user/<int:user_id>/', views.toggle_user_status, name='toggle_user'),
+    path('management/validate/<int:scan_id>/', views.dataset_validate, name='dataset_validate'),
+    path('management/discard/<int:scan_id>/', views.dataset_discard, name='dataset_discard'),
 ]

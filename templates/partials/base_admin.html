@@ -2,54 +2,83 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Core | CattleBreed AI</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        :root { --primary-green: #0F9D58; --soft-mint: #F6FFF8; }
-        body { font-family: 'Poppins', sans-serif; background-color: #F9FAFB; }
-        .sidebar-link:hover { background-color: rgba(15, 157, 88, 0.05); color: var(--primary-green); }
-        .sidebar-link.active { background-color: var(--primary-green); color: white; box-shadow: 0 10px 15px -3px rgba(15, 157, 88, 0.2); }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Core | CattleBreed AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body { font-family: 'Poppins', sans-serif; background:#F9FAFB; }
+.sidebar-collapsed { width: 80px !important; }
+.sidebar-collapsed span { display:none; }
+.main-expanded { margin-left:80px !important; }
+</style>
+
+<script>
+function toggleSidebar(){
+    document.getElementById('sidebar').classList.toggle('sidebar-collapsed');
+    document.getElementById('main').classList.toggle('main-expanded');
+}
+</script>
+
 </head>
+
 <body class="flex min-h-screen">
 
-    <aside class="w-64 bg-white border-r border-gray-200 flex flex-col fixed h-full z-50">
-        <div class="p-6 border-b border-gray-100">
-            <div class="flex items-center gap-3 text-[#0F9D58]">
-                <i class="fa-solid fa-gauge-high text-2xl"></i>
-                <span class="font-bold text-lg tracking-tight">Admin Core</span>
-            </div>
-        </div>
-        
-        <nav class="flex-grow p-4 space-y-2 mt-4">
-            <a href="{% url 'portal:admin_dashboard' %}" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all {% if request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}">
-                <i class="fa-solid fa-chart-line w-5"></i> System Overview
-            </a>
-            <a href="{% url 'breeds:breed_list' %}" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all">
-                <i class="fa-solid fa-list-check w-5"></i> Breed Management
-            </a>
-            <a href="{% url 'portal:admin_analytics' %}" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all {% if request.resolver_match.url_name == 'admin_analytics' %}active{% endif %}">
-                <i class="fa-solid fa-database w-5"></i> Dataset Hub
-            </a>
-            <a href="{% url 'notifications:notification_list' %}" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all">
-                <i class="fa-solid fa-bullhorn w-5"></i> Broadcasts
-            </a>
-        </nav>
+<!-- SIDEBAR -->
+<aside id="sidebar" class="w-64 bg-white border-r border-gray-200 flex flex-col fixed h-full z-50 transition-all duration-300">
 
-        <div class="p-4 border-t border-gray-100 bg-gray-50/50">
-            <a href="{% url 'portal:user_dashboard' %}" class="flex items-center gap-3 px-4 py-3 text-gray-500 hover:text-[#0F9D58] text-[10px] font-black uppercase tracking-widest transition-colors">
-                <i class="fa-solid fa-arrow-right-from-bracket"></i> Exit to Portal
-            </a>
+    <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+        <div class="flex items-center gap-3 text-[#0F9D58]">
+            <i class="fa-solid fa-gauge-high text-xl"></i>
+            <span class="font-bold">Admin Core</span>
         </div>
-    </aside>
+        <button onclick="toggleSidebar()" class="text-gray-400 hover:text-black">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </div>
 
-    <main class="ml-64 flex-grow p-8 bg-gray-50/30 min-h-screen">
-        {% block content %}{% endblock %}
-    </main>
+    <nav class="flex-grow p-4 space-y-2 mt-4 text-sm font-semibold">
+
+        <a href="{% url 'portal:admin_dashboard' %}" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-green-50">
+            <i class="fa-solid fa-chart-line w-5"></i>
+            <span>System Overview</span>
+        </a>
+
+        <!-- FIXED LINK → admin breed manager -->
+        <a href="{% url 'breeds:admin_breed_manage' %}" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-green-50">
+            <i class="fa-solid fa-list-check w-5"></i>
+            <span>Breed Management</span>
+        </a>
+
+        <a href="{% url 'portal:admin_analytics' %}" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-green-50">
+            <i class="fa-solid fa-database w-5"></i>
+            <span>Dataset Hub</span>
+        </a>
+
+        <a href="{% url 'notifications:notification_list' %}" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-green-50">
+            <i class="fa-solid fa-bullhorn w-5"></i>
+            <span>Broadcasts</span>
+        </a>
+
+    </nav>
+
+    <div class="p-4 border-t text-xs uppercase text-gray-400">
+        <a href="{% url 'portal:user_dashboard' %}" class="flex items-center gap-2 hover:text-[#0F9D58]">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            <span>Exit</span>
+        </a>
+    </div>
+
+</aside>
+
+<!-- MAIN -->
+<main id="main" class="ml-64 flex-grow p-8 transition-all duration-300">
+{% block content %}{% endblock %}
+</main>
 
 </body>
 </html>

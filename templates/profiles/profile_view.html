@@ -11,12 +11,20 @@
     
     <div class="text-center">
         <div class="relative inline-block mb-4">
-            <img src="{{ profile.profile_picture.url|default:'https://ui-avatars.com/api/?name='|add:profile.full_name }}" 
-                 class="w-24 h-24 rounded-full border-4 border-white/30 shadow-2xl object-cover mx-auto">
+
+            {% if profile.profile_picture %}
+                <img src="{{ profile.profile_picture.url }}"
+                     class="w-24 h-24 rounded-full border-4 border-white/30 shadow-2xl object-cover mx-auto">
+            {% else %}
+                <img src="https://ui-avatars.com/api/?name={{ profile.full_name|default:user.email }}"
+                     class="w-24 h-24 rounded-full border-4 border-white/30 shadow-2xl object-cover mx-auto">
+            {% endif %}
+
             <a href="{% url 'profiles:profile_edit' %}" class="absolute bottom-0 right-0 bg-[#D946EF] text-white w-8 h-8 rounded-full border-2 border-white flex items-center justify-center shadow-lg hover:scale-110 transition">
                 <i class="fa-solid fa-pen-to-square text-[10px]"></i>
             </a>
         </div>
+
         <h1 class="text-xl font-bold leading-none">{{ profile.full_name|default:"USER" }}</h1>
         <p class="text-[10px] opacity-80 uppercase tracking-widest font-semibold mt-1">Livestock Owner</p>
         
@@ -27,7 +35,9 @@
 </div>
 
 <div class="space-y-4 px-2">
+
     <div class="bg-white p-6 rounded-[2rem] shadow-soft border border-gray-50 space-y-6">
+
         <div class="flex items-center gap-4 group">
             <div class="w-10 h-10 bg-gray-50 rounded-xl flex items-center justify-center text-gray-400 group-hover:text-[#8B5CF6] transition-colors">
                 <i class="fa-solid fa-user-tag text-xs"></i>
@@ -54,7 +64,7 @@
             </div>
             <div class="flex-grow">
                 <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest leading-none mb-1">Phone</p>
-                <p class="text-sm font-semibold text-gray-700">{{ profile.phone_number|default:"+91 9000000" }}</p>
+                <p class="text-sm font-semibold text-gray-700">{{ profile.phone_number|default:"Not Set" }}</p>
             </div>
         </div>
 
@@ -64,9 +74,10 @@
             </div>
             <div class="flex-grow">
                 <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest leading-none mb-1">Location</p>
-                <p class="text-sm font-semibold text-gray-700">{{ profile.farm_location|default:" India" }}</p>
+                <p class="text-sm font-semibold text-gray-700">{{ profile.farm_location|default:"Not Set" }}</p>
             </div>
         </div>
+
     </div>
 
     <div class="bg-white p-6 rounded-[2rem] shadow-soft border border-gray-50 space-y-4">
@@ -105,23 +116,28 @@
     <div class="bg-white p-6 rounded-[2rem] shadow-soft border border-gray-100">
         <h4 class="text-[10px] font-black text-gray-300 uppercase tracking-widest mb-4">Your Activity</h4>
         <div class="grid grid-cols-4 gap-3">
-    <div class="bg-[#F6FFF8] p-3 rounded-xl text-center">
-        <p class="text-lg font-black text-[#0F9D58] leading-none">{{ total_scans }}</p>
-        <p class="text-[7px] font-bold text-gray-400 uppercase mt-1">Total</p>
-    </div>
-    <div class="bg-blue-50 p-3 rounded-xl text-center">
-        <p class="text-lg font-black text-blue-500 leading-none">{{ this_week }}</p>
-        <p class="text-[7px] font-bold text-gray-400 uppercase mt-1">Week</p>
-    </div>
-    <div class="bg-orange-50 p-3 rounded-xl text-center">
-        <p class="text-lg font-black text-orange-500 leading-none">{{ breeds_found }}</p>
-        <p class="text-[7px] font-bold text-gray-400 uppercase mt-1">Breeds</p>
-    </div>
-    <div class="bg-purple-50 p-3 rounded-xl text-center">
-        <p class="text-lg font-black text-purple-500 leading-none">{{ avg_accuracy }}</p>
-        <p class="text-[7px] font-bold text-gray-400 uppercase mt-1">Accuracy</p>
-    </div>
-</div>
+
+            <div class="bg-[#F6FFF8] p-3 rounded-xl text-center">
+                <p class="text-lg font-black text-[#0F9D58] leading-none">{{ total_scans }}</p>
+                <p class="text-[7px] font-bold text-gray-400 uppercase mt-1">Total</p>
+            </div>
+
+            <div class="bg-blue-50 p-3 rounded-xl text-center">
+                <p class="text-lg font-black text-blue-500 leading-none">{{ this_week }}</p>
+                <p class="text-[7px] font-bold text-gray-400 uppercase mt-1">Week</p>
+            </div>
+
+            <div class="bg-orange-50 p-3 rounded-xl text-center">
+                <p class="text-lg font-black text-orange-500 leading-none">{{ breeds_found }}</p>
+                <p class="text-[7px] font-bold text-gray-400 uppercase mt-1">Breeds</p>
+            </div>
+
+            <div class="bg-purple-50 p-3 rounded-xl text-center">
+                <p class="text-lg font-black text-purple-500 leading-none">{{ avg_accuracy }}</p>
+                <p class="text-[7px] font-bold text-gray-400 uppercase mt-1">Accuracy</p>
+            </div>
+
+        </div>
     </div>
 
     <form action="{% url 'logout' %}" method="post" class="pb-10">
@@ -130,5 +146,6 @@
             <i class="fa-solid fa-power-off"></i> Secure Logout
         </button>
     </form>
+
 </div>
 {% endblock %}
