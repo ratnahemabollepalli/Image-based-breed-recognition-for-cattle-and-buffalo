@@ -1,0 +1,127 @@
+{% extends 'partials/base_admin.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- HEADER -->
+<div class="bg-gradient-to-r from-[#7C3AED] to-[#A855F7] -mx-8 -mt-8 pt-14 pb-28 px-10 text-white shadow-lg relative">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+        <div>
+            <h1 class="text-4xl font-extrabold tracking-tight">
+                Add New Breed
+            </h1>
+            <p class="text-base text-white/80 mt-2 max-w-xl">
+                Create a new cattle or buffalo breed entry for AI recognition and dataset expansion.
+            </p>
+        </div>
+
+        <a href="{% url 'portal:admin_dashboard' %}"
+           class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest bg-white/15 px-5 py-3 rounded-xl hover:bg-white/25 transition">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back
+        </a>
+    </div>
+</div>
+
+<!-- FORM CARD -->
+<div class="max-w-5xl mx-auto px-6 relative -top-20 z-10 pb-16">
+    <div class="bg-white rounded-[2rem] shadow-xl border border-gray-100 px-12 py-14">
+
+        <form method="post" enctype="multipart/form-data" class="space-y-10">
+            {% csrf_token %}
+
+            <!-- NAME + CATEGORY -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        Breed Name
+                    </label>
+                    {{ form.name }}
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        Category
+                    </label>
+                    {{ form.category }}
+                </div>
+            </div>
+
+            <!-- THUMBNAIL -->
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-3">
+                    Thumbnail Image
+                </label>
+
+                <label class="flex flex-col items-center justify-center w-full h-40 rounded-2xl border-2 border-dashed border-purple-300 cursor-pointer hover:bg-purple-50 transition">
+                    <i class="fa-solid fa-cloud-arrow-up text-2xl text-purple-500 mb-2"></i>
+                    <p class="text-sm font-semibold text-purple-600">
+                        Click to upload image
+                    </p>
+                    <p class="text-xs text-gray-400 mt-1">
+                        PNG or JPG recommended
+                    </p>
+                    {{ form.thumbnail }}
+                </label>
+            </div>
+
+            <!-- DESCRIPTION -->
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">
+                    Description
+                </label>
+                {{ form.description }}
+            </div>
+
+            <!-- ORIGIN + MILK -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        Origin Location
+                    </label>
+                    {{ form.origin_location }}
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        Milk Yield
+                    </label>
+                    {{ form.milk_yield }}
+                </div>
+            </div>
+
+            <!-- VIDEO -->
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">
+                    Reference Video
+                </label>
+                {{ form.video_link }}
+            </div>
+
+            <!-- ACTIVE TOGGLE -->
+            <div class="flex items-center gap-4">
+                {{ form.is_active }}
+                <span class="text-sm font-semibold text-gray-700">
+                    Mark this breed as active
+                </span>
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="flex justify-end gap-4 pt-8">
+                <a href="{% url 'portal:admin_dashboard' %}"
+                   class="px-6 py-3 rounded-xl text-sm font-bold text-gray-600 border border-gray-200 hover:bg-gray-50 transition">
+                    Cancel
+                </a>
+
+                <button type="submit"
+                        class="px-10 py-3 rounded-xl text-sm font-bold text-white bg-[#7C3AED] hover:bg-[#6D28D9] shadow-lg shadow-purple-300 transition">
+                    Save Breed
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

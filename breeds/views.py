@@ -1,10 +1,13 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.db.models import Q
 from django.contrib.admin.views.decorators import staff_member_required
+from django.contrib.auth.decorators import login_required
 
 from .models import Breed
 from .forms import BreedForm
 
+
+# ================= USER =================
 
 def breed_list(request):
     query = request.GET.get('search', '')
@@ -29,17 +32,30 @@ def breed_list(request):
     })
 
 
-def breed_detail(request, pk):
-    breed = get_object_or_404(Breed, pk=pk)
-    return render(request, 'breeds/breed_detail.html', {'breed': breed})
+@login_required
+def user_breed_detail(request, pk):
+    breed = get_object_or_404(Breed, pk=pk, is_active=True)
+    return render(request, 'breeds/user_breed_detail.html', {
+        'breed': breed
+    })
 
 
 # ================= ADMIN =================
 
 @staff_member_required
+def admin_breed_detail(request, pk):
+    breed = get_object_or_404(Breed, pk=pk)
+    return render(request, 'breeds/admin_breed_detail.html', {
+        'breed': breed
+    })
+
+
+@staff_member_required
 def admin_breed_manage(request):
     breeds = Breed.objects.all().order_by('name')
-    return render(request, 'breeds/admin_breed_manage.html', {'breeds': breeds})
+    return render(request, 'breeds/admin_breed_manage.html', {
+        'breeds': breeds
+    })
 
 
 @staff_member_required

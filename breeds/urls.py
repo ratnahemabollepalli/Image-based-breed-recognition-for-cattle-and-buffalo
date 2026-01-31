@@ -4,11 +4,12 @@ from . import views
 app_name = 'breeds'
 
 urlpatterns = [
-    # Public
+    # USER
     path('', views.breed_list, name='breed_list'),
-    path('<int:pk>/', views.breed_detail, name='breed_detail'),
+    path('<int:pk>/', views.user_breed_detail, name='breed_detail'),
 
-    # Admin
-    path('admin/', views.admin_breed_manage, name='admin_breed_manage'),
+    # ADMIN
+    path('admin/manage/', views.admin_breed_manage, name='admin_breed_manage'),
     path('admin/add/', views.add_breed, name='add_breed'),
+    path('admin/<int:pk>/', views.admin_breed_detail, name='admin_breed_detail'),
 ]

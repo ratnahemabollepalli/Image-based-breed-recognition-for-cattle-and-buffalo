@@ -1,33 +1,81 @@
 {% extends 'partials/base_user.html' %}
 
 {% block content %}
+
+<!-- HEADER -->
 <div class="bg-gradient-to-r from-[#0F9D58] to-[#1DB954] -mx-6 -mt-6 p-8 mb-8 text-white rounded-b-[2rem] shadow-lg">
     <div class="flex items-center gap-4 mb-2">
-        <a href="{% url 'portal:user_dashboard' %}" class="hover:opacity-80"><i class="fa-solid fa-arrow-left"></i></a>
+        <a href="{% url 'portal:user_dashboard' %}" class="hover:opacity-80">
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
         <h1 class="text-2xl font-bold">Upload Image</h1>
     </div>
     <p class="opacity-90 text-sm">Recognize cattle or buffalo breed</p>
 </div>
 
+<!-- TIP -->
 <div class="bg-blue-50 border border-blue-100 p-4 rounded-xl flex items-center gap-4 mb-8">
     <i class="fa-solid fa-lightbulb text-blue-500 text-xl"></i>
-    <p class="text-xs text-blue-700 font-medium">Tip: Use a clear full-body image with good lighting for 95%+ accuracy.</p>
+    <p class="text-xs text-blue-700 font-medium">
+        Tip: Use a clear full-body image with good lighting for 95%+ accuracy.
+    </p>
 </div>
 
-<form method="POST" enctype="multipart/form-data" id="uploadForm" class="space-y-6">
+<!-- FORM -->
+<form method="POST" enctype="multipart/form-data" id="uploadForm">
     {% csrf_token %}
-    <input type="file" name="cattle_image" id="fileInput" class="hidden" onchange="document.getElementById('uploadForm').submit()">
-    
-    <div onclick="document.getElementById('fileInput').click()" class="bg-white p-8 rounded-agri border-2 border-dashed border-[#0F9D58] text-center cursor-pointer hover:bg-green-50 transition-colors">
-        <i class="fa-solid fa-camera text-4xl text-[#0F9D58] mb-4"></i>
-        <h3 class="font-bold text-gray-900">Take Photo</h3>
-        <p class="text-xs text-gray-500">Use camera to capture image</p>
-    </div>
 
-    <div onclick="document.getElementById('fileInput').click()" class="bg-white p-8 rounded-agri border-2 border-dashed border-gray-200 text-center cursor-pointer hover:bg-gray-50 transition-colors">
-        <i class="fa-solid fa-images text-4xl text-gray-400 mb-4"></i>
-        <h3 class="font-bold text-gray-900">Choose from Gallery</h3>
-        <p class="text-xs text-gray-500">Select image from your device</p>
+    <!-- CAMERA INPUT (MOBILE ONLY) -->
+    <input
+        type="file"
+        name="cattle_image"
+        id="cameraInput"
+        class="hidden"
+        accept="image/*"
+        capture="environment"
+        onchange="document.getElementById('uploadForm').submit()"
+    >
+
+    <!-- GALLERY INPUT -->
+    <input
+        type="file"
+        name="cattle_image"
+        id="galleryInput"
+        class="hidden"
+        accept="image/*"
+        onchange="document.getElementById('uploadForm').submit()"
+    >
+
+    <!-- OPTIONS -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- TAKE PHOTO -->
+        <div
+            onclick="document.getElementById('cameraInput').click()"
+            class="bg-white p-10 rounded-agri border-2 border-dashed border-[#0F9D58]
+                   text-center cursor-pointer hover:bg-green-50 transition-colors shadow-soft">
+
+            <i class="fa-solid fa-camera text-4xl text-[#0F9D58] mb-4"></i>
+            <h3 class="font-bold text-gray-900">Take Photo</h3>
+            <p class="text-xs text-gray-500 mt-1">
+                Uses device camera (mobile)
+            </p>
+        </div>
+
+        <!-- CHOOSE FROM GALLERY -->
+        <div
+            onclick="document.getElementById('galleryInput').click()"
+            class="bg-white p-10 rounded-agri border-2 border-dashed border-gray-200
+                   text-center cursor-pointer hover:bg-gray-50 transition-colors shadow-soft">
+
+            <i class="fa-solid fa-images text-4xl text-gray-400 mb-4"></i>
+            <h3 class="font-bold text-gray-900">Choose from Gallery</h3>
+            <p class="text-xs text-gray-500 mt-1">
+                Select existing image
+            </p>
+        </div>
+
     </div>
 </form>
+
 {% endblock %}

@@ -5,4 +5,5 @@ app_name = 'history'
 
 urlpatterns = [
     path('', views.history_list, name='history_list'),
+    path('<int:scan_id>/', views.history_detail, name='history_detail'),
 ]
