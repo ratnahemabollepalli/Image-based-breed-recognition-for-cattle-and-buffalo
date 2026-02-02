@@ -27,7 +27,8 @@
     </div>
 
     <div class="flex gap-4 mt-6 overflow-x-auto pb-2">
-        <a href="?category=All"
+
+        <a href="?search={{ query }}&category=All"
            class="px-6 py-2 rounded-full text-xs font-bold uppercase tracking-widest transition-all
            {% if category_filter == 'All' %}
            bg-[#14B8A6] text-white shadow-md
@@ -37,7 +38,7 @@
             All ({{ total_count }})
         </a>
 
-        <a href="?category=Cattle"
+        <a href="?search={{ query }}&category=Cattle"
            class="px-6 py-2 rounded-full text-xs font-bold uppercase tracking-widest transition-all
            {% if category_filter == 'Cattle' %}
            bg-[#0F9D58] text-white shadow-md
@@ -47,7 +48,7 @@
             Cattle
         </a>
 
-        <a href="?category=Buffalo"
+        <a href="?search={{ query }}&category=Buffalo"
            class="px-6 py-2 rounded-full text-xs font-bold uppercase tracking-widest transition-all
            {% if category_filter == 'Buffalo' %}
            bg-[#3B82F6] text-white shadow-md
@@ -56,6 +57,7 @@
            {% endif %}">
             Buffalo
         </a>
+
     </div>
 </form>
 
@@ -68,16 +70,10 @@
               border border-gray-200 shadow-soft
               flex gap-6 hover:shadow-xl hover:-translate-y-0.5 transition-all">
 
-        <!-- IMAGE / ICON -->
+        <!-- IMAGE -->
         <div class="w-32 h-32 flex-shrink-0 overflow-hidden rounded-xl bg-gray-50 flex items-center justify-center">
-            {% if breed.thumbnail %}
-                <img src="{{ breed.thumbnail.url }}"
-                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-            {% else %}
-                <i class="fa-solid fa-cow text-5xl opacity-10
-                   {% if breed.category == 'Cattle' %}text-[#0F9D58]{% else %}text-[#3B82F6]{% endif %}">
-                </i>
-            {% endif %}
+            <img src="{{ breed.thumbnail_url }}"
+                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
         </div>
 
         <!-- CONTENT -->
@@ -86,7 +82,6 @@
             <div class="flex justify-between items-start">
                 <div>
 
-                    <!-- CATEGORY BADGE -->
                     <span class="inline-block text-[9px] font-black uppercase px-2 py-1 rounded-md mb-2
                     {% if breed.category == 'Cattle' %}
                         bg-green-50 text-[#0F9D58]
@@ -108,7 +103,6 @@
                 {{ breed.description }}
             </p>
 
-            <!-- META -->
             <div class="flex gap-6 mt-4">
 
                 <div class="flex items-center gap-2 text-[10px] text-gray-400 font-bold uppercase">
@@ -127,16 +121,14 @@
             </div>
         </div>
     </a>
-    {% empty %}
 
-    <!-- EMPTY STATE -->
+    {% empty %}
     <div class="text-center py-20 bg-white rounded-[2rem] shadow-soft border border-dashed border-gray-200">
         <i class="fa-solid fa-magnifying-glass text-4xl text-gray-200 mb-4"></i>
         <p class="text-gray-400 font-bold">
             No breeds found matching your criteria.
         </p>
     </div>
-
     {% endfor %}
 </div>
 

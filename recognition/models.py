@@ -9,15 +9,19 @@ class BreedScan(models.Model):
     )
 
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='scans')
-    image = models.ImageField(upload_to='scans/%Y/%m/%d/') 
-    breed_name = models.CharField(max_length=100) 
-    cattle_type = models.CharField(max_length=10, choices=CATTLE_TYPES) 
-    confidence_score = models.FloatField() 
-    scanned_at = models.DateTimeField(auto_now_add=True) 
+    image = models.ImageField(upload_to='scans/%Y/%m/%d/')
+    breed_name = models.CharField(max_length=100)
+    cattle_type = models.CharField(max_length=10, choices=CATTLE_TYPES)
+    confidence_score = models.FloatField()
+    scanned_at = models.DateTimeField(auto_now_add=True)
+
+    # ✅ ADD THIS LINE
+    is_validated = models.BooleanField(default=False)
 
     def __str__(self):
         return f"{self.breed_name} - {self.user.email}"
-    
+
+
 class DatasetImage(models.Model):
     breed = models.ForeignKey('breeds.Breed', on_delete=models.CASCADE, related_name='dataset_images')
     image = models.ImageField(upload_to='dataset/training/')

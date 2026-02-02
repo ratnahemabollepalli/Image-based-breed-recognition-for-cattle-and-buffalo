@@ -1,51 +1,86 @@
 {% extends 'partials/base_user.html' %}
 
 {% block content %}
+
 <div class="bg-gradient-to-r from-[#0F9D58] to-[#1DB954] -mx-6 -mt-6 p-8 mb-8 text-white rounded-b-[2rem] shadow-lg">
     <div class="flex items-center gap-4 mb-2">
-        <a href="{% url 'recognition:upload_image' %}" class="hover:opacity-80"><i class="fa-solid fa-arrow-left"></i></a>
+        <a href="{% url 'recognition:upload_image' %}" class="hover:opacity-80">
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
         <h1 class="text-2xl font-bold">Recognition Result</h1>
     </div>
     <p class="opacity-90 text-sm">Detailed analysis of your livestock</p>
 </div>
 
 <div class="max-w-2xl mx-auto space-y-6">
+
+    <!-- Image -->
     <div class="bg-white p-4 rounded-agri shadow-soft border border-gray-100">
-        <img src="{{ result.image.url }}" alt="Uploaded Livestock" class="w-full h-auto rounded-lg shadow-sm">
+        <img src="{{ result.image.url }}" class="w-full h-auto rounded-lg shadow-sm">
     </div>
 
+    <!-- Result Card -->
     <div class="bg-white p-8 rounded-agri shadow-soft border border-[#0F9D58]/10 text-center">
-        <p class="text-[10px] font-black uppercase text-gray-400 tracking-[0.2em] mb-2">Identified Breed</p>
-        <h2 class="text-4xl font-bold text-gray-900 mb-2">{{ result.breed_name }}</h2>
+
+        <p class="text-[10px] font-black uppercase text-gray-400 tracking-[0.2em] mb-2">
+            Identified Breed
+        </p>
+
+        <h2 class="text-4xl font-bold text-gray-900 mb-2">
+            {{ result.breed_name }}
+        </h2>
+
         <span class="inline-block bg-[#F6FFF8] text-[#0F9D58] px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest border border-[#0F9D58]/20 mb-6">
             {{ result.cattle_type }}
         </span>
 
+        <!-- Confidence -->
         <div class="flex flex-col items-center mb-8">
-            <div class="relative w-24 h-24 flex items-center justify-center">
-                <svg class="w-full h-full transform -rotate-90">
-                    <circle cx="48" cy="48" r="40" stroke="#F3F4F6" stroke-width="8" fill="transparent" />
-                    <circle cx="48" cy="48" r="40" stroke="#0F9D58" stroke-width="8" fill="transparent" 
-                            stroke-dasharray="251.2" stroke-dashoffset="{{ 251.2|add:result.confidence_score|mul:-2.512 }}" />
-                </svg>
-                <span class="absolute text-lg font-bold text-[#0F9D58]">{{ result.confidence_score }}%</span>
+
+            <div class="w-24 h-24 rounded-full border-8 border-gray-100 flex items-center justify-center">
+
+                <span class="text-lg font-bold
+                    {% if result.confidence_score >= 90 %}text-green-600
+                    {% elif result.confidence_score >= 70 %}text-orange-500
+                    {% else %}text-red-500{% endif %}">
+
+                    {{ result.confidence_score }}%
+
+                </span>
+
             </div>
-            <p class="text-[10px] font-bold text-gray-400 uppercase mt-2">Confidence Score</p>
+
+            <p class="text-[10px] font-bold text-gray-400 uppercase mt-2">
+                Confidence Score
+            </p>
+
         </div>
 
+        <!-- Actions -->
         <div class="grid grid-cols-1 gap-4">
-            <a href="{% url 'history:history_list' %}" class="btn-glow bg-[#0F9D58] text-white py-4 rounded-xl font-bold uppercase tracking-[0.2em] text-xs shadow-lg shadow-[#0F9D58]/20">
+
+            <a href="{% url 'history:history_list' %}"
+               class="bg-[#0F9D58] text-white py-4 rounded-xl font-bold uppercase tracking-[0.2em] text-xs shadow-lg">
                 Save to History
             </a>
+
             <div class="flex gap-4">
-                <a href="{% url 'recognition:upload_image' %}" class="flex-1 bg-gray-50 text-gray-700 py-3 rounded-xl font-bold uppercase tracking-widest text-[10px] border border-gray-200 text-center">
+
+                <a href="{% url 'recognition:upload_image' %}"
+                   class="flex-1 bg-gray-50 text-gray-700 py-3 rounded-xl font-bold uppercase tracking-widest text-[10px] border border-gray-200 text-center">
                     New Scan
                 </a>
-                <a href="{% url 'portal:user_dashboard' %}" class="flex-1 bg-gray-50 text-gray-700 py-3 rounded-xl font-bold uppercase tracking-widest text-[10px] border border-gray-200 text-center">
+
+                <a href="{% url 'portal:user_dashboard' %}"
+                   class="flex-1 bg-gray-50 text-gray-700 py-3 rounded-xl font-bold uppercase tracking-widest text-[10px] border border-gray-200 text-center">
                     Dashboard
                 </a>
+
             </div>
+
         </div>
+
     </div>
 </div>
+
 {% endblock %}

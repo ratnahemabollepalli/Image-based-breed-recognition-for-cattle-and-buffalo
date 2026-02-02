@@ -25,7 +25,7 @@ def profile_view(request):
         'total_scans': total_scans,
         'this_week': user_scans.filter(scanned_at__gte=last_week).count(),
         'breeds_found': user_scans.values('breed_name').distinct().count(),
-        'avg_accuracy': f"{int(avg_acc_val)}%",
+        'avg_accuracy': f"{int(avg_acc_val)}%" if total_scans else "—",
         'joined_on': request.user.date_joined.strftime("%B %Y")
     }
     return render(request, 'profiles/profile_view.html', context)
