@@ -2,113 +2,124 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}CattleBreed AI | Breed Recognition{% endblock %}</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.tailwindcss.com"></script>
+<meta charset="UTF-8">
+<title>Livestock AI</title>
 
-    <style>
-        :root {
-            --primary-green: #0F9D58;
-            --accent-teal: #14B8A6;
-            --soft-mint: #F6FFF8;
-            --text-dark: #1F2937;
-        }
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: var(--soft-mint);
-            color: var(--text-dark);
-        }
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        /* Glowing Button Effect */
-        .btn-glow {
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 6px -1px rgba(15, 157, 88, 0.2);
-        }
-        .btn-glow:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 0 15px rgba(15, 157, 88, 0.5);
-        }
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #F6FFF8;
+    color: #1F2937;
+}
 
-        /* Nav Link Animation */
-        .nav-link {
-            position: relative;
-        }
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -2px;
-            left: 0;
-            background-color: white;
-            transition: width 0.3s ease;
-        }
-        .nav-link:hover::after {
-            width: 100%;
-        }
+.container {
+    max-width: 1300px;
+    margin: auto;
+    padding: 40px 20px;
+}
 
-        /* Custom Rounded Corners per Design System */
-        .rounded-agri {
-            border-radius: 14px;
-        }
-    </style>
+/* ---------- BUTTON ---------- */
+.btn-primary {
+    background: linear-gradient(135deg, #0F9D58, #1DB954);
+    color: white;
+    padding: 16px;
+    border-radius: 14px;
+    border: none;
+    width: 100%;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+.btn-primary:hover {
+    box-shadow: 0 0 14px rgba(15, 157, 88, 0.45);
+    transform: translateY(-1px);
+}
+
+/* ---------- CARD ---------- */
+.card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+}
+
+/* login card special border */
+.login-card {
+    border: 1px solid #E5E7EB;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+}
+
+/* ---------- LINK UNDERLINE ---------- */
+.link-underline {
+    position: relative;
+    color: #16A34A;
+    font-weight: 600;
+}
+.link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0;
+    height: 2px;
+    background: #16A34A;
+    transition: width 0.25s ease;
+}
+.link-underline:hover::after {
+    width: 100%;
+}
+
+/* ---------- FEATURE CARDS ---------- */
+.feature-card {
+    display: flex;
+    gap: 16px;
+    border: 2px dashed rgba(0,0,0,0.08);
+    margin-bottom: 16px;
+    transition: 0.25s ease;
+}
+.feature-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* colored fades */
+.fade-blue { background: linear-gradient(90deg, rgba(37,99,235,0.06), white); }
+.fade-purple { background: linear-gradient(90deg, rgba(147,51,234,0.06), white); }
+.fade-green { background: linear-gradient(90deg, rgba(22,163,74,0.06), white); }
+.fade-orange { background: linear-gradient(90deg, rgba(234,88,12,0.06), white); }
+
+/* ---------- STATS ---------- */
+.stat {
+    text-align: center;
+}
+.stat-number {
+    font-size: 28px;
+    font-weight: 700;
+}
+.stat-label {
+    color: #6B7280;
+    font-size: 14px;
+}
+
+.section-title {
+    margin-top: 32px;
+    margin-bottom: 18px;
+    font-weight: 600;
+}
+
+</style>
 </head>
-<body class="min-h-screen flex flex-col">
 
-    <nav class="bg-[#0F9D58] text-white shadow-lg sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-20 items-center">
-                <div class="flex items-center gap-3">
-                    <div class="bg-white p-2 rounded-lg shadow-inner">
-                        <i class="fa-solid fa-cow text-[#0F9D58] text-2xl"></i>
-                    </div>
-                    <div>
-                        <span class="text-xl font-bold tracking-tight block leading-none">CattleBreed AI</span>
-                        <span class="text-[10px] uppercase tracking-[0.2em] opacity-80">Precision Recognition</span>
-                    </div>
-                </div>
-
-                <div class="hidden md:flex items-center gap-8">
-                    <a href="{% url 'portal:landing' %}" class="nav-link text-sm font-medium">Home</a>
-                    <a href="#features" class="nav-link text-sm font-medium">Features</a>
-                    <a href="#about" class="nav-link text-sm font-medium">About</a>
-                    
-                    <div class="flex items-center gap-4 ml-4">
-                        <a href="{% url 'login' %}" class="text-sm font-semibold hover:opacity-80 transition-opacity">Login</a>
-                        <a href="{% url 'signup' %}" class="btn-glow bg-white text-[#0F9D58] px-6 py-2.5 rounded-agri text-sm font-bold">
-                            Join System
-                        </a>
-                    </div>
-                </div>
-
-                <div class="md:hidden">
-                    <button class="text-white p-2 focus:outline-none">
-                        <i class="fa-solid fa-bars text-xl"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </nav>
-
-    <main class="flex-grow">
-        {% block content %}{% endblock %}
-    </main>
-
-    <footer class="bg-white border-t border-gray-200 py-12 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 text-center">
-            <div class="flex justify-center gap-6 mb-6">
-                <a href="#" class="text-gray-400 hover:text-[#0F9D58] transition-colors"><i class="fa-brands fa-linkedin text-xl"></i></a>
-                <a href="#" class="text-gray-400 hover:text-[#0F9D58] transition-colors"><i class="fa-brands fa-github text-xl"></i></a>
-            </div>
-            <p class="text-sm text-gray-500 font-medium">&copy; 2026 CattleBreed AI System. B.Tech Final Year Project.</p>
-            <p class="text-[11px] text-gray-400 mt-2 uppercase tracking-widest">Empowering Indian Livestock Management</p>
-        </div>
-    </footer>
-
+<body>
+<div class="container">
+{% block content %}{% endblock %}
+</div>
 </body>
 </html>

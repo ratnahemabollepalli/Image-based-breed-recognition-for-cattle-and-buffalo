@@ -1,91 +1,87 @@
-{% extends 'partials/base_user.html' %}
+{% extends 'base_portal.html' %}
 
 {% block content %}
-<div class="bg-gradient-to-r from-[#2563EB] to-[#3B82F6] -mx-6 -mt-6 p-8 mb-8 text-white rounded-b-[2rem] shadow-lg">
-    <div class="flex items-center gap-4 mb-2">
-        <a href="{% url 'portal:user_dashboard' %}" class="hover:opacity-80">
-            <i class="fa-solid fa-arrow-left"></i>
-        </a>
-        <h1 class="text-2xl font-bold">Recognition History</h1>
-    </div>
-    <p class="opacity-90 text-sm">Review your past livestock analysis</p>
-</div>
-
-<div class="flex justify-between items-center mb-6 px-2">
-    <span class="text-[10px] font-black uppercase text-gray-400 tracking-widest">
-        Total Records: {{ scan_count }}
-    </span>
-</div>
-
-<!-- FILTER BUTTONS -->
-<div class="flex gap-3 mb-6 px-2">
-    <a href="?filter=high"
-       class="px-4 py-2 rounded-xl text-xs font-bold uppercase
-       {% if filter == 'high' %}
-       bg-[#2563EB] text-white
-       {% else %}
-       bg-gray-100 text-gray-600
-       {% endif %}">
-        High Confidence
-    </a>
-
-    <a href="?filter=low"
-       class="px-4 py-2 rounded-xl text-xs font-bold uppercase
-       {% if filter == 'low' %}
-       bg-[#2563EB] text-white
-       {% else %}
-       bg-gray-100 text-gray-600
-       {% endif %}">
-        Low Confidence
-    </a>
-
-    <a href="{% url 'history:history_list' %}"
-       class="px-4 py-2 rounded-xl text-xs font-bold uppercase
-       {% if not filter %}
-       bg-[#2563EB] text-white
-       {% else %}
-       bg-gray-100 text-gray-600
-       {% endif %}">
-        All
-    </a>
-</div>
-
-<div class="space-y-4">
-{% for scan in scans %}
-
-<div class="bg-white p-4 rounded-agri shadow-soft border border-gray-100 flex items-center gap-4">
-
-    <div class="w-20 h-20 rounded-lg overflow-hidden bg-gray-100 border">
-        {% if scan.image %}
-            <img src="{{ scan.image.url }}" class="w-full h-full object-cover">
-        {% endif %}
+<div class="max-w-7xl mx-auto">
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <div class="bg-slate-50 border border-slate-100 rounded-[2.5rem] p-8 shadow-[0_10px_30px_rgba(0,0,0,0.04)]">
+            <h2 class="text-4xl font-black text-gray-800">{{ scan_count }}</h2>
+            <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mt-1">Total Scans</p>
+        </div>
+        <div class="bg-orange-50 border border-orange-100 rounded-[2.5rem] p-8 shadow-[0_10px_30px_rgba(249,115,22,0.05)]">
+            <h2 class="text-4xl font-black text-orange-900">{{ cattle_count }}</h2>
+            <p class="text-xs font-bold text-orange-400 uppercase tracking-widest mt-1">Cattle</p>
+        </div>
+        <div class="bg-blue-50 border border-blue-100 rounded-[2.5rem] p-8 shadow-[0_10px_30px_rgba(37,99,235,0.05)]">
+            <h2 class="text-4xl font-black text-blue-900">{{ buffalo_count }}</h2>
+            <p class="text-xs font-bold text-blue-400 uppercase tracking-widest mt-1">Buffalo</p>
+        </div>
     </div>
 
-    <div class="flex-grow">
-        <h3 class="font-bold text-gray-900">{{ scan.breed_name }}</h3>
-        <p class="text-xs text-gray-400">{{ scan.scanned_at|date:"D, d M Y | h:i A" }}</p>
-        <p class="font-bold text-green-600">{{ scan.confidence_score }}%</p>
+    <h3 class="text-2xl font-black text-gray-800 mb-8 ml-2">Recent Scans</h3>
+
+    <div class="space-y-8 mb-12">
+        {% for scan in scans %}
+        <div class="bg-white rounded-[3rem] p-8 border border-gray-100 shadow-[0_15px_40px_rgba(0,0,0,0.05)] transition-all hover:shadow-[0_25px_60px_rgba(0,0,0,0.1)] group">
+            <div class="flex flex-col lg:flex-row lg:items-center gap-8">
+                
+                <div class="flex items-center space-x-6 lg:w-1/4">
+                    <div class="w-20 h-20 rounded-3xl overflow-hidden shadow-lg transform group-hover:scale-105 transition-transform">
+                        {% if scan.image %}
+                        <img src="{{ scan.image.url }}" class="w-full h-full object-cover">
+                        {% endif %}
+                    </div>
+                    <div>
+                        <h4 class="text-2xl font-black text-gray-800">{{ scan.breed_name }}</h4>
+                        <p class="text-xs font-bold text-gray-400 italic">
+                            <i class="fa-regular fa-clock mr-1"></i> {{ scan.scanned_at|date:"M d, Y, h:i A" }}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex-1 grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-emerald-50/50 p-5 rounded-3xl border border-emerald-100">
+                        <p class="text-[10px] font-black text-emerald-400 uppercase tracking-widest">Confidence</p>
+                        <p class="text-xl font-black text-emerald-600">{{ scan.confidence_score }}%</p>
+                    </div>
+                    <div class="bg-blue-50/50 p-5 rounded-3xl border border-blue-100">
+                        <p class="text-[10px] font-black text-blue-400 uppercase tracking-widest">Health</p>
+                        <p class="text-xl font-black text-blue-600">Excellent</p>
+                    </div>
+                    <div class="bg-orange-50/50 p-5 rounded-3xl border border-orange-100">
+                        <p class="text-[10px] font-black text-orange-400 uppercase tracking-widest">Age</p>
+                        <p class="text-xl font-black text-orange-600">3-4 years</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-end justify-between gap-4">
+                    <span class="{% if scan.cattle_type == 'Cattle' %} bg-orange-600 {% else %} bg-blue-600 {% endif %} text-white text-[10px] font-black px-6 py-2 rounded-xl uppercase shadow-lg">
+                        {{ scan.cattle_type }}
+                    </span>
+                    <div class="flex space-x-2">
+                        <a href="{% url 'history:history_detail' scan.id %}" class="bg-slate-100 text-gray-700 px-6 py-2.5 rounded-xl text-xs font-bold hover:bg-slate-200 transition-colors">Details</a>
+                        <form action="{% url 'history:history_delete' scan.id %}" method="POST" onsubmit="return confirm('Delete this scan?');">
+                            {% csrf_token %}
+                            <button type="submit" class="bg-orange-50 text-orange-600 px-6 py-2.5 rounded-xl text-xs font-bold hover:bg-orange-600 hover:text-white transition-all">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="text-center py-20 bg-white rounded-[4rem] border-4 border-dashed border-gray-100">
+            <span class="text-6xl block mb-6 opacity-20">📂</span>
+            <p class="text-xl font-black text-gray-300">No scans found in your history.</p>
+        </div>
+        {% endfor %}
     </div>
 
-    <a href="{% url 'history:history_detail' scan.id %}"
-       class="w-10 h-10 rounded-full bg-blue-50 text-[#2563EB]
-              flex items-center justify-center hover:bg-[#2563EB] hover:text-white">
-        <i class="fa-solid fa-eye"></i>
-    </a>
-
+    {% if scans %}
+    <div class="flex justify-center mb-10">
+        <button class="bg-white border border-gray-100 px-10 py-4 rounded-2xl text-sm font-black text-blue-600 shadow-xl hover:shadow-2xl transition-all">
+            Load More Results
+        </button>
+    </div>
+    {% endif %}
 </div>
-
-{% empty %}
-
-<div class="text-center py-20 bg-white rounded-agri shadow-soft border border-dashed border-gray-200">
-    <p class="text-gray-400 font-bold">No recognition history found.</p>
-    <a href="{% url 'recognition:upload_image' %}"
-       class="text-[#2563EB] text-xs font-black uppercase mt-2 inline-block">
-        Start First Scan
-    </a>
-</div>
-
-{% endfor %}
-</div>
-
 {% endblock %}

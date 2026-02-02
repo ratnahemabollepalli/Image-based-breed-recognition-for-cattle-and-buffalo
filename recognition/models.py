@@ -8,14 +8,32 @@ class BreedScan(models.Model):
         ('Buffalo', 'Buffalo'),
     )
 
-    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='scans')
+    AI_SOURCES = (
+        ('gemini', 'Gemini'),
+        ('local', 'Local Model'),
+    )
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='scans'
+    )
+
+    breed = models.ForeignKey(
+        'breeds.Breed',
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name='scans'
+    )
+
     image = models.ImageField(upload_to='scans/%Y/%m/%d/')
     breed_name = models.CharField(max_length=100)
     cattle_type = models.CharField(max_length=10, choices=CATTLE_TYPES)
     confidence_score = models.FloatField()
+    ai_source = models.CharField(max_length=20, choices=AI_SOURCES, default='gemini')
+    processing_time_ms = models.PositiveIntegerField(null=True, blank=True)
     scanned_at = models.DateTimeField(auto_now_add=True)
-
-    # ✅ ADD THIS LINE
     is_validated = models.BooleanField(default=False)
 
     def __str__(self):

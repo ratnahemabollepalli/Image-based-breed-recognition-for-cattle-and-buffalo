@@ -1,33 +1,33 @@
 {% extends 'partials/base_admin.html' %}
 
 {% block content %}
-<div class="max-w-xl mx-auto mt-20 bg-white p-10 rounded-2xl shadow border text-center">
+<div class="max-w-xl mx-auto mt-24 bg-white p-12 rounded-3xl shadow-xl border border-gray-100 text-center">
 
-    <h1 class="text-2xl font-bold mb-4 text-red-600">
+    <div class="text-red-500 text-5xl mb-6">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+    </div>
+
+    <h1 class="text-2xl font-black text-gray-800 mb-4">
         Delete Breed
     </h1>
 
-    <p class="text-gray-600 mb-6">
-        Are you sure you want to delete
-        <strong>{{ breed.name }}</strong>?
+    <p class="text-gray-500 mb-8">
+        Are you sure you want to permanently delete
+        <span class="font-bold text-gray-800">{{ breed.name }}</span>?
     </p>
 
-    <form method="post">
+    <form method="post" class="flex justify-center gap-4">
         {% csrf_token %}
+        <a href="{% url 'breeds:admin_breed_manage' %}"
+           class="px-6 py-3 rounded-xl border font-bold">
+            Cancel
+        </a>
 
-        <div class="flex justify-center gap-4">
-            <a href="{% url 'breeds:admin_breed_manage' %}"
-               class="px-6 py-3 border rounded-xl text-gray-600 hover:bg-gray-50">
-                Cancel
-            </a>
-
-            <button type="submit"
-                    class="px-6 py-3 bg-red-500 text-white rounded-xl font-bold hover:bg-red-600">
-                Delete
-            </button>
-        </div>
-
+        <button type="submit"
+                class="px-6 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-black">
+            Delete
+        </button>
     </form>
-
 </div>
 {% endblock %}
+    

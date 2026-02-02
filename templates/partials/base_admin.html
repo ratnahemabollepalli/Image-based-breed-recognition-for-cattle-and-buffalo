@@ -1,84 +1,195 @@
-{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin Core | CattleBreed AI</title>
+    <meta charset="UTF-8">
+    <title>Livestock AI | Admin Panel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind + Icons -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-<style>
-body { font-family: 'Poppins', sans-serif; background:#F9FAFB; }
-.sidebar-collapsed { width: 80px !important; }
-.sidebar-collapsed span { display:none; }
-.main-expanded { margin-left:80px !important; }
-</style>
+    <style>
+        body {
+            font-family: Inter, sans-serif;
+            background: #f8fafc;
+        }
 
-<script>
-function toggleSidebar(){
-    document.getElementById('sidebar').classList.toggle('sidebar-collapsed');
-    document.getElementById('main').classList.toggle('main-expanded');
-}
-</script>
+        /* SIDEBAR WIDTH CONTROL (IMPORTANT) */
+        .sidebar {
+            width: 18rem;              /* expanded */
+            transition: width 0.3s ease;
+        }
 
+        .sidebar.collapsed {
+            width: 6rem;               /* collapsed */
+        }
+
+        /* NAV LINKS */
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            border-radius: 14px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            color: #475569;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .active {
+            background: linear-gradient(90deg, #0f9d58, #10b981);
+            color: #ffffff;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
+        }
+
+        /* COLLAPSED STATE */
+        .sidebar.collapsed .label {
+            display: none;
+        }
+
+        .sidebar.collapsed .nav-link {
+            justify-content: center;
+        }
+
+        .sidebar.collapsed .brand {
+            justify-content: center;
+        }
+
+        .sidebar.collapsed .logout-btn {
+            justify-content: center;
+        }
+    </style>
 </head>
 
 <body class="flex min-h-screen">
 
-<!-- SIDEBAR -->
-<aside id="sidebar" class="w-64 bg-white border-r border-gray-200 flex flex-col fixed h-full z-50 transition-all duration-300">
+<!-- ================= SIDEBAR ================= -->
+<aside id="adminSidebar"
+       class="sidebar bg-white border-r border-gray-100 p-6 flex flex-col">
 
-    <div class="p-6 border-b border-gray-100 flex justify-between items-center">
-        <div class="flex items-center gap-3 text-[#0F9D58]">
-            <i class="fa-solid fa-gauge-high text-xl"></i>
-            <span class="font-bold">Admin Core</span>
+    <!-- BRAND -->
+    <div class="brand flex items-center justify-between mb-8">
+        <div class="flex items-center gap-3 overflow-hidden">
+            <div class="bg-emerald-100 w-12 h-12 rounded-xl flex items-center justify-center text-xl">
+                🐄
+            </div>
+            <div class="label whitespace-nowrap">
+                <h1 class="font-black text-gray-800 leading-none">Livestock AI</h1>
+                <p class="text-[10px] uppercase tracking-widest text-gray-400 font-bold">
+                    Admin Panel
+                </p>
+            </div>
         </div>
-        <button onclick="toggleSidebar()" class="text-gray-400 hover:text-black">
+
+        <!-- TOGGLE BUTTON -->
+        <button onclick="toggleSidebar()" class="text-gray-400 hover:text-emerald-600">
             <i class="fa-solid fa-bars"></i>
         </button>
     </div>
 
-    <nav class="flex-grow p-4 space-y-2 mt-4 text-sm font-semibold">
+    <hr class="border-gray-100 mb-4">
 
-        <a href="{% url 'portal:admin_dashboard' %}" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-green-50">
-            <i class="fa-solid fa-chart-line w-5"></i>
-            <span>System Overview</span>
+    <!-- NAV -->
+    <nav class="space-y-2 flex-1">
+        <a href="{% url 'portal:admin_dashboard' %}"
+           id="nav-dashboard"
+           class="nav-link">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span class="label">Dashboard</span>
         </a>
 
-        <!-- FIXED LINK → admin breed manager -->
-        <a href="{% url 'breeds:admin_breed_manage' %}" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-green-50">
-            <i class="fa-solid fa-list-check w-5"></i>
-            <span>Breed Management</span>
+        <a href="{% url 'portal:admin_analytics' %}"
+           id="nav-analytics"
+           class="nav-link">
+            <i class="fa-solid fa-chart-column"></i>
+            <span class="label">Analytics</span>
         </a>
 
-        <a href="{% url 'portal:admin_analytics' %}" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-green-50">
-            <i class="fa-solid fa-database w-5"></i>
-            <span>Dataset Hub</span>
+        <a href="{% url 'portal:admin_dataset_review' %}"
+            class="nav-link">
+                <i class="fa-solid fa-layer-group"></i>
+                <span class="label">Dataset Review</span>
         </a>
 
-        <a href="{% url 'notifications:notification_list' %}" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-green-50">
-            <i class="fa-solid fa-bullhorn w-5"></i>
-            <span>Broadcasts</span>
+        <a href="{% url 'breeds:admin_breed_manage' %}"
+           class="nav-link">
+            <i class="fa-solid fa-dna"></i>
+            <span class="label">Manage Breeds</span>
         </a>
-
     </nav>
 
-    <div class="p-4 border-t text-xs uppercase text-gray-400">
-        <a href="{% url 'portal:user_dashboard' %}" class="flex items-center gap-2 hover:text-[#0F9D58]">
-            <i class="fa-solid fa-arrow-right-from-bracket"></i>
-            <span>Exit</span>
-        </a>
-    </div>
+    <hr class="border-gray-100 my-6">
 
+    <!-- LOGOUT -->
+    <form action="{% url 'logout' %}" method="post">
+        {% csrf_token %}
+        <button
+            class="logout-btn w-full flex items-center justify-center gap-3
+                   bg-red-50 hover:bg-red-600 hover:text-white
+                   text-red-600 font-black py-3 rounded-xl transition">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            <span class="label">Logout</span>
+        </button>
+    </form>
 </aside>
 
-<!-- MAIN -->
-<main id="main" class="ml-64 flex-grow p-8 transition-all duration-300">
-{% block content %}{% endblock %}
+<!-- ================= MAIN ================= -->
+<main class="flex-1">
+
+    <!-- HEADER -->
+    <header
+        class="h-20 bg-white border-b border-gray-100
+               flex items-center justify-between px-10 sticky top-0 z-20">
+        <div>
+            <h2 class="text-xl font-black text-gray-800">
+                Admin Dashboard
+            </h2>
+            <p class="text-xs text-gray-400 font-bold uppercase tracking-widest">
+                System Overview
+            </p>
+        </div>
+
+        <div class="text-sm font-bold text-gray-500">
+            Logged in as
+            <span class="text-emerald-600">
+                {{ request.user.email }}
+            </span>
+        </div>
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <div class="p-10 max-w-7xl mx-auto">
+        {% block content %}{% endblock %}
+    </div>
+
 </main>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+    function toggleSidebar() {
+        document
+            .getElementById('adminSidebar')
+            .classList.toggle('collapsed');
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const path = window.location.pathname;
+
+        if (path.includes('analytics')) {
+            document.getElementById('nav-analytics')?.classList.add('active');
+        } else {
+            document.getElementById('nav-dashboard')?.classList.add('active');
+        }
+    });
+</script>
 
 </body>
 </html>

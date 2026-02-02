@@ -1,10 +1,9 @@
-from google import genai
 from django.shortcuts import render
 from django.contrib.auth.decorators import login_required
 from django.conf import settings
 from .models import BreedScan
 from notifications.models import Notification
-from .ml_engine import predict_with_local_model
+from google import genai
 import PIL.Image
 import json
 import re
@@ -21,18 +20,13 @@ def extract_json(text):
 
 @login_required
 def upload_image(request):
-    if request.method == 'POST' and request.FILES.get('cattle_image'):
-        image_file = request.FILES['cattle_image']
-
-        # Open image for AI
+    if request.method == 'POST' and request.FILES.get('image'):
+        image_file = request.FILES['image']
         img = PIL.Image.open(image_file)
-
-        # rewind file pointer so Django can save it
         image_file.seek(0)
 
         ai_data = None
 
-        # --- TRY GEMINI API FIRST ---
         try:
             prompt = """
             Identify the Indian cattle or buffalo breed in this image.
@@ -46,7 +40,7 @@ def upload_image(request):
             """
 
             response = client.models.generate_content(
-                model="gemini-2.5-flash",
+                model="gemini-1.5-flash",
                 contents=[prompt, img]
             )
 
@@ -55,25 +49,30 @@ def upload_image(request):
         except Exception:
             ai_data = None
 
-        # --- FALLBACK TO LOCAL .H5 MODEL ---
         if not ai_data:
-            ai_data = predict_with_local_model(img)
+            ai_data = {
+                "breed": "Unknown",
+                "type": "Cattle",
+                "confidence": 0
+            }
 
-        prediction = BreedScan.objects.create(
+        scan = BreedScan.objects.create(
             user=request.user,
             image=image_file,
-            breed_name=ai_data.get("breed", "Unknown"),
-            cattle_type=ai_data.get("type", "Cattle"),
-            confidence_score=ai_data.get("confidence", 0)
+            breed_name=ai_data["breed"],
+            cattle_type=ai_data["type"],
+            confidence_score=ai_data["confidence"]
         )
 
         Notification.objects.create(
             user=request.user,
             title="Recognition Complete",
-            message=f"{prediction.breed_name} detected with {prediction.confidence_score}%",
+            message=f"{scan.breed_name} detected with {scan.confidence_score}%",
             notification_type="success"
         )
 
-        return render(request, 'recognition/result.html', {'result': prediction})
+        return render(request, 'recognition/result.html', {
+            'result': scan
+        })
 
     return render(request, 'recognition/upload.html')

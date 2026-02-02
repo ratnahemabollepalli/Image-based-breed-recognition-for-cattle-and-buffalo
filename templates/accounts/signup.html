@@ -1,77 +1,153 @@
-{% extends 'base1.html' %}
-{% load i18n %}
-{% block title %}Create Account | CattleBreed AI System{% endblock %}
-
+{% extends "base1.html" %}
 {% block content %}
-<div class="flex items-center justify-center py-20 px-4 min-h-[85vh]">
-    <div class="max-w-md w-full bg-white p-10 rounded-[2rem] border border-gray-100 shadow-2xl transition-all duration-500 hover:shadow-[#0F9D58]/10">
-        
-        <div class="text-center mb-8">
-            <div class="w-20 h-20 bg-[#F6FFF8] border-2 border-[#0F9D58]/20 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-sm transition-transform hover:rotate-12">
-                <i class="fa-solid fa-user-plus text-3xl text-[#0F9D58]"></i>
-            </div>
-            <h2 class="text-3xl font-bold text-gray-900 tracking-tight">
-                Create <span class="text-[#0F9D58]">Account</span>
-            </h2>
-            <p class="mt-2 text-[11px] font-bold text-gray-400 uppercase tracking-[0.2em]">
-                Join the Livestock Recognition Network
-            </p>
-        </div>
-
-        <form class="space-y-5" method="POST">
-            {% csrf_token %}
-            
-            <div class="space-y-4">
-                <div class="relative group">
-                    <label class="text-[10px] font-black uppercase tracking-widest text-gray-400 ml-1 mb-1 block">Account Type</label>
-                    <i class="fa-solid fa-users-gear absolute left-4 bottom-4 text-gray-300 group-focus-within:text-[#0F9D58] transition-colors z-10"></i>
-                    <select name="role" required 
-                            class="w-full pl-12 pr-4 py-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#0F9D58] focus:ring-4 focus:ring-[#0F9D58]/10 outline-none font-medium text-gray-700 transition-all appearance-none cursor-pointer">
-                        <option value="farmer">Farmer / Livestock Owner</option>
-                        <option value="admin">Administrator / Researcher</option>
-                    </select>
-                    <i class="fa-solid fa-chevron-down absolute right-4 bottom-4 text-gray-300 pointer-events-none"></i>
-                </div>
-
-                <div class="relative group">
-                    <label class="text-[10px] font-black uppercase tracking-widest text-gray-400 ml-1 mb-1 block">Email Address</label>
-                    <i class="fa-solid fa-at absolute left-4 bottom-4 text-gray-300 group-focus-within:text-[#0F9D58] transition-colors"></i>
-                    <input name="email" type="email" required placeholder="name@domain.com"
-                           class="w-full pl-12 pr-4 py-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#0F9D58] focus:ring-4 focus:ring-[#0F9D58]/10 outline-none font-medium text-gray-700 transition-all">
-                </div>
-                
-                <div class="relative group">
-                    <label class="text-[10px] font-black uppercase tracking-widest text-gray-400 ml-1 mb-1 block">Security Password</label>
-                    <i class="fa-solid fa-shield-halved absolute left-4 bottom-4 text-gray-300 group-focus-within:text-[#0F9D58] transition-colors"></i>
-                    <input name="password" type="password" required placeholder="••••••••"
-                           class="w-full pl-12 pr-4 py-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#0F9D58] focus:ring-4 focus:ring-[#0F9D58]/10 outline-none font-medium text-gray-700 transition-all">
-                </div>
-            </div>
-
-            <div class="bg-[#F6FFF8] p-5 rounded-2xl border border-[#0F9D58]/20 flex items-start gap-4">
-                <i class="fa-solid fa-envelope-circle-check text-[#0F9D58] mt-1"></i>
-                <p class="text-[10px] text-gray-500 font-bold uppercase tracking-widest leading-relaxed">
-                    A secure verification code will be sent to your email to activate your profile[cite: 821, 1008].
-                </p>
-            </div>
-
-            <div class="flex items-center justify-center text-[11px] font-bold uppercase tracking-widest">
-                <span class="text-gray-400 mr-2">Already have an account?</span>
-                <a href="{% url 'login' %}" class="text-[#14B8A6] hover:text-[#0F9D58] transition-colors underline underline-offset-4">Sign In</a>
-            </div>
-
-            <button type="submit"
-                class="btn-glow w-full bg-[#0F9D58] text-white font-bold py-4 rounded-xl uppercase tracking-[0.2em] text-xs flex items-center justify-center gap-3 active:scale-95 transition-all shadow-lg shadow-[#0F9D58]/20">
-                <i class="fa-solid fa-paper-plane"></i> Initialize Registration
-            </button>
-        </form>
-    </div>
-</div>
 
 <style>
-    /* Glowing button from design system */
-    .btn-glow:hover {
-        box-shadow: 0 0 25px rgba(15, 157, 88, 0.4);
-    }
+/* page gradient shadow background */
+.signup-bg {
+    background: radial-gradient(circle at top left, rgba(15,157,88,0.10), transparent 50%),
+                radial-gradient(circle at bottom right, rgba(37,99,235,0.08), transparent 50%);
+    padding: 40px;
+    border-radius: 24px;
+}
 </style>
+
+<div class="signup-bg">
+
+<div style="display:flex; gap:60px; flex-wrap:wrap; align-items:flex-start;">
+
+<!-- LEFT INFO PANEL -->
+<div style="flex:1; min-width:420px;">
+
+<div class="card" style="
+padding:36px;
+background:linear-gradient(135deg,#ECFFF5,#F8FFFB);
+border:1px solid #D1FAE5;
+box-shadow:0 20px 40px rgba(15,157,88,0.08);
+">
+
+<div style="display:flex; align-items:center; gap:14px; margin-bottom:20px;">
+<div style="
+width:52px;height:52px;
+background:#0F9D58;
+border-radius:14px;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-size:22px;
+box-shadow:0 8px 18px rgba(15,157,88,0.25);
+">
+<i class="fa-solid fa-user-plus"></i>
+</div>
+
+<div>
+<div style="font-weight:700;font-size:20px;">Create Your Account</div>
+<div style="font-size:13px;color:#6B7280;">Livestock Recognition Network</div>
+</div>
+</div>
+
+<p style="color:#6B7280; font-size:15px; line-height:1.6;">
+Join thousands of livestock owners using AI-powered breed recognition.
+Secure your account and access intelligent classification, history tracking,
+and professional analytics.
+</p>
+
+<div style="margin-top:24px; display:flex; flex-direction:column; gap:14px;">
+
+<div class="card feature-card fade-green">
+<i class="fa-solid fa-shield-halved" style="font-size:20px;color:#16A34A;"></i>
+<div>
+<strong>Secure Verification</strong>
+<div style="color:#6B7280;font-size:14px;">
+Email confirmation protects your livestock data
+</div>
+</div>
+</div>
+
+<div class="card feature-card fade-blue">
+<i class="fa-solid fa-database" style="font-size:20px;color:#2563EB;"></i>
+<div>
+<strong>Cloud History Backup</strong>
+<div style="color:#6B7280;font-size:14px;">
+All scans stored safely and permanently
+</div>
+</div>
+</div>
+
+<div class="card feature-card fade-purple">
+<i class="fa-solid fa-brain" style="font-size:20px;color:#9333EA;"></i>
+<div>
+<strong>AI Recognition Access</strong>
+<div style="color:#6B7280;font-size:14px;">
+Instant breed classification with analytics
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- RIGHT SIGNUP FORM -->
+<div style="flex:1; min-width:360px;">
+
+<div class="card login-card" style="
+padding:40px;
+background:white;
+border:1px solid #E5E7EB;
+box-shadow:0 25px 50px rgba(0,0,0,0.08);
+">
+
+<h2 style="text-align:center;margin-top:0;">Create Account</h2>
+<p style="text-align:center;color:#6B7280;">Register to start using Livestock AI</p>
+
+<form method="POST">
+{% csrf_token %}
+
+<label>Account Type</label>
+<select name="role" required
+style="width:100%;padding:14px;border-radius:12px;border:1px solid #E5E7EB;margin-bottom:14px;">
+<option value="farmer">Farmer</option>
+<option value="admin">Administrator</option>
+</select>
+
+<label>Email Address</label>
+<input name="email" type="email" required placeholder="name@domain.com"
+style="width:100%;padding:14px;border-radius:12px;border:1px solid #E5E7EB;margin-bottom:14px;">
+
+<label>Password</label>
+<input name="password" type="password" required placeholder="••••••••"
+style="width:100%;padding:14px;border-radius:12px;border:1px solid #E5E7EB;">
+
+<div style="
+background:#F6FFF8;
+border:1px solid #D1FAE5;
+padding:14px;
+border-radius:12px;
+margin:18px 0;
+font-size:13px;
+color:#6B7280;
+box-shadow:0 6px 14px rgba(15,157,88,0.06);
+">
+<i class="fa-solid fa-envelope-circle-check" style="color:#0F9D58;"></i>
+A verification code will be sent to activate your profile.
+</div>
+
+<button type="submit" class="btn-primary">
+<i class="fa-solid fa-paper-plane"></i> Initialize Registration
+</button>
+
+<div style="text-align:center;margin-top:18px;">
+Already have an account?
+<a href="{% url 'login' %}" class="link-underline">Sign In</a>
+</div>
+
+</form>
+
+</div>
+</div>
+
+</div>
+</div>
+
 {% endblock %}

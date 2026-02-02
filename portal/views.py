@@ -11,7 +11,7 @@ from django.http import JsonResponse
 from django.db.models import Count
 from django.utils import timezone
 from datetime import timedelta
-
+from django.db import models
 from recognition.models import BreedScan
 from breeds.models import Breed
 from notifications.models import Notification
@@ -34,20 +34,147 @@ def landing_view(request):
 
 @login_required
 def user_dashboard(request):
-    user_scans = BreedScan.objects.filter(user=request.user)
+    user = request.user
+    today = timezone.now().date()
+    user_scans = BreedScan.objects.filter(user=user)
+
+    total_scans = user_scans.count()
+
+    # =========================================================
+    # WEEKLY ACTIVITY (LAST 7 DAYS)
+    # =========================================================
+    start_week = today - timedelta(days=6)
+
+    week_data = (
+        user_scans
+        .filter(scanned_at__date__range=[start_week, today])
+        .extra(select={'day': "date(scanned_at)"})
+        .values('day')
+        .annotate(total=Count('id'))
+    )
+
+    week_map = {str(item['day']): item['total'] for item in week_data}
+    max_w = max(week_map.values(), default=1) or 1
+
+    weekly_activity = []
+    for i in range(7):
+        day = start_week + timedelta(days=i)
+        val = week_map.get(str(day), 0)
+        weekly_activity.append((
+            day.strftime('%a'),
+            val,
+            int((val / max_w) * 100)
+        ))
+
+    # =========================================================
+    # MONTHLY ACTIVITY (LAST 4 WEEKS)
+    # =========================================================
+    monthly_raw = []
+    for i in range(3, -1, -1):
+        w_start = today - timedelta(days=(i + 1) * 7)
+        w_end = today - timedelta(days=i * 7)
+        count = user_scans.filter(
+            scanned_at__date__gt=w_start,
+            scanned_at__date__lte=w_end
+        ).count()
+        monthly_raw.append((f"Week {4 - i}", count))
+
+    max_m = max([x[1] for x in monthly_raw], default=1) or 1
+    monthly_activity = [(l, v, int((v / max_m) * 100)) for l, v in monthly_raw]
+
+    # =========================================================
+    # YEARLY ACTIVITY (LAST 12 MONTHS)
+    # =========================================================
+    yearly_raw = []
+    for i in range(11, -1, -1):
+        m_date = today.replace(day=1) - timedelta(days=i * 30)
+        count = user_scans.filter(
+            scanned_at__year=m_date.year,
+            scanned_at__month=m_date.month
+        ).count()
+        yearly_raw.append((m_date.strftime('%b'), count))
+
+    max_y = max([x[1] for x in yearly_raw], default=1) or 1
+    yearly_activity = [(l, v, int((v / max_y) * 100)) for l, v in yearly_raw]
+
+    # =========================================================
+    # TOP BREEDS
+    # =========================================================
+    top_breeds = (
+        user_scans
+        .values('breed_name', 'cattle_type')
+        .annotate(count=Count('id'))
+        .order_by('-count')[:3]
+    )
+
+    # =========================================================
+    # METRICS
+    # =========================================================
+    unique_breeds = user_scans.values('breed_name').distinct().count()
+    total_breeds = Breed.objects.filter(is_active=True).count()
+
+    avg_confidence = round(
+        user_scans.aggregate(avg=models.Avg('confidence_score'))['avg'] or 0,
+        1
+    )
+
+    high_confidence = user_scans.filter(confidence_score__gte=90).count()
+    success_rate = round((high_confidence / total_scans) * 100, 1) if total_scans else 0
+
+    cattle_count = user_scans.filter(cattle_type='Cattle').count()
+    buffalo_count = user_scans.filter(cattle_type='Buffalo').count()
+    total_types = cattle_count + buffalo_count or 1
+    # =========================================================
+    # CURRENT MONTH SUMMARY
+    # =========================================================
+    current_month = today.month
+    current_year = today.year
+
+    month_scans = user_scans.filter(
+        scanned_at__year=current_year,
+        scanned_at__month=current_month
+    )
+
+    month_total_scans = month_scans.count()
+
+    month_new_breeds = month_scans.values('breed_name').distinct().count()
+
+    month_avg_confidence = round(
+        month_scans.aggregate(avg=models.Avg('confidence_score'))['avg'] or 0,
+        1
+    )
+
+    month_active_days = (
+        month_scans
+        .extra(select={'day': "date(scanned_at)"})
+        .values('day')
+        .distinct()
+        .count()
+    )
 
     context = {
-        'total_scans': user_scans.count(),
-        'this_week': user_scans.filter(
-            scanned_at__gte=timezone.now() - timedelta(days=7)
-        ).count(),
-        'breeds_found': user_scans.values('breed_name').distinct().count(),
-        'avg_accuracy': '94.5%',
-        'recent_scans': user_scans.order_by('-scanned_at')[:5],
-        'unread_notifications': Notification.objects.filter(
-            user=request.user,
-            is_read=False
-        ).count(),
+        'total_scans': total_scans,
+        'accuracy': int(avg_confidence),
+        'unique_breeds': unique_breeds,
+        'total_breeds': total_breeds,
+        'avg_confidence': avg_confidence,
+        'success_rate': success_rate,
+
+        'weekly_activity': weekly_activity,
+        'monthly_activity': monthly_activity,
+        'yearly_activity': yearly_activity,
+
+        'top_breeds': top_breeds,
+
+        'cattle_count': cattle_count,
+        'buffalo_count': buffalo_count,
+        'cattle_pct': int((cattle_count / total_types) * 100),
+        'buffalo_pct': int((buffalo_count / total_types) * 100),
+        'month_name': today.strftime('%B'),
+        'month_total_scans': month_total_scans,
+        'month_new_breeds': month_new_breeds,
+        'month_avg_confidence': month_avg_confidence,
+        'month_active_days': month_active_days,
     }
 
     return render(request, 'portal/user_dashboard.html', context)
@@ -127,7 +254,7 @@ def admin_analytics_view(request):
         is_validated=False
     ).order_by('-scanned_at')[:10]
 
-    return render(request, 'portal/admin_dataset.html', {
+    return render(request, 'dashboards/analytics.html', {
         'labels': [b['breed_name'] for b in breed_counts],
         'data': [b['total'] for b in breed_counts],
         'recent_uploads': recent_uploads,
@@ -166,3 +293,31 @@ def dataset_discard(request, scan_id):
     scan.delete()
     messages.warning(request, "Image discarded.")
     return redirect('portal:admin_analytics')
+
+def about_page(request):
+    """View function for the About page"""
+    return render(request, 'portal/about.html')
+
+@login_required
+def user_home(request):
+    """
+    Authenticated user Home page
+    """
+    return render(request, 'portal/home.html')
+
+@user_passes_test(lambda u: u.is_superuser)
+def admin_dataset_review(request):
+    pending_scans = (
+        BreedScan.objects
+        .filter(is_validated=False)
+        .order_by('-scanned_at')
+    )
+
+    context = {
+        'pending_scans': pending_scans,
+        'pending_count': pending_scans.count(),
+        'validated_count': BreedScan.objects.filter(is_validated=True).count(),
+        'total_scans': BreedScan.objects.count(),
+    }
+
+    return render(request, 'dashboards/dataset_review.html', context)

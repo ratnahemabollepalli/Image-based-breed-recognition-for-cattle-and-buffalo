@@ -1,151 +1,171 @@
-{% extends 'partials/base_user.html' %}
+{% extends 'base_portal.html' %}
 {% load static %}
 
 {% block content %}
-<div class="bg-gradient-to-r from-[#8B5CF6] to-[#D946EF] -mx-6 -mt-6 p-10 mb-8 text-white rounded-b-[2.5rem] relative shadow-lg">
-    <div class="absolute top-6 left-6">
-        <a href="{% url 'portal:user_dashboard' %}" class="hover:opacity-80 text-white transition-all">
-            <i class="fa-solid fa-arrow-left"></i>
+<div class="max-w-6xl mx-auto p-6 bg-[#F8FAFC] min-h-screen">
+
+    <div class="bg-gradient-to-r from-[#00A36C] to-[#059669] rounded-[2rem] p-8 mb-10 flex justify-between items-center text-white relative shadow-xl overflow-hidden">
+        <div class="flex items-center gap-6 z-10">
+            <div class="relative">
+                {% if profile.profile_picture %}
+                    <img src="{{ profile.profile_picture.url }}" class="w-24 h-24 rounded-full border-4 border-white/30 object-cover">
+                {% else %}
+                    <div class="w-24 h-24 bg-white rounded-full flex items-center justify-center text-[#00A36C] text-4xl font-black shadow-inner">
+                        {{ user.email|slice:":1"|upper }}
+                    </div>
+                {% endif %}
+            </div>
+            <div>
+                <h2 class="text-3xl font-black tracking-tight">{{ profile.full_name|default:"Farmer" }}</h2>
+                <p class="text-white/80 font-bold uppercase text-xs tracking-widest">Premium Member</p>
+                <div class="mt-3 bg-white/20 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 border border-white/10 w-fit">
+                    <i class="fa-solid fa-envelope"></i> {{ user.email }}
+                </div>
+            </div>
+        </div>
+        <a href="{% url 'profiles:profile_edit' %}" class="bg-white/20 hover:bg-white/30 px-6 py-2.5 rounded-xl font-bold text-sm transition-all border border-white/20 z-10 backdrop-blur-sm">
+            <i class="fa-solid fa-user-pen mr-2"></i>Edit Profile
         </a>
-    </div>
-    
-    <div class="text-center">
-        <div class="relative inline-block mb-4">
-
-            {% if profile.profile_picture %}
-                <img src="{{ profile.profile_picture.url }}"
-                     class="w-24 h-24 rounded-full border-4 border-white/30 shadow-2xl object-cover mx-auto">
-            {% else %}
-                <img src="https://ui-avatars.com/api/?name={{ profile.full_name|default:user.email }}"
-                     class="w-24 h-24 rounded-full border-4 border-white/30 shadow-2xl object-cover mx-auto">
-            {% endif %}
-
-            <a href="{% url 'profiles:profile_edit' %}" class="absolute bottom-0 right-0 bg-[#D946EF] text-white w-8 h-8 rounded-full border-2 border-white flex items-center justify-center shadow-lg hover:scale-110 transition">
-                <i class="fa-solid fa-pen-to-square text-[10px]"></i>
-            </a>
-        </div>
-
-        <h1 class="text-xl font-bold leading-none">{{ profile.full_name|default:"USER" }}</h1>
-        <p class="text-[10px] opacity-80 uppercase tracking-widest font-semibold mt-1">Livestock Owner</p>
-        
-        <a href="{% url 'profiles:profile_edit' %}" class="mt-4 inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all border border-white/10">
-            <i class="fa-solid fa-user-gear"></i> Edit Profile
-        </a>
-    </div>
-</div>
-
-<div class="space-y-4 px-2">
-
-    <div class="bg-white p-6 rounded-[2rem] shadow-soft border border-gray-50 space-y-6">
-
-        <div class="flex items-center gap-4 group">
-            <div class="w-10 h-10 bg-gray-50 rounded-xl flex items-center justify-center text-gray-400 group-hover:text-[#8B5CF6] transition-colors">
-                <i class="fa-solid fa-user-tag text-xs"></i>
-            </div>
-            <div class="flex-grow">
-                <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest leading-none mb-1">Full Name</p>
-                <p class="text-sm font-semibold text-gray-700">{{ profile.full_name|default:"Not Set" }}</p>
-            </div>
-        </div>
-
-        <div class="flex items-center gap-4 group">
-            <div class="w-10 h-10 bg-gray-50 rounded-xl flex items-center justify-center text-gray-400">
-                <i class="fa-solid fa-envelope text-xs"></i>
-            </div>
-            <div class="flex-grow">
-                <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest leading-none mb-1">Email</p>
-                <p class="text-sm font-semibold text-gray-700 opacity-60">{{ user.email }}</p>
-            </div>
-        </div>
-
-        <div class="flex items-center gap-4 group">
-            <div class="w-10 h-10 bg-gray-50 rounded-xl flex items-center justify-center text-gray-400 group-hover:text-green-500 transition-colors">
-                <i class="fa-solid fa-phone text-xs"></i>
-            </div>
-            <div class="flex-grow">
-                <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest leading-none mb-1">Phone</p>
-                <p class="text-sm font-semibold text-gray-700">{{ profile.phone_number|default:"Not Set" }}</p>
-            </div>
-        </div>
-
-        <div class="flex items-center gap-4 group">
-            <div class="w-10 h-10 bg-gray-50 rounded-xl flex items-center justify-center text-gray-400 group-hover:text-red-400 transition-colors">
-                <i class="fa-solid fa-location-dot text-xs"></i>
-            </div>
-            <div class="flex-grow">
-                <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest leading-none mb-1">Location</p>
-                <p class="text-sm font-semibold text-gray-700">{{ profile.farm_location|default:"Not Set" }}</p>
-            </div>
-        </div>
-
+        <i class="fa-solid fa-cow absolute -right-4 -bottom-4 text-white/10 text-9xl rotate-12"></i>
     </div>
 
-    <div class="bg-white p-6 rounded-[2rem] shadow-soft border border-gray-50 space-y-4">
-        <h4 class="text-[10px] font-black text-gray-300 uppercase tracking-widest mb-2">Settings</h4>
-        
-        <div class="flex items-center justify-between py-2">
-            <div class="flex items-center gap-3">
-                <i class="fa-solid fa-language text-gray-400 text-sm"></i>
-                <p class="text-xs font-bold text-gray-700">App Language</p>
+    <h3 class="text-lg font-black mb-6 text-gray-700 uppercase tracking-wider">Your Statistics</h3>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+        <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100 flex justify-between items-center group hover:shadow-md transition-all">
+            <div>
+                <p class="text-gray-400 text-xs font-black uppercase tracking-widest mb-1">Scans Completed</p>
+                <p class="text-3xl font-black text-blue-600">{{ total_scans }}</p>
             </div>
-            <select class="bg-gray-50 border-none text-[10px] font-bold rounded-lg px-3 py-2 outline-none">
-                <option>English</option>
-                <option>Hindi</option>
-            </select>
+            <div class="bg-blue-50 text-blue-500 w-12 h-12 rounded-2xl flex items-center justify-center text-xl">
+                <i class="fa-solid fa-bolt-lightning"></i>
+            </div>
         </div>
-
-        <div class="flex items-center justify-between py-2">
-            <div class="flex items-center gap-3">
-                <i class="fa-solid fa-bell text-gray-400 text-sm"></i>
-                <p class="text-xs font-bold text-gray-700">Push Notifications</p>
+        <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100 flex justify-between items-center group hover:shadow-md transition-all">
+            <div>
+                <p class="text-gray-400 text-xs font-black uppercase tracking-widest mb-1">Avg Accuracy</p>
+                <p class="text-3xl font-black text-[#00A36C]">{{ avg_accuracy }}</p>
             </div>
-            <input type="checkbox" checked class="w-10 h-5 bg-gray-200 rounded-full appearance-none checked:bg-[#0F9D58] relative transition-all before:content-[''] before:absolute before:w-4 before:h-4 before:bg-white before:rounded-full before:top-0.5 before:left-0.5 checked:before:left-5 before:transition-all cursor-pointer">
+            <div class="bg-green-50 text-[#00A36C] w-12 h-12 rounded-2xl flex items-center justify-center text-xl">
+                <i class="fa-solid fa-bullseye"></i>
+            </div>
         </div>
-
-        {% if user.is_staff %}
-        <a href="{% url 'portal:admin_dashboard' %}" class="flex items-center justify-between py-3 bg-gray-50 rounded-2xl px-4 mt-2 group hover:bg-[#F3E8FF] transition-all">
-            <div class="flex items-center gap-3">
-                <i class="fa-solid fa-shield-halved text-[#8B5CF6]"></i>
-                <p class="text-xs font-black text-[#8B5CF6] uppercase tracking-widest">Admin Control Center</p>
+        <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100 flex justify-between items-center group hover:shadow-md transition-all">
+            <div>
+                <p class="text-gray-400 text-xs font-black uppercase tracking-widest mb-1">Breeds Found</p>
+                <p class="text-3xl font-black text-purple-600">{{ breeds_found|default:"12" }}</p>
             </div>
-            <i class="fa-solid fa-chevron-right text-gray-300 group-hover:translate-x-1 transition-transform"></i>
-        </a>
-        {% endif %}
-    </div>
-
-    <div class="bg-white p-6 rounded-[2rem] shadow-soft border border-gray-100">
-        <h4 class="text-[10px] font-black text-gray-300 uppercase tracking-widest mb-4">Your Activity</h4>
-        <div class="grid grid-cols-4 gap-3">
-
-            <div class="bg-[#F6FFF8] p-3 rounded-xl text-center">
-                <p class="text-lg font-black text-[#0F9D58] leading-none">{{ total_scans }}</p>
-                <p class="text-[7px] font-bold text-gray-400 uppercase mt-1">Total</p>
+            <div class="bg-purple-50 text-purple-500 w-12 h-12 rounded-2xl flex items-center justify-center text-xl">
+                <i class="fa-solid fa-trophy"></i>
             </div>
-
-            <div class="bg-blue-50 p-3 rounded-xl text-center">
-                <p class="text-lg font-black text-blue-500 leading-none">{{ this_week }}</p>
-                <p class="text-[7px] font-bold text-gray-400 uppercase mt-1">Week</p>
+        </div>
+        <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100 flex justify-between items-center group hover:shadow-md transition-all">
+            <div>
+                <p class="text-gray-400 text-xs font-black uppercase tracking-widest mb-1">Days Active</p>
+                <p class="text-3xl font-black text-amber-500">{{ days_active }}</p>
             </div>
-
-            <div class="bg-orange-50 p-3 rounded-xl text-center">
-                <p class="text-lg font-black text-orange-500 leading-none">{{ breeds_found }}</p>
-                <p class="text-[7px] font-bold text-gray-400 uppercase mt-1">Breeds</p>
+            <div class="bg-amber-50 text-amber-500 w-12 h-12 rounded-2xl flex items-center justify-center text-xl">
+                <i class="fa-solid fa-calendar-check"></i>
             </div>
-
-            <div class="bg-purple-50 p-3 rounded-xl text-center">
-                <p class="text-lg font-black text-purple-500 leading-none">{{ avg_accuracy }}</p>
-                <p class="text-[7px] font-bold text-gray-400 uppercase mt-1">Accuracy</p>
-            </div>
-
         </div>
     </div>
 
-    <form action="{% url 'logout' %}" method="post" class="pb-10">
-        {% csrf_token %}
-        <button type="submit" class="w-full bg-red-50 text-red-500 py-4 rounded-2xl font-black uppercase tracking-[0.2em] text-[10px] flex items-center justify-center gap-3 hover:bg-red-500 hover:text-white transition-all shadow-sm border border-red-100">
-            <i class="fa-solid fa-power-off"></i> Secure Logout
-        </button>
-    </form>
+    <h3 class="text-lg font-black mb-6 text-gray-700 uppercase tracking-wider">Achievements</h3>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <div class="bg-[#FFF8F0] p-6 rounded-[2rem] border border-orange-100 flex items-center gap-5">
+            <div class="bg-white w-16 h-16 rounded-2xl shadow-sm flex items-center justify-center text-2xl text-orange-400">
+                <i class="fa-solid fa-medal"></i>
+            </div>
+            <div>
+                <h4 class="font-black text-gray-800">First Scan</h4>
+                <p class="text-[10px] text-orange-500 font-black uppercase mb-1">Unlocked</p>
+                <p class="text-xs text-orange-700/70 font-bold">Completed your first classification</p>
+            </div>
+        </div>
+        <div class="bg-[#F0F7FF] p-6 rounded-[2rem] border border-blue-100 flex items-center gap-5">
+            <div class="bg-white w-16 h-16 rounded-2xl shadow-sm flex items-center justify-center text-2xl text-blue-500">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div>
+                <h4 class="font-black text-gray-800">50 Scans</h4>
+                <p class="text-[10px] text-blue-500 font-black uppercase mb-1">In Progress</p>
+                <p class="text-xs text-blue-700/70 font-bold">Reached 50 classifications milestone</p>
+            </div>
+        </div>
+        <div class="bg-[#F2FFF7] p-6 rounded-[2rem] border border-green-100 flex items-center gap-5">
+            <div class="bg-white w-16 h-16 rounded-2xl shadow-sm flex items-center justify-center text-2xl text-[#00A36C]">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div>
+                <h4 class="font-black text-gray-800">Expert</h4>
+                <p class="text-[10px] text-[#00A36C] font-black uppercase mb-1">Unlocked</p>
+                <p class="text-xs text-green-700/70 font-bold">Achieved 95%+ accuracy rate</p>
+            </div>
+        </div>
+    </div>
 
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pb-10">
+        <div class="bg-white p-8 rounded-[2rem] shadow-sm border border-gray-100">
+            <h3 class="text-lg font-black mb-8 text-gray-800 uppercase tracking-widest">Account Settings</h3>
+            <div class="space-y-8">
+                <div class="flex items-center gap-5 cursor-pointer group">
+                    <div class="w-12 h-12 bg-gray-50 rounded-2xl flex items-center justify-center text-gray-400 group-hover:text-[#00A36C] transition-colors">
+                        <i class="fa-solid fa-sliders text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="font-black text-gray-700 text-sm leading-tight">General Settings</p>
+                        <p class="text-xs font-bold text-gray-400">Update account preferences</p>
+                    </div>
+                </div>
+                <a href="{% url 'profiles:profile_edit' %}" class="flex items-center gap-5 group">
+                    <div class="w-12 h-12 bg-gray-50 rounded-2xl flex items-center justify-center text-gray-400 group-hover:text-[#00A36C] transition-colors">
+                        <i class="fa-solid fa-user-gear text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="font-black text-gray-700 text-sm">Edit Profile</p>
+                        <p class="text-xs font-bold text-gray-400">Update profile information</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="bg-white p-8 rounded-[2rem] shadow-sm border border-gray-100">
+            <h3 class="text-lg font-black mb-8 text-gray-800 uppercase tracking-widest">Account Actions</h3>
+            <div class="space-y-4">
+                <a href="{% url 'password_reset' %}" class="w-full flex items-center justify-between p-5 bg-green-50 text-[#00A36C] rounded-[1.5rem] hover:bg-green-100 transition-all border border-green-100 group">
+                    <div class="flex items-center gap-4">
+                        <i class="fa-solid fa-lock-open text-xl"></i>
+                        <div class="text-left">
+                            <p class="font-black text-sm uppercase">Change Password</p>
+                            <p class="text-[10px] font-bold opacity-70">Update your security</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                </a>
+
+                <form action="{% url 'logout' %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="w-full flex items-center justify-between p-5 bg-[#FF4D4D] text-white rounded-[1.5rem] hover:bg-red-600 transition-all shadow-lg shadow-red-200">
+                        <div class="flex items-center gap-4">
+                            <i class="fa-solid fa-right-from-bracket text-xl"></i>
+                            <div class="text-left">
+                                <p class="font-black text-sm uppercase">Logout</p>
+                                <p class="text-[10px] font-bold text-white/70">Sign out from your account</p>
+                            </div>
+                        </div>
+                    </button>
+                </form>
+            </div>
+            
+            <div class="mt-10 flex items-center gap-4 border-t border-gray-50 pt-6">
+                <div class="w-12 h-12 bg-gray-100 rounded-2xl flex items-center justify-center text-2xl">
+                    <i class="fa-solid fa-cow text-gray-400"></i>
+                </div>
+                <div>
+                    <p class="text-[10px] font-black text-gray-800 uppercase tracking-widest">Livestock Classifier</p>
+                    <p class="text-[10px] font-bold text-gray-400">Version 1.0.0 | AI-Powered System</p>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 {% endblock %}

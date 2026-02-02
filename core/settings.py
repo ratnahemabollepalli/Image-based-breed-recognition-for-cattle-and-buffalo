@@ -29,7 +29,6 @@ INSTALLED_APPS = [
 
     # Existing Apps
     'accounts',
-    'chatbot',
     'core',
     'portal',
 
@@ -75,6 +74,7 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'notifications.context_processors.notification_count',
+                'profiles.context_processors.profile_stats',
             ],
         },
     },
