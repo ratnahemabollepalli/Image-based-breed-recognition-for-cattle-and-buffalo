@@ -5,27 +5,70 @@
 {% block dashboard_content %}
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-<div class="animate-in fade-in duration-700">
+<div class="animate-in fade-in duration-700 max-w-7xl mx-auto">
     <div class="mb-10">
-        <h2 class="logo-font text-3xl font-black text-gray-800 uppercase tracking-tight">{% translate "Platform" %} <span class="text-red-800">{% translate "Intelligence" %}</span></h2>
-        <p class="text-gray-400 text-[10px] font-bold uppercase tracking-[0.3em]">{% translate "Data-Driven Insights into Sacred Tourism" %}</p>
+        <h2 class="logo-font text-3xl font-black text-gray-800 uppercase tracking-tight">
+            {% translate "Platform" %} <span class="text-red-800">{% translate "Intelligence" %}</span>
+        </h2>
+        <p class="text-gray-400 text-[12px] font-bold uppercase tracking-[0.3em] mt-1">
+            {% translate "Data-Driven Insights into Sacred Tourism" %}
+        </p>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <div class="bg-white p-8 rounded-[3rem] shadow-xl border border-amber-50">
-            <h4 class="text-[10px] font-black uppercase text-gray-400 tracking-widest mb-8">{% translate "Most Visited Sacred Sites" %}</h4>
-            <canvas id="popularityChart" height="250"></canvas>
+        
+        <div class="bg-white p-8 rounded-[3rem] shadow-xl border border-amber-50 group hover:border-red-100 transition-all">
+            <div class="flex justify-between items-start mb-8">
+                <h4 class="text-[12px] font-black uppercase text-gray-400 tracking-widest">
+                    {% translate "Most Visited Sacred Sites" %}
+                </h4>
+                <i class="fa-solid fa-chart-simple text-red-800 opacity-20 group-hover:opacity-100 transition-opacity"></i>
+            </div>
+            
+            <div class="relative min-h-[250px]">
+                {% if place_labels %}
+                    <canvas id="popularityChart" height="250"></canvas>
+                {% else %}
+                    <div class="absolute inset-0 flex items-center justify-center text-[12px] font-bold text-gray-300 uppercase tracking-widest">
+                        {% translate "Insufficient Travel Data" %}
+                    </div>
+                {% endif %}
+            </div>
         </div>
 
-        <div class="bg-white p-8 rounded-[3rem] shadow-xl border border-amber-100">
-            <h4 class="text-[10px] font-black uppercase text-gray-400 tracking-widest mb-8">{% translate "Category Diversity" %}</h4>
-            <canvas id="categoryChart" height="250"></canvas>
+        <div class="bg-white p-8 rounded-[3rem] shadow-xl border border-amber-100 group hover:border-amber-200 transition-all">
+            <div class="flex justify-between items-start mb-8">
+                <h4 class="text-[12px] font-black uppercase text-gray-400 tracking-widest">
+                    {% translate "Category Diversity" %}
+                </h4>
+                <i class="fa-solid fa-layer-group text-amber-500 opacity-20 group-hover:opacity-100 transition-opacity"></i>
+            </div>
+            
+            <div class="relative min-h-[250px]">
+                {% if cat_labels %}
+                    <canvas id="categoryChart" height="250"></canvas>
+                {% else %}
+                    <div class="absolute inset-0 flex items-center justify-center text-[12px] font-bold text-gray-300 uppercase tracking-widest">
+                        {% translate "No Categories Indexed" %}
+                    </div>
+                {% endif %}
+            </div>
         </div>
     </div>
 </div>
 
+
+
 <script>
+    // Universal Chart Configuration
+    const chartFont = {
+        family: "'Inter', sans-serif",
+        size: 10,
+        weight: '600'
+    };
+
     // Popularity Bar Chart
+    {% if place_labels %}
     new Chart(document.getElementById('popularityChart'), {
         type: 'bar',
         data: {
@@ -33,35 +76,73 @@
             datasets: [{
                 label: '{% translate "Total Views" %}',
                 data: {{ place_views|safe }},
-                backgroundColor: '#D32F2F', // Saffron Red
-                borderRadius: 12,
-                barThickness: 20
+                backgroundColor: '#991B1B', // Deep Red
+                hoverBackgroundColor: '#7F1D1D',
+                borderRadius: 10,
+                barThickness: 24
             }]
         },
         options: {
-            plugins: { legend: { display: false } },
-            scales: { y: { beginAtZero: true, grid: { display: false } }, x: { grid: { display: false } } }
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { 
+                legend: { display: false },
+                tooltip: {
+                    backgroundColor: '#1F2937',
+                    titleFont: chartFont,
+                    bodyFont: chartFont,
+                    padding: 12,
+                    displayColors: false
+                }
+            },
+            scales: { 
+                y: { 
+                    beginAtZero: true, 
+                    grid: { color: '#F3F4F6', drawBorder: false },
+                    ticks: { font: chartFont, color: '#9CA3AF' }
+                }, 
+                x: { 
+                    grid: { display: false },
+                    ticks: { font: chartFont, color: '#4B5563' }
+                } 
+            }
         }
     });
+    {% endif %}
 
     // Category Pie Chart
+    {% if cat_labels %}
     new Chart(document.getElementById('categoryChart'), {
         type: 'doughnut',
         data: {
             labels: {{ cat_labels|safe }},
             datasets: [{
                 data: {{ cat_counts|safe }},
-                backgroundColor: ['#D32F2F', '#FFB800', '#1F2937', '#9CA3AF'],
-                borderWidth: 0,
-                hoverOffset: 20
+                backgroundColor: ['#991B1B', '#F59E0B', '#1F2937', '#D1D5DB', '#FEF3C7'],
+                borderWidth: 8,
+                borderColor: '#ffffff',
+                hoverOffset: 15
             }]
         },
         options: {
-            cutout: '70%',
-            plugins: { legend: { position: 'bottom', labels: { font: { size: 10, weight: 'bold' }, padding: 20 } } }
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '75%',
+            plugins: { 
+                legend: { 
+                    position: 'bottom', 
+                    labels: { 
+                        usePointStyle: true,
+                        pointStyle: 'circle',
+                        font: chartFont, 
+                        color: '#4B5563',
+                        padding: 25 
+                    } 
+                } 
+            }
         }
     });
+    {% endif %}
 </script>
 {% endblock %}
 {% endblock %}
-

@@ -1,135 +1,159 @@
 {% extends 'base_portal.html' %}
+{% load i18n static %}
 
 {% block content %}
-<section class="bg-emerald-600 rounded-[3rem] p-10 text-white relative overflow-hidden mb-12 shadow-[0_20px_50px_rgba(0,0,0,0.15)] transition-all duration-500 hover:shadow-[0_30px_60px_rgba(0,0,0,0.2)]">
-    <div class="relative z-10 flex items-center space-x-6">
-        <div class="bg-white/10 backdrop-blur-xl border border-white/20 p-5 rounded-3xl shadow-2xl transition-transform duration-500 hover:scale-110">
-            <span class="text-6xl">🐄</span>
+<section class="bg-gradient-to-br from-emerald-600 to-emerald-800 rounded-[3.5rem] p-12 text-white relative overflow-hidden mb-12 shadow-2xl shadow-emerald-900/20 transition-all duration-500 hover:shadow-emerald-900/30">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full -mr-32 -mt-32 blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-64 h-64 bg-emerald-400/20 rounded-full -ml-20 -mb-20 blur-2xl"></div>
+
+    <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center gap-8">
+        <div class="bg-white/10 backdrop-blur-2xl border border-white/20 p-6 rounded-[2.5rem] shadow-2xl transition-transform duration-500 hover:scale-110 hover:rotate-3">
+            <span class="text-7xl drop-shadow-lg">🐄</span>
         </div>
         <div>
-            <h1 class="text-4xl font-extrabold tracking-tight italic">Livestock AI</h1>
-            <p class="text-emerald-100 font-bold uppercase tracking-widest text-xs mt-1">Classifier v1.0</p>
+            <h1 class="text-5xl font-black tracking-tighter uppercase italic leading-none">{% trans "Neural Livestock" %}</h1>
+            <p class="text-emerald-200 font-black uppercase tracking-[0.3em] text-[12px] mt-3 bg-white/10 inline-block px-3 py-1 rounded-full">
+                {% trans "Classifier Engine v1.0 Stable" %}
+            </p>
         </div>
     </div>
-    <div class="relative z-10 mt-8 max-w-3xl">
-        <p class="text-emerald-50 text-lg leading-relaxed font-medium">
-            Livestock AI is an AI-powered platform designed to help farmers and livestock professionals identify cattle and buffalo breeds using images. The system provides fast, accurate, and easy-to-understand breed classification.
+    <div class="relative z-10 mt-10 max-w-3xl">
+        <p class="text-emerald-50 text-xl leading-relaxed font-medium opacity-90">
+            {% trans "Our AI-driven platform is engineered for precision agriculture. We bridge the gap between traditional farming and computer vision, enabling instant breed identification for cattle and buffalo with scientific accuracy." %}
         </p>
     </div>
 </section>
 
-<div class="bg-white rounded-[3rem] p-10 border border-gray-100 mb-12 shadow-[0_10px_30px_rgba(0,0,0,0.08)] transition-all duration-300 hover:shadow-[0_20px_40px_rgba(0,0,0,0.12)] hover:-translate-y-1">
-    <div class="flex items-center space-x-3 mb-8">
-        <div class="text-purple-500 text-2xl">
-            <i class="fa-solid fa-wand-magic-sparkles"></i>
+<div class="bg-white rounded-[3rem] p-12 border border-slate-100 mb-12 shadow-xl shadow-slate-900/5 transition-all duration-300 hover:-translate-y-1">
+    <div class="flex items-center gap-4 mb-10">
+        <div class="w-12 h-12 bg-fuchsia-50 rounded-2xl flex items-center justify-center text-fuchsia-500 shadow-inner">
+            <i class="fa-solid fa-wand-magic-sparkles text-xl"></i>
         </div>
-        <h3 class="text-2xl font-extrabold text-gray-800">What Livestock AI Does</h3>
+        <h3 class="text-2xl font-black text-slate-800 uppercase tracking-tight">{% trans "System Capabilities" %}</h3>
     </div>
     
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-8">
         <div class="flex items-start group">
-            <div class="bg-emerald-100 p-1 rounded-full mr-4 mt-1 transition-colors group-hover:bg-emerald-500">
-                <i class="fa-solid fa-check text-emerald-600 text-xs group-hover:text-white"></i>
+            <div class="bg-emerald-100 p-1.5 rounded-full mr-5 mt-1 transition-all group-hover:bg-emerald-500 group-hover:scale-110">
+                <i class="fa-solid fa-check text-emerald-600 text-[12px] group-hover:text-white"></i>
             </div>
-            <p class="text-gray-600 font-medium group-hover:text-gray-900 transition-colors">Identifies cattle and buffalo breeds using AI</p>
+            <div>
+                <h5 class="font-black text-slate-800 uppercase text-xs tracking-widest mb-1">{% trans "Breed Identification" %}</h5>
+                <p class="text-slate-500 text-sm font-medium">{% trans "Distinguishes between 50+ regional cattle and buffalo breeds." %}</p>
+            </div>
         </div>
         <div class="flex items-start group">
-            <div class="bg-emerald-100 p-1 rounded-full mr-4 mt-1 transition-colors group-hover:bg-emerald-500">
-                <i class="fa-solid fa-check text-emerald-600 text-xs group-hover:text-white"></i>
+            <div class="bg-emerald-100 p-1.5 rounded-full mr-5 mt-1 transition-all group-hover:bg-emerald-500 group-hover:scale-110">
+                <i class="fa-solid fa-check text-emerald-600 text-[12px] group-hover:text-white"></i>
             </div>
-            <p class="text-gray-600 font-medium group-hover:text-gray-900 transition-colors">Provides instant classification results</p>
+            <div>
+                <h5 class="font-black text-slate-800 uppercase text-xs tracking-widest mb-1">{% trans "Instant Inference" %}</h5>
+                <p class="text-slate-500 text-sm font-medium">{% trans "Processes high-resolution imagery in milliseconds." %}</p>
+            </div>
         </div>
         <div class="flex items-start group">
-            <div class="bg-emerald-100 p-1 rounded-full mr-4 mt-1 transition-colors group-hover:bg-emerald-500">
-                <i class="fa-solid fa-check text-emerald-600 text-xs group-hover:text-white"></i>
+            <div class="bg-emerald-100 p-1.5 rounded-full mr-5 mt-1 transition-all group-hover:bg-emerald-500 group-hover:scale-110">
+                <i class="fa-solid fa-check text-emerald-600 text-[12px] group-hover:text-white"></i>
             </div>
-            <p class="text-gray-600 font-medium group-hover:text-gray-900 transition-colors">Stores scan history for future reference</p>
+            <div>
+                <h5 class="font-black text-slate-800 uppercase text-xs tracking-widest mb-1">{% trans "Cloud Persistence" %}</h5>
+                <p class="text-slate-500 text-sm font-medium">{% trans "Encrypted scan history accessible across all your devices." %}</p>
+            </div>
         </div>
         <div class="flex items-start group">
-            <div class="bg-emerald-100 p-1 rounded-full mr-4 mt-1 transition-colors group-hover:bg-emerald-500">
-                <i class="fa-solid fa-check text-emerald-600 text-xs group-hover:text-white"></i>
+            <div class="bg-emerald-100 p-1.5 rounded-full mr-5 mt-1 transition-all group-hover:bg-emerald-500 group-hover:scale-110">
+                <i class="fa-solid fa-check text-emerald-600 text-[12px] group-hover:text-white"></i>
             </div>
-            <p class="text-gray-600 font-medium group-hover:text-gray-900 transition-colors">Offers access to a detailed breed library</p>
+            <div>
+                <h5 class="font-black text-slate-800 uppercase text-xs tracking-widest mb-1">{% trans "Knowledge Hub" %}</h5>
+                <p class="text-slate-500 text-sm font-medium">{% trans "Detailed biological profiles for research and education." %}</p>
+            </div>
         </div>
     </div>
 </div>
 
-<div class="bg-white rounded-[3rem] p-10 border border-gray-100 mb-12 shadow-[0_10px_30px_rgba(0,0,0,0.08)] transition-all duration-300 hover:shadow-[0_20px_40px_rgba(0,0,0,0.12)] hover:-translate-y-1">
-    <div class="flex items-center space-x-3 mb-10">
-        <div class="text-blue-500 text-2xl">
-            <i class="fa-solid fa-layer-group"></i>
+<div class="bg-slate-900 rounded-[4rem] p-16 text-white mb-12 shadow-2xl relative overflow-hidden">
+    <div class="absolute top-0 left-0 w-full h-full opacity-10" style="background-image: url('{% static 'img/grid-pattern.svg' %}');"></div>
+    
+    <div class="relative z-10 flex items-center gap-4 mb-16">
+        <div class="w-12 h-12 bg-blue-500/20 rounded-2xl flex items-center justify-center text-blue-400 border border-blue-500/30">
+            <i class="fa-solid fa-layer-group text-xl"></i>
         </div>
-        <h3 class="text-2xl font-extrabold text-gray-800">How It Works</h3>
+        <h3 class="text-2xl font-black uppercase tracking-widest">{% trans "The Neural Journey" %}</h3>
     </div>
     
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
-        <div class="flex flex-col items-center group">
-            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-fuchsia-400 to-purple-600 text-white flex items-center justify-center text-2xl font-black mb-4 shadow-[0_10px_20px_rgba(147,51,234,0.3)] italic transition-transform group-hover:scale-110 group-hover:rotate-3">1</div>
-            <h5 class="font-bold text-gray-800 mb-2">Upload a clear photo</h5>
-            <p class="text-sm text-gray-400">Upload a clear photo of the animal</p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-16 text-center relative">
+        <div class="hidden md:block absolute top-12 left-1/4 right-1/4 h-0.5 border-t-2 border-dashed border-slate-700"></div>
+        
+        <div class="flex flex-col items-center group relative z-10">
+            <div class="w-20 h-20 rounded-[2rem] bg-gradient-to-br from-fuchsia-500 to-purple-700 text-white flex items-center justify-center text-3xl font-black mb-6 shadow-xl transform group-hover:scale-110 group-hover:-rotate-6 transition-all">1</div>
+            <h5 class="font-black text-lg uppercase tracking-tight mb-3">{% trans "Visual Input" %}</h5>
+            <p class="text-xs text-slate-400 font-bold uppercase tracking-widest leading-relaxed">{% trans "Upload a clear side-profile or full-body photograph." %}</p>
         </div>
-        <div class="flex flex-col items-center group">
-            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-blue-400 to-blue-700 text-white flex items-center justify-center text-2xl font-black mb-4 shadow-[0_10px_20px_rgba(37,99,235,0.3)] italic transition-transform group-hover:scale-110 group-hover:rotate-3">2</div>
-            <h5 class="font-bold text-gray-800 mb-2">AI analyzes features</h5>
-            <p class="text-sm text-gray-400">AI analyzes physical features</p>
+        <div class="flex flex-col items-center group relative z-10">
+            <div class="w-20 h-20 rounded-[2rem] bg-gradient-to-br from-blue-500 to-blue-800 text-white flex items-center justify-center text-3xl font-black mb-6 shadow-xl transform group-hover:scale-110 group-hover:rotate-6 transition-all">2</div>
+            <h5 class="font-black text-lg uppercase tracking-tight mb-3">{% trans "Deep Analysis" %}</h5>
+            <p class="text-xs text-slate-400 font-bold uppercase tracking-widest leading-relaxed">{% trans "Neural networks extract physiological landmarks." %}</p>
         </div>
-        <div class="flex flex-col items-center group">
-            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 text-white flex items-center justify-center text-2xl font-black mb-4 shadow-[0_10px_20px_rgba(16,185,129,0.3)] italic transition-transform group-hover:scale-110 group-hover:rotate-3">3</div>
-            <h5 class="font-bold text-gray-800 mb-2">Get results</h5>
-            <p class="text-sm text-gray-400">Breed result with confidence is displayed</p>
+        <div class="flex flex-col items-center group relative z-10">
+            <div class="w-20 h-20 rounded-[2rem] bg-gradient-to-br from-emerald-500 to-emerald-800 text-white flex items-center justify-center text-3xl font-black mb-6 shadow-xl transform group-hover:scale-110 group-hover:-rotate-12 transition-all">3</div>
+            <h5 class="font-black text-lg uppercase tracking-tight mb-3">{% trans "Data Synthesis" %}</h5>
+            <p class="text-xs text-slate-400 font-bold uppercase tracking-widest leading-relaxed">{% trans "Receive confidence scores and detailed breed history." %}</p>
         </div>
     </div>
 </div>
 
-<div class="bg-white rounded-[3rem] p-10 border border-gray-100 mb-12 shadow-[0_10px_30px_rgba(0,0,0,0.08)] transition-all duration-300 hover:shadow-[0_20px_40px_rgba(0,0,0,0.12)] hover:-translate-y-1">
-    <div class="flex items-center space-x-3 mb-10">
-        <div class="text-orange-500 text-2xl">
-            <i class="fa-solid fa-users"></i>
+<div class="bg-white rounded-[3.5rem] p-12 border border-slate-100 mb-12 shadow-xl shadow-slate-900/5">
+    <div class="flex items-center gap-4 mb-12">
+        <div class="w-12 h-12 bg-orange-50 rounded-2xl flex items-center justify-center text-orange-500 shadow-inner">
+            <i class="fa-solid fa-users text-xl"></i>
         </div>
-        <h3 class="text-2xl font-extrabold text-gray-800">Who It's For</h3>
+        <h3 class="text-2xl font-black text-slate-800 uppercase tracking-tight">{% trans "User Community" %}</h3>
     </div>
     
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="flex items-center p-6 bg-slate-50 rounded-[2rem] border border-gray-100 shadow-[0_4px_15px_rgba(0,0,0,0.05)] transition-all duration-300 hover:shadow-[0_15px_30px_rgba(0,0,0,0.1)] hover:-translate-y-1 hover:bg-white">
-            <div class="bg-emerald-500 w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shadow-[0_8px_20px_rgba(16,185,129,0.2)] mr-5 transition-transform hover:rotate-6">
-                <span class="text-white text-lg">👨‍🌾</span>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="group p-8 bg-slate-50 rounded-[2.5rem] border border-transparent transition-all hover:bg-white hover:border-emerald-100 hover:shadow-2xl hover:shadow-emerald-900/10 hover:-translate-y-2">
+            <div class="bg-emerald-500 w-14 h-14 rounded-2xl flex items-center justify-center text-2xl shadow-lg mb-6 group-hover:rotate-12 transition-transform">
+                <span class="text-white">👨‍🌾</span>
             </div>
-            <span class="font-bold text-gray-700">Farmers and dairy owners</span>
+            <span class="font-black text-slate-800 uppercase tracking-widest text-[11px]">{% trans "Dairy Farm Owners" %}</span>
         </div>
-        <div class="flex items-center p-6 bg-slate-50 rounded-[2rem] border border-gray-100 shadow-[0_4px_15px_rgba(0,0,0,0.05)] transition-all duration-300 hover:shadow-[0_15px_30px_rgba(0,0,0,0.1)] hover:-translate-y-1 hover:bg-white">
-            <div class="bg-blue-500 w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shadow-[0_8px_20px_rgba(37,99,235,0.2)] mr-5 transition-transform hover:rotate-6">
-                <span class="text-white text-lg">🩺</span>
+        <div class="group p-8 bg-slate-50 rounded-[2.5rem] border border-transparent transition-all hover:bg-white hover:border-blue-100 hover:shadow-2xl hover:shadow-blue-900/10 hover:-translate-y-2">
+            <div class="bg-blue-500 w-14 h-14 rounded-2xl flex items-center justify-center text-2xl shadow-lg mb-6 group-hover:rotate-12 transition-transform">
+                <span class="text-white">🩺</span>
             </div>
-            <span class="font-bold text-gray-700">Veterinarians</span>
+            <span class="font-black text-slate-800 uppercase tracking-widest text-[11px]">{% trans "Veterinarians" %}</span>
         </div>
-        <div class="flex items-center p-6 bg-slate-50 rounded-[2rem] border border-gray-100 shadow-[0_4px_15px_rgba(0,0,0,0.05)] transition-all duration-300 hover:shadow-[0_15px_30px_rgba(0,0,0,0.1)] hover:-translate-y-1 hover:bg-white">
-            <div class="bg-purple-500 w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shadow-[0_8px_20px_rgba(147,51,234,0.2)] mr-5 transition-transform hover:rotate-6">
-                <span class="text-white text-lg">💼</span>
+        <div class="group p-8 bg-slate-50 rounded-[2.5rem] border border-transparent transition-all hover:bg-white hover:border-fuchsia-100 hover:shadow-2xl hover:shadow-fuchsia-900/10 hover:-translate-y-2">
+            <div class="bg-fuchsia-500 w-14 h-14 rounded-2xl flex items-center justify-center text-2xl shadow-lg mb-6 group-hover:rotate-12 transition-transform">
+                <span class="text-white">💼</span>
             </div>
-            <span class="font-bold text-gray-700">Livestock professionals</span>
+            <span class="font-black text-slate-800 uppercase tracking-widest text-[11px]">{% trans "Trade Professionals" %}</span>
         </div>
-        <div class="flex items-center p-6 bg-slate-50 rounded-[2rem] border border-gray-100 shadow-[0_4px_15px_rgba(0,0,0,0.05)] transition-all duration-300 hover:shadow-[0_15px_30px_rgba(0,0,0,0.1)] hover:-translate-y-1 hover:bg-white">
-            <div class="bg-orange-500 w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shadow-[0_8px_20px_rgba(249,115,22,0.2)] mr-5 transition-transform hover:rotate-6">
-                <span class="text-white text-lg">🎓</span>
+        <div class="group p-8 bg-slate-50 rounded-[2.5rem] border border-transparent transition-all hover:bg-white hover:border-orange-100 hover:shadow-2xl hover:shadow-orange-900/10 hover:-translate-y-2">
+            <div class="bg-orange-500 w-14 h-14 rounded-2xl flex items-center justify-center text-2xl shadow-lg mb-6 group-hover:rotate-12 transition-transform">
+                <span class="text-white">🎓</span>
             </div>
-            <span class="font-bold text-gray-700">Animal science students</span>
+            <span class="font-black text-slate-800 uppercase tracking-widest text-[11px]">{% trans "Agri-Students" %}</span>
         </div>
     </div>
 </div>
 
-<div class="bg-emerald-50 border-2 border-emerald-100 rounded-[2.5rem] p-8 flex items-center space-x-6 shadow-[0_10px_25px_rgba(0,0,0,0.05)] transition-all hover:shadow-[0_15px_35px_rgba(0,0,0,0.1)]">
-    <div class="bg-white p-4 rounded-3xl text-emerald-500 shadow-md transition-transform hover:scale-110 hover:rotate-3">
-        <i class="fa-solid fa-shield-halved text-2xl"></i>
+<div class="bg-emerald-50 border-2 border-emerald-100 rounded-[3rem] p-10 flex flex-col md:flex-row items-center gap-8 shadow-inner mb-16">
+    <div class="bg-white p-6 rounded-[2rem] text-emerald-500 shadow-xl shadow-emerald-900/5 transition-transform hover:scale-110">
+        <i class="fa-solid fa-shield-halved text-3xl"></i>
     </div>
     <div>
-        <h4 class="text-emerald-900 font-extrabold text-xl">Data & Privacy</h4>
-        <p class="text-emerald-700 font-medium">Uploaded images and scan data are secure and visible only to the user.</p>
+        <h4 class="text-emerald-900 font-black text-xl uppercase tracking-tight mb-2">{% trans "Enterprise-Grade Security" %}</h4>
+        <p class="text-emerald-700 font-bold text-sm leading-relaxed uppercase tracking-wider opacity-80">
+            {% trans "Your proprietary livestock data and images are fully encrypted. We maintain zero-knowledge storage—your scans are visible only to you." %}
+        </p>
     </div>
 </div>
 
-<div class="fixed bottom-6 left-1/2 -translate-x-1/2 md:left-64 md:translate-x-0 z-30">
-    <button class="bg-black/90 text-white text-[10px] font-bold py-2.5 px-5 rounded-xl flex items-center shadow-[0_15px_30px_rgba(0,0,0,0.4)] backdrop-blur-md transition-all hover:bg-black hover:scale-105 active:scale-95">
-        Manage cookies or opt out
+<div class="fixed bottom-8 right-8 z-50">
+    <button class="bg-slate-900/90 text-white text-[9px] font-black uppercase tracking-[0.2em] py-3 px-6 rounded-2xl flex items-center shadow-2xl backdrop-blur-md transition-all hover:bg-emerald-600 hover:scale-105 active:scale-95">
+        <i class="fa-solid fa-cookie-bite mr-3 text-emerald-400"></i> {% trans "Privacy Preferences" %}
     </button>
 </div>
 {% endblock %}

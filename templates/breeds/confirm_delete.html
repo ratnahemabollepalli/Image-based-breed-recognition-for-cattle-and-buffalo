@@ -1,33 +1,49 @@
 {% extends 'partials/base_admin.html' %}
+{% load i18n %}
 
 {% block content %}
-<div class="max-w-xl mx-auto mt-20 bg-white p-10 rounded-2xl shadow border text-center">
-
-    <h1 class="text-2xl font-bold mb-4 text-red-600">
-        Delete Breed
-    </h1>
-
-    <p class="text-gray-600 mb-6">
-        Are you sure you want to delete
-        <strong>{{ breed.name }}</strong>?
-    </p>
-
-    <form method="post">
-        {% csrf_token %}
-
-        <div class="flex justify-center gap-4">
-            <a href="{% url 'breeds:admin_breed_manage' %}"
-               class="px-6 py-3 border rounded-xl text-gray-600 hover:bg-gray-50">
-                Cancel
-            </a>
-
-            <button type="submit"
-                    class="px-6 py-3 bg-red-500 text-white rounded-xl font-bold hover:bg-red-600">
-                Delete
-            </button>
+<div class="max-w-2xl mx-auto mt-16 pb-20">
+    <div class="bg-white rounded-[2.5rem] shadow-2xl shadow-red-900/10 border border-slate-100 overflow-hidden text-center">
+        
+        <div class="bg-red-50 py-12 px-10 border-b border-red-100">
+            <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm ring-8 ring-red-50">
+                <i class="fa-solid fa-triangle-exclamation text-red-500 text-3xl"></i>
+            </div>
+            <h1 class="text-2xl font-black text-slate-900 uppercase tracking-tight">
+                {% trans "Confirm" %} <span class="text-red-600">{% trans "Deletion" %}</span>
+            </h1>
         </div>
 
-    </form>
+        <div class="p-10 md:p-14">
+            <p class="text-slate-500 font-medium mb-2 uppercase tracking-widest text-[12px]">{% trans "You are about to delete" %}</p>
+            <h2 class="text-3xl font-extrabold text-slate-900 mb-4">{{ breed.name }}</h2>
+            
+            <div class="bg-slate-50 rounded-2xl p-6 mb-10 border border-slate-100">
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    {% trans "This action is permanent. Deleting this breed will remove it from the AI recognition database and the public library. This cannot be undone." %}
+                </p>
+            </div>
 
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                    <a href="{% url 'breeds:admin_breed_manage' %}"
+                       class="w-full sm:w-auto px-10 py-4 rounded-2xl text-xs font-bold uppercase tracking-[0.2em] text-slate-400 hover:text-slate-900 hover:bg-slate-50 transition-all">
+                        {% trans "Cancel & Go Back" %}
+                    </a>
+
+                    <button type="submit"
+                            class="w-full sm:w-auto px-12 py-5 bg-red-600 text-white rounded-2xl font-black text-xs uppercase tracking-[0.2em] shadow-xl shadow-red-500/30 hover:bg-red-700 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-trash-can"></i>
+                        {% trans "Permanently Delete" %}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
 </div>
+
+<div class="fixed bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-red-500 to-transparent opacity-20"></div>
+
 {% endblock %}

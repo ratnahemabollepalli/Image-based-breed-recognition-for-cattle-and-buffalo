@@ -1,7 +1,8 @@
 {% extends 'base1.html' %}
 {% load static %}
+{% load i18n %}
 
-{% block title %}Welcome | Image-Based Breed Recognition System{% endblock %}
+{% block title %}{% trans "Welcome | Image-Based Breed Recognition System" %}{% endblock %}
 
 {% block content %}
 <section class="relative pt-20 pb-32 overflow-hidden bg-gradient-to-b from-[#0F9D58]/10 to-transparent">
@@ -10,20 +11,20 @@
             
             <div class="md:w-1/2 text-left animate-in fade-in slide-in-from-left-10 duration-1000">
                 <div class="inline-block bg-[#0F9D58]/10 text-[#0F9D58] px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-6 border border-[#0F9D58]/20">
-                    Next-Gen Agri-Tech Solution
+                    {% trans "Next-Gen Agri-Tech Solution" %}
                 </div>
                 <h1 class="text-5xl md:text-6xl font-bold text-gray-900 leading-tight mb-6">
-                    Identify Indian <span class="text-[#0F9D58]">Cattle Breeds</span> Instantly
+                    {% trans "Identify Indian" %} <span class="text-[#0F9D58]">{% trans "Cattle Breeds" %}</span> {% trans "Instantly" %}
                 </h1>
                 <p class="text-lg text-gray-600 mb-10 leading-relaxed max-w-lg">
-                    An AI-powered platform for farmers and veterinarians to recognize cattle and buffalo breeds using just a photo. Precision livestock management starts here.
+                    {% trans "An AI-powered platform for farmers and veterinarians to recognize cattle and buffalo breeds using just a photo. Precision livestock management starts here." %}
                 </p>
                 <div class="flex flex-wrap gap-4">
                     <a href="{% url 'signup' %}" class="btn-glow bg-[#0F9D58] text-white px-8 py-4 rounded-agri font-bold text-sm uppercase tracking-widest flex items-center gap-3">
-                        <i class="fa-solid fa-plus-circle"></i> Get Started
+                        <i class="fa-solid fa-plus-circle"></i> {% trans "Get Started" %}
                     </a>
                     <a href="#features" class="bg-white text-gray-700 border border-gray-200 px-8 py-4 rounded-agri font-bold text-sm uppercase tracking-widest hover:bg-gray-50 transition-all">
-                        Learn More
+                        {% trans "Learn More" %}
                     </a>
                 </div>
             </div>
@@ -37,17 +38,17 @@
                         <div class="overflow-hidden rounded-lg aspect-square bg-gray-50 flex items-center justify-center">
                             <img 
                                 src="{% static 'giricow.jpg' %}" 
-                                alt="Gir Cow"
+                                alt="{% trans 'Gir Cow' %}"
                                 class="w-full h-full object-cover"
                             >
                         </div>
                         <div class="mt-4 flex justify-between items-center">
                             <div>
-                                <p class="text-[10px] text-gray-400 uppercase font-bold tracking-tighter">Recognition Result</p>
-                                <p class="text-lg font-bold text-[#0F9D58]">Gir Cow</p>
+                                <p class="text-[12px] text-gray-400 uppercase font-bold tracking-tighter">{% trans "Recognition Result" %}</p>
+                                <p class="text-lg font-bold text-[#0F9D58]">{% trans "Gir Cow" %}</p>
                             </div>
                             <div class="bg-teal-50 text-teal-700 px-3 py-1 rounded-full text-xs font-bold">
-                                98.4% Match
+                                {% trans "98.4% Match" %}
                             </div>
                         </div>
                     </div>
@@ -61,7 +62,7 @@
 <section id="features" class="py-24 bg-white">
     <div class="max-w-7xl mx-auto px-4">
         <div class="text-center mb-16">
-            <h2 class="text-3xl font-bold text-gray-900 mb-4">Powerful Features for Livestock</h2>
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">{% trans "Powerful Features for Livestock" %}</h2>
             <div class="h-1 w-20 bg-teal-500 mx-auto rounded-full"></div>
         </div>
 
@@ -70,9 +71,9 @@
                 <div class="w-14 h-14 bg-white rounded-lg shadow-sm flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                     <i class="fa-solid fa-microchip text-[#0F9D58] text-2xl"></i>
                 </div>
-                <h3 class="text-xl font-bold mb-3">AI Analysis</h3>
+                <h3 class="text-xl font-bold mb-3">{% trans "AI Analysis" %}</h3>
                 <p class="text-gray-600 text-sm leading-relaxed">
-                    Powered by Gemini AI to extract features and identify breeds with high confidence scores.
+                    {% trans "Powered by Gemini AI to extract features and identify breeds with high confidence scores." %}
                 </p>
             </div>
 
@@ -80,9 +81,9 @@
                 <div class="w-14 h-14 bg-white rounded-lg shadow-sm flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                     <i class="fa-solid fa-book-open text-teal-600 text-2xl"></i>
                 </div>
-                <h3 class="text-xl font-bold mb-3">Breed Library</h3>
+                <h3 class="text-xl font-bold mb-3">{% trans "Breed Library" %}</h3>
                 <p class="text-gray-600 text-sm leading-relaxed">
-                    Access detailed information about origin, milk yield, and characteristics of Indian breeds.
+                    {% trans "Access detailed information about origin, milk yield, and characteristics of Indian breeds." %}
                 </p>
             </div>
 
@@ -90,9 +91,9 @@
                 <div class="w-14 h-14 bg-white rounded-lg shadow-sm flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                     <i class="fa-solid fa-chart-line text-indigo-600 text-2xl"></i>
                 </div>
-                <h3 class="text-xl font-bold mb-3">Data Insights</h3>
+                <h3 class="text-xl font-bold mb-3">{% trans "Data Insights" %}</h3>
                 <p class="text-gray-600 text-sm leading-relaxed">
-                    Generate monthly reports and distribution charts for your livestock recognition history.
+                    {% trans "Generate monthly reports and distribution charts for your livestock recognition history." %}
                 </p>
             </div>
         </div>
@@ -104,13 +105,13 @@
         <div class="bg-[#0F9D58] rounded-3xl p-12 text-center text-white relative overflow-hidden shadow-2xl">
             <i class="fa-solid fa-cow absolute -bottom-10 -right-10 text-[200px] opacity-10"></i>
             
-            <h2 class="text-3xl font-bold mb-6">Ready to digitize your farm?</h2>
+            <h2 class="text-3xl font-bold mb-6">{% trans "Ready to digitize your farm?" %}</h2>
             <p class="text-white/80 mb-10 max-w-xl mx-auto font-light leading-relaxed">
-                Join our platform to start recognizing breeds and building a digital history of your livestock management.
+                {% trans "Join our platform to start recognizing breeds and building a digital history of your livestock management." %}
             </p>
             <div class="flex justify-center gap-4">
                 <a href="{% url 'signup' %}" class="bg-white text-[#0F9D58] px-10 py-4 rounded-agri font-bold text-sm uppercase tracking-widest hover:scale-105 transition-transform">
-                    Register Now
+                    {% trans "Register Now" %}
                 </a>
             </div>
         </div>

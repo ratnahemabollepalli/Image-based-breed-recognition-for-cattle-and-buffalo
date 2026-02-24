@@ -1,36 +1,68 @@
 {% extends 'base1.html' %}
 {% load i18n %}
-{% block title %}Account Activated | CattleBreed AI System{% endblock %}
+{% block title %}{% trans "Account Activated | Livestock AI System" %}{% endblock %}
 
 {% block content %}
-<div class="flex items-center justify-center py-24 px-4 min-h-[80vh]">
-    <div class="max-w-md w-full text-center bg-white p-12 rounded-[3rem] border border-[#0F9D58]/10 shadow-2xl transition-all duration-500 hover:shadow-[#0F9D58]/5">
+<div class="relative min-h-[90vh] flex items-center justify-center py-20 px-4 overflow-hidden bg-slate-100">
+    
+    <div class="absolute inset-0 z-0">
+        <img src="https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?auto=format&fit=crop&q=80&w=2000" 
+             class="w-full h-full object-cover" 
+             alt="Cattle Background"
+             onerror="this.src='https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&q=80&w=2000'">
+        <div class="absolute inset-0 bg-slate-900/65 backdrop-blur-[3px]"></div>
+    </div>
+
+    <div class="relative z-10 max-w-md w-full text-center bg-white/95 backdrop-blur-xl p-12 rounded-[3rem] border border-emerald-100 shadow-[0_32px_64px_-16px_rgba(15,157,88,0.25)] animate-in fade-in zoom-in duration-700">
         
-        <div class="w-24 h-24 bg-[#F6FFF8] border-2 border-[#0F9D58]/20 rounded-full flex items-center justify-center mx-auto mb-8 shadow-sm">
-            <i class="fa-solid fa-circle-check text-5xl text-[#0F9D58] animate-bounce"></i>
+        <div class="w-24 h-24 bg-emerald-50 border border-emerald-100 rounded-full flex items-center justify-center mx-auto mb-8 relative">
+            <div class="absolute inset-0 rounded-full bg-emerald-400/20 animate-ping"></div>
+            <i class="fa-solid fa-circle-check text-5xl text-[#0F9D58] relative z-10 animate-bounce-slow"></i>
         </div>
 
-        <h1 class="text-2xl font-bold text-gray-900 mb-4 tracking-tight">
-            Account <span class="text-[#0F9D58]">Activated</span>
+        <h1 class="text-3xl font-extrabold text-slate-900 mb-4 tracking-tight">
+            {% trans "Account" %} <span class="text-[#0F9D58]">{% trans "Activated" %}</span>
         </h1>
 
-        <p class="text-[11px] font-bold text-gray-400 uppercase tracking-[0.2em] leading-relaxed mb-10 px-6">
-            Identity verification successful. <br>
-            Your access node is now <span class="text-[#0F9D58]">fully operational</span>. You can now securely sign in to the livestock management portal.
-        </p>
+        <div class="space-y-4 mb-10 px-4">
+            <p class="text-[12px] font-black text-slate-400 uppercase tracking-[0.3em] leading-relaxed">
+                {% trans "Identity verification successful." %}
+            </p>
+            <div class="h-px w-12 bg-emerald-100 mx-auto"></div>
+            <p class="text-xs font-semibold text-slate-600 leading-relaxed">
+                {% trans "Your access node is now" %} <span class="text-[#0F9D58] font-bold">{% trans "fully operational" %}</span>. 
+                {% trans "You can now securely sign in to the livestock management portal." %}
+            </p>
+        </div>
         
-        <a href="{% url 'login' %}"
-           class="btn-glow bg-[#0F9D58] text-white px-12 py-4 rounded-xl font-bold uppercase tracking-[0.2em] text-xs inline-flex items-center justify-center transition-all hover:bg-[#16A34A] active:scale-95 shadow-lg shadow-[#0F9D58]/20">
-            <i class="fa-solid fa-right-to-bracket mr-3"></i> Proceed to Login
-        </a>
+        <div class="space-y-4">
+            <a href="{% url 'login' %}"
+               class="w-full bg-[#0F9D58] text-white px-12 py-5 rounded-2xl font-bold uppercase tracking-[0.2em] text-xs flex items-center justify-center gap-3 transition-all hover:bg-emerald-600 hover:scale-[1.02] active:scale-95 shadow-xl shadow-emerald-500/30">
+                <i class="fa-solid fa-right-to-bracket"></i> 
+                {% trans "Proceed to Login" %}
+            </a>
+            
+            <p class="text-[9px] font-black text-slate-300 uppercase tracking-widest">
+                {% trans "Redirecting in 5 seconds..." %}
+            </p>
+        </div>
     </div>
 </div>
 
 <style>
-    /* Glowing button effect based on the frozen design system */
-    .btn-glow:hover {
-        box-shadow: 0 0 25px rgba(15, 157, 88, 0.4);
-        transform: translateY(-2px);
+    /* Custom animation for the checkmark */
+    @keyframes bounce-slow {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+    }
+    .animate-bounce-slow {
+        animation: bounce-slow 2s infinite ease-in-out;
     }
 </style>
+
+<script>
+    setTimeout(function() {
+        window.location.href = "{% url 'login' %}";
+    }, 5000);
+</script>
 {% endblock %}

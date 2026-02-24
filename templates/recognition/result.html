@@ -1,85 +1,103 @@
 {% extends 'partials/base_user.html' %}
+{% load i18n %}
 
 {% block content %}
 
-<div class="bg-gradient-to-r from-[#0F9D58] to-[#1DB954] -mx-6 -mt-6 p-8 mb-8 text-white rounded-b-[2rem] shadow-lg">
-    <div class="flex items-center gap-4 mb-2">
-        <a href="{% url 'recognition:upload_image' %}" class="hover:opacity-80">
-            <i class="fa-solid fa-arrow-left"></i>
-        </a>
-        <h1 class="text-2xl font-bold">Recognition Result</h1>
+<div class="bg-gradient-to-br from-[#0F9D58] to-[#1DB954] -mx-6 -mt-6 pt-12 pb-20 px-8 text-white rounded-b-[3rem] shadow-xl relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-20 -mt-20 blur-3xl"></div>
+    
+    <div class="relative z-10">
+        <div class="flex items-center gap-4 mb-3">
+            <a href="{% url 'recognition:upload_image' %}" class="w-10 h-10 flex items-center justify-center bg-white/20 rounded-full hover:bg-white/30 transition-all backdrop-blur-md">
+                <i class="fa-solid fa-arrow-left text-sm"></i>
+            </a>
+            <h1 class="text-3xl font-extrabold tracking-tight">{% trans "Recognition" %} <span class="text-emerald-200">{% trans "Result" %}</span></h1>
+        </div>
+        <p class="text-emerald-50/80 text-sm font-medium ml-14">{% trans "Detailed AI analysis of your livestock" %}</p>
     </div>
-    <p class="opacity-90 text-sm">Detailed analysis of your livestock</p>
 </div>
 
-<div class="max-w-2xl mx-auto space-y-6">
+<div class="max-w-2xl mx-auto space-y-6 relative -top-10 px-2">
 
-    <!-- Image -->
-    <div class="bg-white p-4 rounded-agri shadow-soft border border-gray-100">
-        <img src="{{ result.image.url }}" class="w-full h-auto rounded-lg shadow-sm">
+    <div class="bg-white p-3 rounded-[2.5rem] shadow-xl shadow-emerald-900/5 border border-emerald-50 relative group">
+        <div class="absolute top-6 right-6 z-10">
+            <span class="bg-emerald-500/90 backdrop-blur-md text-white px-3 py-1.5 rounded-xl text-[12px] font-black uppercase tracking-widest flex items-center gap-2">
+                <i class="fa-solid fa-microscope"></i> {% trans "AI Processed" %}
+            </span>
+        </div>
+        <img src="{{ result.image.url }}" class="w-full h-80 object-cover rounded-[2rem] shadow-inner border border-slate-100">
     </div>
 
-    <!-- Result Card -->
-    <div class="bg-white p-8 rounded-agri shadow-soft border border-[#0F9D58]/10 text-center">
+    <div class="bg-white p-10 rounded-[2.5rem] shadow-xl shadow-emerald-900/5 border border-emerald-50 text-center relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-transparent via-emerald-500/20 to-transparent"></div>
 
-        <p class="text-[10px] font-black uppercase text-gray-400 tracking-[0.2em] mb-2">
-            Identified Breed
+        <p class="text-[12px] font-black uppercase text-slate-400 tracking-[0.3em] mb-4">
+            {% trans "Identified Breed" %}
         </p>
 
-        <h2 class="text-4xl font-bold text-gray-900 mb-2">
+        <h2 class="text-4xl font-black text-slate-900 mb-3 tracking-tight">
             {{ result.breed_name }}
         </h2>
 
-        <span class="inline-block bg-[#F6FFF8] text-[#0F9D58] px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest border border-[#0F9D58]/20 mb-6">
-            {{ result.cattle_type }}
-        </span>
-
-        <!-- Confidence -->
-        <div class="flex flex-col items-center mb-8">
-
-            <div class="w-24 h-24 rounded-full border-8 border-gray-100 flex items-center justify-center">
-
-                <span class="text-lg font-bold
-                    {% if result.confidence_score >= 90 %}text-green-600
-                    {% elif result.confidence_score >= 70 %}text-orange-500
-                    {% else %}text-red-500{% endif %}">
-
-                    {{ result.confidence_score }}%
-
-                </span>
-
-            </div>
-
-            <p class="text-[10px] font-bold text-gray-400 uppercase mt-2">
-                Confidence Score
-            </p>
-
+        <div class="flex justify-center mb-10">
+            <span class="inline-flex items-center gap-2 bg-emerald-50 text-emerald-600 px-5 py-2 rounded-full text-[12px] font-black uppercase tracking-[0.15em] border border-emerald-100">
+                <i class="fa-solid fa-cow"></i>
+                {{ result.cattle_type }}
+            </span>
         </div>
 
-        <!-- Actions -->
-        <div class="grid grid-cols-1 gap-4">
+        <div class="flex flex-col items-center mb-10">
+            <div class="relative flex items-center justify-center">
+                <svg class="w-32 h-32 transform -rotate-90">
+                    <circle cx="64" cy="64" r="58" stroke="currentColor" stroke-width="8" fill="transparent" class="text-slate-100" />
+                    <circle cx="64" cy="64" r="58" stroke="currentColor" stroke-width="8" fill="transparent" 
+                            stroke-dasharray="364.4" 
+                            stroke-dashoffset="{% widthratio result.confidence_score 100 364.4 as offset %}{{ 364.4|add:offset }}"
+                            class="{% if result.confidence_score >= 90 %}text-emerald-500{% elif result.confidence_score >= 70 %}text-amber-500{% else %}text-red-500{% endif %} transition-all duration-1000 ease-out" 
+                            stroke-linecap="round" />
+                </svg>
+                <div class="absolute flex flex-col items-center">
+                    <span class="text-3xl font-black text-slate-900">{{ result.confidence_score }}<span class="text-sm font-bold text-slate-400">%</span></span>
+                </div>
+            </div>
+            <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest mt-4">
+                {% trans "AI Confidence Level" %}
+            </p>
+        </div>
 
+        <div class="grid grid-cols-1 gap-4">
             <a href="{% url 'history:history_list' %}"
-               class="bg-[#0F9D58] text-white py-4 rounded-xl font-bold uppercase tracking-[0.2em] text-xs shadow-lg">
-                Save to History
+               class="bg-slate-900 text-white py-5 rounded-2xl font-black uppercase tracking-[0.2em] text-[12px] shadow-xl shadow-slate-900/20 hover:bg-slate-800 hover:-translate-y-0.5 transition-all active:scale-95 flex items-center justify-center gap-3">
+                <i class="fa-solid fa-bookmark"></i>
+                {% trans "Save to History" %}
             </a>
 
             <div class="flex gap-4">
-
                 <a href="{% url 'recognition:upload_image' %}"
-                   class="flex-1 bg-gray-50 text-gray-700 py-3 rounded-xl font-bold uppercase tracking-widest text-[10px] border border-gray-200 text-center">
-                    New Scan
+                   class="flex-1 bg-white text-slate-600 py-4 rounded-2xl font-black uppercase tracking-widest text-[12px] border border-slate-200 hover:bg-slate-50 transition-all text-center flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    {% trans "New Scan" %}
                 </a>
 
                 <a href="{% url 'portal:user_dashboard' %}"
-                   class="flex-1 bg-gray-50 text-gray-700 py-3 rounded-xl font-bold uppercase tracking-widest text-[10px] border border-gray-200 text-center">
-                    Dashboard
+                   class="flex-1 bg-white text-slate-600 py-4 rounded-2xl font-black uppercase tracking-widest text-[12px] border border-slate-200 hover:bg-slate-50 transition-all text-center flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-house"></i>
+                    {% trans "Home" %}
                 </a>
-
             </div>
-
         </div>
-
+    </div>
+    
+    <div class="bg-emerald-900 p-8 rounded-[2.5rem] text-white shadow-xl shadow-emerald-900/20">
+        <h4 class="font-black uppercase tracking-widest text-xs mb-4 flex items-center gap-2 text-emerald-400">
+            <i class="fa-solid fa-circle-info"></i>
+            {% trans "Expert Insight" %}
+        </h4>
+        <p class="text-sm text-emerald-50/80 leading-relaxed font-medium italic">
+            {% blocktranslate with breed=result.breed_name %}
+            The {{ breed }} is specifically recognized for its distinct physical features and environmental adaptability. Check the Library for full details.
+            {% endblocktranslate %}
+        </p>
     </div>
 </div>
 

@@ -1,84 +1,169 @@
 {% load static %}
+{% load i18n %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ LANGUAGE_CODE|default:'en' }}">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin Core | CattleBreed AI</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% translate "Admin Core" %} | CattleBreed AI{% endblock %}</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
 
-<style>
-body { font-family: 'Poppins', sans-serif; background:#F9FAFB; }
-.sidebar-collapsed { width: 80px !important; }
-.sidebar-collapsed span { display:none; }
-.main-expanded { margin-left:80px !important; }
-</style>
+    <style>
+        :root {
+            --admin-green: #0F9D58;
+            --admin-dark: #111827;
+        }
+        body { font-family: 'Poppins', sans-serif; background: #F3F4F6; color: var(--admin-dark); }
+        #sidebar { transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .sidebar-collapsed { width: 88px !important; }
+        .sidebar-collapsed .nav-text, .sidebar-collapsed .logo-text, .sidebar-collapsed .footer-text, .sidebar-collapsed .lang-label { display: none; }
+        .sidebar-collapsed .nav-item { justify-content: center; padding-left: 0; padding-right: 0; }
+        #main { transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .main-expanded { margin-left: 88px !important; }
 
-<script>
-function toggleSidebar(){
-    document.getElementById('sidebar').classList.toggle('sidebar-collapsed');
-    document.getElementById('main').classList.toggle('main-expanded');
-}
-</script>
+        .nav-item {
+            display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+            border-radius: 12px; color: #6B7280; transition: all 0.2s;
+        }
+        .nav-item:hover { background: #F0FDF4; color: var(--admin-green); }
+        .nav-item.active { background: var(--admin-green); color: white; box-shadow: 0 4px 12px rgba(15, 157, 88, 0.2); }
+        
+        .status-dot { height: 8px; width: 8px; background-color: #10B981; border-radius: 50%; display: inline-block; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1); }
+        
+        /* Dropdown Styling */
+        .dropdown:hover .dropdown-menu { display: block; }
+    </style>
 
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const main = document.getElementById('main');
+            const isCollapsed = sidebar.classList.toggle('sidebar-collapsed');
+            main.classList.toggle('main-expanded');
+            localStorage.setItem('admin_sidebar_collapsed', isCollapsed);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('admin_sidebar_collapsed') === 'true') {
+                toggleSidebar();
+            }
+        });
+    </script>
 </head>
 
 <body class="flex min-h-screen">
 
-<!-- SIDEBAR -->
-<aside id="sidebar" class="w-64 bg-white border-r border-gray-200 flex flex-col fixed h-full z-50 transition-all duration-300">
-
-    <div class="p-6 border-b border-gray-100 flex justify-between items-center">
-        <div class="flex items-center gap-3 text-[#0F9D58]">
-            <i class="fa-solid fa-gauge-high text-xl"></i>
-            <span class="font-bold">Admin Core</span>
+    <aside id="sidebar" class="w-72 bg-white border-r border-gray-200 flex flex-col fixed h-full z-50">
+        <div class="h-20 flex items-center px-6 border-b border-gray-50 justify-between">
+            <div class="flex items-center gap-3 text-[#0F9D58]">
+                <div class="bg-green-100 p-2 rounded-lg">
+                    <i class="fa-solid fa-shield-cat text-xl"></i>
+                </div>
+                <span class="font-extrabold tracking-tighter text-lg logo-text uppercase">
+                    Admin<span class="text-gray-400">Core</span>
+                </span>
+            </div>
+            <button onclick="toggleSidebar()" class="p-2 rounded-lg hover:bg-gray-100 text-gray-400 transition-colors">
+                <i class="fa-solid fa-indent"></i>
+            </button>
         </div>
-        <button onclick="toggleSidebar()" class="text-gray-400 hover:text-black">
-            <i class="fa-solid fa-bars"></i>
-        </button>
-    </div>
 
-    <nav class="flex-grow p-4 space-y-2 mt-4 text-sm font-semibold">
+        <nav class="flex-grow p-4 space-y-1.5 mt-4">
+            <p class="text-[12px] font-bold text-gray-400 uppercase tracking-[0.2em] mb-4 px-4 nav-text">{% translate "Main Console" %}</p>
+            
+            <a href="{% url 'portal:admin_dashboard' %}" class="nav-item {% if request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}">
+                <i class="fa-solid fa-grid-horizontal w-6 text-center"></i>
+                <span class="nav-text font-semibold">{% translate "System Overview" %}</span>
+            </a>
 
-        <a href="{% url 'portal:admin_dashboard' %}" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-green-50">
-            <i class="fa-solid fa-chart-line w-5"></i>
-            <span>System Overview</span>
-        </a>
+            <a href="{% url 'breeds:admin_breed_manage' %}" class="nav-item {% if 'breed' in request.path %}active{% endif %}">
+                <i class="fa-solid fa-dna w-6 text-center"></i>
+                <span class="nav-text font-semibold">{% translate "Breed Intelligence" %}</span>
+            </a>
 
-        <!-- FIXED LINK → admin breed manager -->
-        <a href="{% url 'breeds:admin_breed_manage' %}" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-green-50">
-            <i class="fa-solid fa-list-check w-5"></i>
-            <span>Breed Management</span>
-        </a>
+            <a href="{% url 'portal:admin_analytics' %}" class="nav-item {% if request.resolver_match.url_name == 'admin_analytics' %}active{% endif %}">
+                <i class="fa-solid fa-server w-6 text-center"></i>
+                <span class="nav-text font-semibold">{% translate "Inference Logs" %}</span>
+            </a>
+        </nav>
 
-        <a href="{% url 'portal:admin_analytics' %}" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-green-50">
-            <i class="fa-solid fa-database w-5"></i>
-            <span>Dataset Hub</span>
-        </a>
+        <div class="p-4 bg-gray-50/50 mt-auto">
+            <div class="px-4 py-3 bg-white rounded-xl border border-gray-100 shadow-sm flex items-center gap-3">
+                <span class="status-dot"></span>
+                <div class="footer-text">
+                    <p class="text-[12px] font-bold text-gray-400 uppercase leading-none">{% translate "AI Engine" %}</p>
+                    <p class="text-[11px] font-bold text-emerald-600 leading-none mt-1">{% translate "Operational" %}</p>
+                </div>
+            </div>
+            
+            <a href="{% url 'portal:landing' %}" class="mt-4 flex items-center gap-3 px-4 py-2 text-red-500 hover:bg-red-50 rounded-lg transition-all font-bold text-xs">
+                <i class="fa-solid fa-circle-arrow-left w-6 text-center"></i>
+                <span class="footer-text uppercase tracking-widest">{% translate "Exit Portal" %}</span>
+            </a>
+        </div>
+    </aside>
 
-        <a href="{% url 'notifications:notification_list' %}" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-green-50">
-            <i class="fa-solid fa-bullhorn w-5"></i>
-            <span>Broadcasts</span>
-        </a>
+    <main id="main" class="ml-72 flex-grow transition-all duration-300 min-h-screen flex flex-col">
+        <header class="h-20 bg-white/80 backdrop-blur-md border-b border-gray-200 sticky top-0 z-40 px-8 flex items-center justify-between">
+            <div>
+                <h1 class="font-extrabold text-xl tracking-tight">{% block header_title %}{% translate "Command Center" %}{% endblock %}</h1>
+                <p class="text-[12px] font-medium text-gray-400 uppercase tracking-widest">{% translate "Real-time agricultural telemetry" %}</p>
+            </div>
+            
+            <div class="flex items-center gap-6">
+                <div class="relative dropdown">
+                    <button class="flex items-center gap-2 text-xs font-bold text-gray-500 hover:text-gray-800 transition-colors uppercase tracking-wider">
+                        <i class="fa-solid fa-globe text-emerald-500"></i>
+                        {{ LANGUAGE_CODE }}
+                        <i class="fa-solid fa-chevron-down text-[12px]"></i>
+                    </button>
+                    <div class="dropdown-menu hidden absolute right-0 mt-2 w-40 bg-white border border-gray-100 shadow-xl rounded-xl py-2 z-50">
+                        <form action="{% url 'set_language' %}" method="post">
+                            {% csrf_token %}
+                            <input name="next" type="hidden" value="{{ request.get_full_path }}">
+                            {% get_current_language as CURRENT_LANG %}
+                            {% get_available_languages as LANGUAGES %}
+                            {% for lang in LANGUAGES %}
+                                <button name="language" value="{{ lang.0 }}" 
+                                    class="w-full text-left px-4 py-2 text-xs font-semibold hover:bg-emerald-50 hover:text-emerald-600 transition-colors {% if lang.0 == CURRENT_LANG %}text-emerald-600 bg-emerald-50/50{% else %}text-gray-600{% endif %}">
+                                    {{ lang.1 }} ({{ lang.0|upper }})
+                                </button>
+                            {% endfor %}
+                        </form>
+                    </div>
+                </div>
 
-    </nav>
+                <div class="flex items-center gap-4 border-l pl-6 border-gray-100">
+                    <div class="text-right hidden sm:block">
+                        <p class="text-xs font-bold">{{ user.username|default:"System Admin" }}</p>
+                        <p class="text-[12px] text-gray-400">{% translate "Root Access" %}</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-gray-100 border-2 border-white shadow-sm flex items-center justify-center text-gray-400">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                </div>
+            </div>
+        </header>
 
-    <div class="p-4 border-t text-xs uppercase text-gray-400">
-        <a href="{% url 'portal:user_dashboard' %}" class="flex items-center gap-2 hover:text-[#0F9D58]">
-            <i class="fa-solid fa-arrow-right-from-bracket"></i>
-            <span>Exit</span>
-        </a>
-    </div>
+        <div class="p-8 flex-grow">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="mb-4 p-4 rounded-lg text-sm font-bold {% if message.tags == 'success' %}bg-green-100 text-green-700{% else %}bg-blue-100 text-blue-700{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+            {% block content %}{% endblock %}
+        </div>
 
-</aside>
-
-<!-- MAIN -->
-<main id="main" class="ml-64 flex-grow p-8 transition-all duration-300">
-{% block content %}{% endblock %}
-</main>
-
+        <footer class="p-8 text-center border-t border-gray-200 bg-white">
+            <p class="text-[12px] font-bold text-gray-300 uppercase tracking-[0.4em]">
+                CattleBreed AI &bull; {% translate "Hardware Accelerated Admin Layer" %} &bull; v4.0.2
+            </p>
+        </footer>
+    </main>
 </body>
 </html>

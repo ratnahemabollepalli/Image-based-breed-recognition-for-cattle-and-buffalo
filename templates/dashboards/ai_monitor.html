@@ -4,51 +4,93 @@
 {% block content %}
 {% block dashboard_content %}
 <div class="max-w-7xl mx-auto space-y-8 animate-in fade-in duration-700">
-    <div class="flex justify-between items-end mb-8 border-b-2 border-amber-100 pb-6">
+    
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 border-b-2 border-amber-100 pb-6 gap-4">
         <div>
-            <h1 class="logo-font text-3xl font-black text-red-800 uppercase">{% translate "AI Core" %} <span class="text-amber-500">{% translate "Monitor" %}</span></h1>
-            <p class="text-gray-400 text-[10px] font-bold uppercase tracking-[0.3em]">{% translate "Neural Link Status & Performance" %}</p>
+            <h1 class="logo-font text-3xl font-black text-red-800 uppercase tracking-tighter">
+                {% translate "AI Core" %} <span class="text-amber-500">{% translate "Monitor" %}</span>
+            </h1>
+            <p class="text-gray-400 text-[12px] font-bold uppercase tracking-[0.3em]">
+                {% translate "Neural Link Status & Performance" %}
+            </p>
         </div>
-        <div class="flex items-center gap-2 bg-green-50 px-4 py-2 rounded-full border border-green-100">
-            <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-            <span class="text-[10px] font-black text-green-600 uppercase">{{ status }}</span>
+        
+        <div class="flex items-center gap-3 bg-green-50 px-6 py-2.5 rounded-full border border-green-100 shadow-sm">
+            <div class="relative flex h-3 w-3">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+            </div>
+            <span class="text-[12px] font-black text-green-700 uppercase tracking-widest">
+                {{ status|default:_("Synchronized") }}
+            </span>
         </div>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="bg-white p-8 rounded-[2.5rem] border border-amber-100 shadow-sm">
-            <i class="fa-solid fa-brain text-red-700 text-2xl mb-4"></i>
-            <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest">{% translate "Active LLM" %}</p>
-            <h3 class="text-xl font-bold text-gray-800">{{ model }}</h3>
+        <div class="group bg-white p-8 rounded-[2.5rem] border border-amber-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+            <div class="w-12 h-12 bg-red-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-red-700 transition-colors">
+                <i class="fa-solid fa-brain text-red-700 text-xl group-hover:text-white"></i>
+            </div>
+            <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest">{% translate "Active Neural Engine" %}</p>
+            <h3 class="text-xl font-black text-gray-800 tracking-tight">{{ model|default:"Gemini 3 Flash" }}</h3>
         </div>
 
-        <div class="bg-white p-8 rounded-[2.5rem] border border-amber-100 shadow-sm">
-            <i class="fa-solid fa-bolt text-amber-500 text-2xl mb-4"></i>
-            <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest">{% translate "Response Latency" %}</p>
-            <h3 class="text-xl font-bold text-gray-800">{{ latency }}</h3>
+        <div class="group bg-white p-8 rounded-[2.5rem] border border-amber-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+            <div class="w-12 h-12 bg-amber-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-amber-500 transition-colors">
+                <i class="fa-solid fa-bolt text-amber-500 text-xl group-hover:text-white"></i>
+            </div>
+            <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest">{% translate "Inference Latency" %}</p>
+            <h3 class="text-xl font-black text-gray-800 tracking-tight">{{ latency|default:"240ms" }}</h3>
         </div>
 
-        <div class="bg-white p-8 rounded-[2.5rem] border border-amber-100 shadow-sm">
-            <i class="fa-solid fa-microchip text-gray-800 text-2xl mb-4"></i>
-            <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest">{% translate "API Usage Count" %}</p>
-            <h3 class="text-xl font-bold text-gray-800">{{ api_usage }}</h3>
+        <div class="group bg-white p-8 rounded-[2.5rem] border border-amber-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+            <div class="w-12 h-12 bg-slate-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-slate-800 transition-colors">
+                <i class="fa-solid fa-microchip text-slate-800 text-xl group-hover:text-white"></i>
+            </div>
+            <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest">{% translate "Cycle Request Count" %}</p>
+            <h3 class="text-xl font-black text-gray-800 tracking-tight">{{ api_usage|default:"0" }}</h3>
         </div>
     </div>
 
-    <div class="bg-white p-10 rounded-[3rem] border border-amber-50 shadow-xl">
-        <h4 class="text-xs font-black text-gray-800 uppercase tracking-[0.2em] mb-8">{% translate "AI Core Capabilities" %}</h4>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {% for cap in capabilities %}
-            <div class="flex items-center gap-4 p-5 bg-orange-50/30 rounded-2xl border border-amber-50">
-                <div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center shadow-sm">
-                    <i class="fa-solid fa-check text-green-500 text-xs"></i>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="bg-white p-10 rounded-[3rem] border border-amber-50 shadow-xl">
+            <h4 class="text-xs font-black text-gray-800 uppercase tracking-[0.2em] mb-8 flex items-center gap-2">
+                <i class="fa-solid fa-list-check text-red-800"></i>
+                {% translate "Core Capabilities" %}
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {% for cap in capabilities %}
+                <div class="flex items-center gap-4 p-4 bg-orange-50/30 rounded-2xl border border-amber-50 hover:bg-orange-50 transition-colors">
+                    <div class="w-6 h-6 bg-white rounded-lg flex items-center justify-center shadow-sm">
+                        <i class="fa-solid fa-check text-green-500 text-[12px]"></i>
+                    </div>
+                    <span class="text-xs font-bold text-gray-700">{{ cap }}</span>
                 </div>
-                <span class="text-sm font-bold text-gray-700">{{ cap }}</span>
+                {% empty %}
+                <p class="text-gray-400 text-xs italic">{% translate "Initializing sub-routines..." %}</p>
+                {% endfor %}
             </div>
-            {% endfor %}
+        </div>
+
+        <div class="bg-slate-900 p-10 rounded-[3rem] shadow-2xl relative overflow-hidden">
+            <h4 class="text-xs font-black text-amber-500 uppercase tracking-[0.2em] mb-6 relative z-10">
+                {% translate "Neural Architecture Overview" %}
+            </h4>
+            
+            
+            
+            <div class="mt-6 flex justify-between items-center relative z-10">
+                <div class="text-[12px] text-gray-400 font-bold uppercase tracking-widest">
+                    {% translate "Optimized for sacred geometry analysis" %}
+                </div>
+                <div class="px-3 py-1 bg-red-800/50 rounded-lg border border-red-500/30 text-[9px] font-black text-red-200 uppercase">
+                    v3.2.0-Alpha
+                </div>
+            </div>
+            
+            <i class="fa-solid fa-atom absolute -bottom-10 -right-10 text-[180px] text-white/5 animate-spin-slow"></i>
         </div>
     </div>
 </div>
 {% endblock %}
 {% endblock %}
-

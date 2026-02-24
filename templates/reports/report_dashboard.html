@@ -1,56 +1,57 @@
 {% extends 'partials/base_user.html' %}
+{% load i18n %}
 
 {% block content %}
-<div class="bg-gradient-to-r from-[#F59E0B] to-[#D97706] -mx-6 -mt-6 p-8 mb-8 text-white rounded-b-[2rem] shadow-lg">
+<div class="bg-gradient-to-br from-[#14B8A6] to-[#0F9D58] -mx-6 -mt-6 p-8 mb-8 text-white rounded-b-[2rem] shadow-lg">
     <div class="flex items-center gap-4 mb-2">
-        <a href="{% url 'portal:user_dashboard' %}" class="hover:opacity-80">
-            <i class="fa-solid fa-arrow-left"></i>
+        <a href="{% url 'portal:user_dashboard' %}" class="w-8 h-8 flex items-center justify-center bg-white/20 rounded-full hover:bg-white/30 transition-all">
+            <i class="fa-solid fa-arrow-left text-sm"></i>
         </a>
-        <h1 class="text-2xl font-bold">Statistics & Insights</h1>
+        <h1 class="text-2xl font-bold tracking-tight">{% trans "Statistics & Insights" %}</h1>
     </div>
-    <p class="opacity-90 text-sm">Analyze your livestock recognition performance</p>
+    <p class="opacity-90 text-sm ml-12">{% trans "Analyze your livestock recognition performance" %}</p>
 </div>
 
 <div class="grid grid-cols-2 gap-4 mb-8">
     <div class="bg-white p-6 rounded-agri shadow-soft border-l-4 border-[#F59E0B]">
-        <h3 class="text-2xl font-bold text-gray-900">{{ total_scans }}</h3>
-        <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest">Total Scans</p>
+        <h3 class="text-2xl font-black text-slate-900">{{ total_scans }}</h3>
+        <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest mt-1">{% trans "Total Scans" %}</p>
     </div>
 
     <div class="bg-white p-6 rounded-agri shadow-soft border-l-4 border-teal-500">
-        <h3 class="text-2xl font-bold text-gray-900">{{ breeds_count }}</h3>
-        <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest">Unique Breeds</p>
+        <h3 class="text-2xl font-black text-slate-900">{{ breeds_count }}</h3>
+        <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest mt-1">{% trans "Unique Breeds" %}</p>
     </div>
 </div>
 
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
-    <div class="bg-white p-6 rounded-agri shadow-soft border border-gray-100">
-        <h4 class="font-bold text-gray-800 mb-6 flex items-center gap-2">
+    <div class="bg-white p-6 rounded-agri shadow-soft border border-slate-100">
+        <h4 class="font-bold text-slate-800 mb-6 flex items-center gap-2">
             <i class="fa-solid fa-chart-pie text-[#F59E0B]"></i>
-            Breed Distribution
+            {% trans "Breed Distribution" %}
         </h4>
-    <div class="h-[320px]">
-        <canvas id="breedChart"></canvas>
-    </div>
+        <div class="h-[320px]">
+            <canvas id="breedChart"></canvas>
+        </div>
     </div>
 
-    <div class="bg-white p-6 rounded-agri shadow-soft border border-gray-100">
-        <h4 class="font-bold text-gray-800 mb-6 flex items-center gap-2">
-            <i class="fa-solid fa-chart-column text-green-500"></i>
-            Monthly Activity
+    <div class="bg-white p-6 rounded-agri shadow-soft border border-slate-100">
+        <h4 class="font-bold text-slate-800 mb-6 flex items-center gap-2">
+            <i class="fa-solid fa-chart-column text-emerald-500"></i>
+            {% trans "Monthly Activity" %}
         </h4>
-       <div class="h-[320px]">
+        <div class="h-[320px]">
             <canvas id="scanChart"></canvas>
         </div>
     </div>
 
 </div>
 
-<a href="{% url 'reports:download_report' %}">
-    <button class="w-full mt-8 bg-gray-900 text-white py-4 rounded-xl font-bold uppercase tracking-[0.2em] text-xs flex items-center justify-center gap-3">
-        <i class="fa-solid fa-file-pdf"></i>
-        Download Full PDF Report
+<a href="{% url 'reports:download_report' %}" class="block group">
+    <button class="w-full mt-8 bg-slate-900 text-white py-5 rounded-2xl font-black uppercase tracking-[0.2em] text-[12px] flex items-center justify-center gap-3 shadow-xl shadow-slate-900/20 group-hover:bg-slate-800 group-hover:scale-[1.01] transition-all active:scale-95">
+        <i class="fa-solid fa-file-pdf text-base"></i>
+        {% trans "Download Full PDF Report" %}
     </button>
 </a>
 
@@ -58,41 +59,65 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <script>
-// Pie Chart
+// Configure Global Defaults for a cleaner look
+Chart.defaults.color = '#94a3b8';
+Chart.defaults.font.family = 'Inter, ui-sans-serif, system-ui';
+
+// Pie Chart: Breed Distribution
 new Chart(document.getElementById('breedChart'), {
     type: 'pie',
     data: {
         labels: {{ breed_labels|safe }},
         datasets: [{
             data: {{ breed_values|safe }},
-            backgroundColor: ['#F59E0B', '#14B8A6', '#2563EB', '#8B5CF6', '#EC4899']
+            backgroundColor: ['#F59E0B', '#14B8A6', '#3B82F6', '#8B5CF6', '#EC4899'],
+            borderWidth: 4,
+            borderColor: '#ffffff'
         }]
     },
     options: {
         maintainAspectRatio: false,
         plugins: {
-            legend: { position: 'bottom' }
+            legend: { 
+                position: 'bottom',
+                labels: {
+                    usePointStyle: true,
+                    padding: 20,
+                    font: { size: 11, weight: '600' }
+                }
+            }
         }
     }
-
 });
 
-// Bar Chart
+// Bar Chart: Monthly Activity
 new Chart(document.getElementById('scanChart'), {
     type: 'bar',
     data: {
         labels: {{ month_labels|safe }},
         datasets: [{
-            label: 'Scans',
+            label: '{% trans "Scans" %}',
             data: {{ month_values|safe }},
-            backgroundColor: '#0F9D58',
-            borderRadius: 8
+            backgroundColor: '#10b981',
+            hoverBackgroundColor: '#059669',
+            borderRadius: 12,
+            borderSkipped: false,
         }]
     },
     options: {
         maintainAspectRatio: false,
+        plugins: {
+            legend: { display: false }
+        },
         scales: {
-            y: { beginAtZero: true }
+            x: {
+                grid: { display: false }
+            },
+            y: {
+                beginAtZero: true,
+                ticks: { stepSize: 1 },
+                grid: { color: '#f1f5f9' }
+            }
         }
     }
 });

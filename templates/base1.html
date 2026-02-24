@@ -1,97 +1,175 @@
 {% load static %}
+{% load i18n %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ LANGUAGE_CODE }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}CattleBreed AI | Breed Recognition{% endblock %}</title>
+    <title>{% block title %}Livestock AI | Precision Breed Recognition{% endblock %}</title>
     
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
 
     <style>
         :root {
             --primary-green: #0F9D58;
-            --accent-teal: #14B8A6;
-            --soft-mint: #F6FFF8;
-            --text-dark: #1F2937;
+            --dark-slate: #0f172a;
+            --soft-bg: #f8fafc;
         }
 
         body {
-            font-family: 'Poppins', sans-serif;
-            background-color: var(--soft-mint);
-            color: var(--text-dark);
+            font-family: 'Inter', sans-serif;
+            background-color: var(--soft-bg);
+            color: var(--dark-slate);
+            scroll-behavior: smooth;
         }
+
+        /* Typography Hierarchy */
+        h1, h2, .font-bold { font-weight: 800; }
+        h3, .nav-link, .font-semibold { font-weight: 600; }
+        p, .font-medium { font-weight: 400; }
 
         /* Glowing Button Effect */
         .btn-glow {
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 6px -1px rgba(15, 157, 88, 0.2);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
         .btn-glow:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 0 15px rgba(15, 157, 88, 0.5);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px -5px rgba(15, 157, 88, 0.3);
         }
 
-        /* Nav Link Animation */
+        /* Modern Underline Animation */
         .nav-link {
             position: relative;
+            opacity: 0.9;
+            transition: opacity 0.3s ease;
         }
         .nav-link::after {
             content: '';
             position: absolute;
             width: 0;
             height: 2px;
-            bottom: -2px;
+            bottom: -4px;
             left: 0;
             background-color: white;
             transition: width 0.3s ease;
+        }
+        .nav-link:hover {
+            opacity: 1;
         }
         .nav-link:hover::after {
             width: 100%;
         }
 
-        /* Custom Rounded Corners per Design System */
         .rounded-agri {
-            border-radius: 14px;
+            border-radius: 1rem;
+        }
+
+        /* Smooth Mobile Menu Transition */
+        #mobile-menu {
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* Language Switcher Styling */
+        .lang-select {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.3s;
+        }
+        .lang-select:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        .lang-select option {
+            color: #0f172a;
         }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-    <nav class="bg-[#0F9D58] text-white shadow-lg sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-20 items-center">
-                <div class="flex items-center gap-3">
-                    <div class="bg-white p-2 rounded-lg shadow-inner">
+    <nav class="bg-[#0F9D58] text-white shadow-[0_4px_20px_rgba(0,0,0,0.08)] sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex justify-between h-24 items-center">
+                
+                <div class="flex items-center gap-4">
+                    <div class="bg-white w-12 h-12 rounded-2xl shadow-xl flex items-center justify-center transform rotate-3">
                         <i class="fa-solid fa-cow text-[#0F9D58] text-2xl"></i>
                     </div>
                     <div>
-                        <span class="text-xl font-bold tracking-tight block leading-none">CattleBreed AI</span>
-                        <span class="text-[10px] uppercase tracking-[0.2em] opacity-80">Precision Recognition</span>
+                        <span class="text-2xl font-extrabold tracking-tighter block leading-none">Livestock<span class="text-emerald-200">AI</span></span>
+                        <span class="text-[9px] uppercase font-bold tracking-[0.3em] opacity-80">{% trans "Precision Recognition" %}</span>
                     </div>
                 </div>
 
-                <div class="hidden md:flex items-center gap-8">
-                    <a href="{% url 'portal:landing' %}" class="nav-link text-sm font-medium">Home</a>
-                    <a href="#features" class="nav-link text-sm font-medium">Features</a>
-                    <a href="#about" class="nav-link text-sm font-medium">About</a>
+                <div class="hidden md:flex items-center gap-6">
+                    <div class="flex items-center gap-8 border-r border-white/20 pr-6">
+                        <a href="{% url 'portal:landing' %}" class="nav-link text-sm uppercase tracking-widest font-bold">{% trans "Home" %}</a>
+                        <a href="#features" class="nav-link text-sm uppercase tracking-widest font-bold">{% trans "Features" %}</a>
+                        <a href="#about" class="nav-link text-sm uppercase tracking-widest font-bold">{% trans "About" %}</a>
+                    </div>
                     
-                    <div class="flex items-center gap-4 ml-4">
-                        <a href="{% url 'login' %}" class="text-sm font-semibold hover:opacity-80 transition-opacity">Login</a>
-                        <a href="{% url 'signup' %}" class="btn-glow bg-white text-[#0F9D58] px-6 py-2.5 rounded-agri text-sm font-bold">
-                            Join System
+                    <form action="{% url 'set_language' %}" method="post" id="lang-form" class="flex items-center">
+                        {% csrf_token %}
+                        <input name="next" type="hidden" value="{{ request.get_full_path }}">
+                        <div class="relative flex items-center">
+                            <i class="fa-solid fa-globe absolute left-3 text-xs opacity-70 pointer-events-none"></i>
+                            <select name="language" onchange="this.form.submit()" class="lang-select pl-8 pr-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider appearance-none">
+                                {% get_current_language as LANGUAGE_CODE %}
+                                {% get_available_languages as LANGUAGES %}
+                                {% for lang in LANGUAGES %}
+                                    <option value="{{ lang.0 }}" {% if lang.0 == LANGUAGE_CODE %}selected{% endif %}>
+                                        {{ lang.1 }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </form>
+
+                    <div class="flex items-center gap-6">
+                        <a href="{% url 'login' %}" class="text-sm font-bold uppercase tracking-widest hover:text-emerald-100 transition-colors">{% trans "Login" %}</a>
+                        <a href="{% url 'signup' %}" class="btn-glow bg-white text-[#0F9D58] px-8 py-3.5 rounded-2xl text-xs font-black uppercase tracking-widest shadow-lg">
+                            {% trans "Get Started" %}
                         </a>
                     </div>
                 </div>
 
-                <div class="md:hidden">
-                    <button class="text-white p-2 focus:outline-none">
-                        <i class="fa-solid fa-bars text-xl"></i>
+                <div class="md:hidden flex items-center gap-4">
+                    <button onclick="toggleMobileMenu()" class="w-12 h-12 flex items-center justify-center rounded-xl bg-white/10 hover:bg-white/20 transition-all">
+                        <i class="fa-solid fa-bars-staggered text-xl"></i>
                     </button>
                 </div>
             </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-emerald-800 border-t border-emerald-700 p-6 space-y-4">
+            <a href="{% url 'portal:landing' %}" class="block py-3 px-4 rounded-xl hover:bg-emerald-700 font-bold uppercase tracking-widest text-xs">{% trans "Home" %}</a>
+            <a href="#features" class="block py-3 px-4 rounded-xl hover:bg-emerald-700 font-bold uppercase tracking-widest text-xs">{% trans "Features" %}</a>
+            <a href="#about" class="block py-3 px-4 rounded-xl hover:bg-emerald-700 font-bold uppercase tracking-widest text-xs">{% trans "About" %}</a>
+            
+            <hr class="border-emerald-700">
+            
+            <div class="px-4 py-2">
+                <p class="text-[12px] uppercase tracking-widest font-bold opacity-60 mb-2">{% trans "Select Language" %}</p>
+                <form action="{% url 'set_language' %}" method="post">
+                    {% csrf_token %}
+                    <input name="next" type="hidden" value="{{ request.get_full_path }}">
+                    <select name="language" onchange="this.form.submit()" class="w-full bg-emerald-900 border border-emerald-600 rounded-lg px-4 py-3 text-sm font-bold">
+                        {% for lang in LANGUAGES %}
+                            <option value="{{ lang.0 }}" {% if lang.0 == LANGUAGE_CODE %}selected{% endif %}>
+                                {{ lang.1 }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </form>
+            </div>
+
+            <hr class="border-emerald-700">
+            
+            <a href="{% url 'login' %}" class="block py-3 px-4 rounded-xl hover:bg-emerald-700 font-bold uppercase tracking-widest text-xs">{% trans "Login" %}</a>
+            <a href="{% url 'signup' %}" class="block py-4 px-4 bg-white text-[#0F9D58] rounded-xl font-black text-center uppercase tracking-widest text-xs">{% trans "Join System" %}</a>
         </div>
     </nav>
 
@@ -99,16 +177,35 @@
         {% block content %}{% endblock %}
     </main>
 
-    <footer class="bg-white border-t border-gray-200 py-12 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 text-center">
-            <div class="flex justify-center gap-6 mb-6">
-                <a href="#" class="text-gray-400 hover:text-[#0F9D58] transition-colors"><i class="fa-brands fa-linkedin text-xl"></i></a>
-                <a href="#" class="text-gray-400 hover:text-[#0F9D58] transition-colors"><i class="fa-brands fa-github text-xl"></i></a>
+    <footer class="bg-white border-t border-slate-100 py-16 mt-auto">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="flex justify-center gap-8 mb-10">
+                <a href="#" class="w-12 h-12 rounded-2xl bg-slate-50 flex items-center justify-center text-slate-400 hover:text-[#0F9D58] hover:bg-emerald-50 transition-all shadow-sm">
+                    <i class="fa-brands fa-linkedin-in text-xl"></i>
+                </a>
+                <a href="#" class="w-12 h-12 rounded-2xl bg-slate-50 flex items-center justify-center text-slate-400 hover:text-[#0F9D58] hover:bg-emerald-50 transition-all shadow-sm">
+                    <i class="fa-brands fa-github text-xl"></i>
+                </a>
+                <a href="#" class="w-12 h-12 rounded-2xl bg-slate-50 flex items-center justify-center text-slate-400 hover:text-[#0F9D58] hover:bg-emerald-50 transition-all shadow-sm">
+                    <i class="fa-solid fa-envelope text-xl"></i>
+                </a>
             </div>
-            <p class="text-sm text-gray-500 font-medium">&copy; 2026 CattleBreed AI System. B.Tech Final Year Project.</p>
-            <p class="text-[11px] text-gray-400 mt-2 uppercase tracking-widest">Empowering Indian Livestock Management</p>
+            
+            <p class="text-sm text-slate-500 font-semibold mb-2">
+                &copy; 2026 <span class="text-[#0F9D58]">Livestock AI</span>. {% trans "B.Tech Final Year Project" %}.
+            </p>
+            <p class="text-[12px] text-slate-400 font-bold uppercase tracking-[0.4em]">
+                {% trans "Empowering Indian Livestock Management" %}
+            </p>
         </div>
     </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+    </script>
 
 </body>
 </html>

@@ -1,51 +1,75 @@
 {% extends 'base1.html' %}
 {% load i18n %}
-{% block title %}Verify Identity | CattleBreed AI System{% endblock %}
+{% block title %}{% trans "Verify Identity | Livestock AI System" %}{% endblock %}
 
 {% block content %}
-<div class="flex items-center justify-center py-24 px-4 min-h-[85vh]">
-    <div class="max-w-md w-full bg-white p-10 rounded-[2.5rem] border border-gray-100 shadow-2xl transition-all duration-500 hover:shadow-[#0F9D58]/10 text-center">
+<div class="relative min-h-[90vh] flex items-center justify-center py-20 px-4 overflow-hidden bg-slate-100">
+    
+    <div class="absolute inset-0 z-0">
+        <img src="https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?auto=format&fit=crop&q=80&w=2000" 
+             class="w-full h-full object-cover" 
+             alt="Cattle Background"
+             onerror="this.src='https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&q=80&w=2000'">
+        <div class="absolute inset-0 bg-slate-900/65 backdrop-blur-[3px]"></div>
+    </div>
+
+    <div class="relative z-10 max-w-md w-full bg-white/95 backdrop-blur-xl p-10 rounded-[2.5rem] border border-white/20 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.5)] animate-in fade-in zoom-in duration-700 text-center">
         
-        <div class="w-20 h-20 bg-[#F6FFF8] border-2 border-[#0F9D58]/20 rounded-3xl flex items-center justify-center mx-auto mb-8 shadow-sm">
-            <i class="fa-solid fa-key text-3xl text-[#0F9D58] animate-pulse"></i>
+        <div class="w-20 h-20 bg-emerald-50 border border-emerald-100 rounded-[2rem] flex items-center justify-center mx-auto mb-8 shadow-sm">
+            <i class="fa-solid fa-key-skeleton text-3xl text-[#0F9D58] animate-pulse"></i>
         </div>
 
-        <h2 class="text-3xl font-bold text-gray-900 mb-2 tracking-tight">
-            Verify <span class="text-[#0F9D58]">Identity</span>
+        <h2 class="text-3xl font-extrabold text-slate-900 mb-3 tracking-tight">
+            {% trans "Verify" %} <span class="text-[#0F9D58]">{% trans "Identity" %}</span>
         </h2>
-        <p class="text-[11px] font-bold text-gray-400 uppercase tracking-[0.2em] mb-10">
-            Check your email for the 6-digit access code
+        <p class="text-[12px] font-black text-slate-400 uppercase tracking-[0.3em] mb-10">
+            {% trans "Check your email for the 6-digit access code" %}
         </p>
 
         <form method="POST" class="space-y-8">
             {% csrf_token %}
+            
             <div class="relative group">
-                <input name="otp" maxlength="6" required placeholder="000000"
-                       class="w-full text-center text-4xl tracking-[0.5em] py-5 bg-gray-50 border border-gray-200 rounded-2xl focus:border-[#0F9D58] focus:ring-4 focus:ring-[#0F9D58]/10 outline-none font-bold text-[#0F9D58] placeholder-gray-200 transition-all">
+                <input name="otp" 
+                       type="text" 
+                       inputmode="numeric" 
+                       pattern="[0-9]*" 
+                       maxlength="6" 
+                       required 
+                       placeholder="000000"
+                       class="w-full text-center text-5xl tracking-[0.4em] py-6 bg-slate-50 border border-slate-200 rounded-[1.5rem] focus:bg-white focus:border-[#0F9D58] focus:ring-4 focus:ring-[#0F9D58]/10 outline-none font-black text-[#0F9D58] placeholder-slate-200 transition-all">
             </div>
 
-            <button type="submit" class="btn-glow w-full bg-[#0F9D58] text-white font-bold py-4 rounded-xl uppercase tracking-[0.2em] text-xs active:scale-95 transition-all shadow-lg shadow-[#0F9D58]/20">
-                Activate Access Portal
-            </button>
+            <div class="pt-2">
+                <button type="submit" 
+                        class="w-full bg-slate-900 text-white font-bold py-5 rounded-[1.25rem] uppercase tracking-[0.2em] text-xs flex items-center justify-center gap-4 hover:bg-[#0F9D58] hover:scale-[1.02] active:scale-95 transition-all shadow-2xl shadow-slate-900/40">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>{% trans "Activate Access Portal" %}</span>
+                </button>
+            </div>
         </form>
 
         <div class="mt-10">
-            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
-                Didn't receive the transmission? 
-                <a href="#" class="text-[#14B8A6] hover:text-[#0F9D58] ml-1 transition-colors underline underline-offset-4">Resend Code</a>
+            <p class="text-[12px] font-bold text-slate-400 uppercase tracking-widest leading-relaxed">
+                {% trans "Didn't receive the transmission?" %} 
+                <br>
+                <a href="#" class="text-[#0F9D58] hover:underline mt-2 inline-block">{% trans "Resend Verification Code" %}</a>
             </p>
         </div>
     </div>
 </div>
 
 <style>
-    /* Styling for the OTP input specifically for the agri-theme */
+    /* Styling for the OTP input specifically */
     input[name="otp"]::placeholder {
-        color: #E5E7EB;
+        color: #e2e8f0;
     }
     
-    .btn-glow:hover {
-        box-shadow: 0 0 25px rgba(15, 157, 88, 0.4);
+    /* Chrome, Safari, Edge, Opera - Remove arrows */
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
     }
 </style>
 {% endblock %}

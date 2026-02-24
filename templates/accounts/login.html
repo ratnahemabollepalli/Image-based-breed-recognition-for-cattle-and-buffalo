@@ -1,31 +1,43 @@
 {% extends 'base1.html' %}
 {% load i18n %}
-{% block title %}Login | CattleBreed AI System{% endblock %}
+{% block title %}{% trans "Login | Livestock AI Portal" %}{% endblock %}
 
 {% block content %}
-<div class="flex items-center justify-center py-20 px-4 min-h-[80vh]">
-    <div class="max-w-md w-full bg-white p-10 rounded-[2rem] border border-gray-100 shadow-2xl transition-all duration-500 hover:shadow-[#0F9D58]/10">
+<div class="relative min-h-[90vh] flex items-center justify-center py-20 px-4 overflow-hidden bg-slate-100">
+    
+    <div class="absolute inset-0 z-0">
+        <img src="https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?auto=format&fit=crop&q=80&w=2000" 
+             class="w-full h-full object-cover" 
+             alt="Cattle Background"
+             onerror="this.src='https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&q=80&w=2000'">
+        <div class="absolute inset-0 bg-slate-900/65 backdrop-blur-[3px]"></div>
+    </div>
+
+    <div class="relative z-10 max-w-md w-full bg-white/95 backdrop-blur-xl p-10 rounded-[2.5rem] border border-white/20 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.5)] animate-in fade-in zoom-in duration-700">
         
         <div class="text-center mb-10">
-            <div class="w-20 h-20 bg-[#F6FFF8] border-2 border-[#0F9D58]/20 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-sm">
-                <i class="fa-solid fa-user-lock text-3xl text-[#0F9D58]"></i>
+            <div class="w-20 h-20 bg-emerald-50 border border-emerald-100 rounded-[2rem] flex items-center justify-center mx-auto mb-6 shadow-sm">
+                <i class="fa-solid fa-shield-cat text-3xl text-[#0F9D58]"></i>
             </div>
-            <h2 class="text-3xl font-bold text-gray-900 tracking-tight">
-                Welcome <span class="text-[#0F9D58]">Back</span>
+            <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">
+                {% trans "Welcome" %} <span class="text-[#0F9D58]">{% trans "Back" %}</span>
             </h2>
-            <p class="mt-2 text-[11px] font-bold text-gray-400 uppercase tracking-[0.2em]">
-                Secure Livestock Portal Access
+            <p class="mt-3 text-[12px] font-black text-slate-400 uppercase tracking-[0.3em]">
+                {% trans "Secure Farmer Authentication" %}
             </p>
         </div>
         
         {% if messages %}
             {% for message in messages %}
-            <div id="alert-box" class="bg-red-50 border-l-4 border-red-500 p-4 rounded-r-xl mb-6 flex justify-between items-center animate-pulse">
-                <p class="text-xs font-bold text-red-700 uppercase tracking-wider">
-                    <i class="fa-solid fa-circle-exclamation mr-2"></i> {{ message }}
-                </p>
-                <button onclick="this.parentElement.remove()" class="text-red-500 hover:text-red-700 transition-colors">
-                    <i class="fa-solid fa-xmark"></i>
+            <div id="alert-box" class="bg-red-50 border-l-4 border-red-500 p-4 rounded-r-2xl mb-8 flex justify-between items-center animate-bounce-short">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-triangle-exclamation text-red-500"></i>
+                    <p class="text-[11px] font-bold text-red-700 uppercase tracking-wider">
+                        {{ message }}
+                    </p>
+                </div>
+                <button onclick="this.parentElement.remove()" class="text-red-400 hover:text-red-700 transition-colors">
+                    <i class="fa-solid fa-circle-xmark"></i>
                 </button>
             </div>
             {% endfor %}
@@ -33,36 +45,56 @@
         
         <form class="space-y-6" method="POST">
             {% csrf_token %}
-            <div class="space-y-4">
+            <div class="space-y-5">
                 <div class="relative group">
-                    <label class="text-[10px] font-black uppercase tracking-widest text-gray-400 ml-1 mb-1 block">Email Address</label>
-                    <i class="fa-solid fa-envelope absolute left-4 bottom-4 text-gray-300 group-focus-within:text-[#0F9D58] transition-colors"></i>
-                    <input name="username" type="email" required placeholder="example@dairy.com"
-                           class="w-full pl-12 pr-4 py-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#0F9D58] focus:ring-4 focus:ring-[#0F9D58]/10 outline-none font-medium text-gray-700 transition-all">
+                    <label class="text-[12px] font-black uppercase tracking-widest text-slate-400 ml-1 mb-2 block">{% trans "Account Email" %}</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-envelope-open absolute left-5 top-1/2 -translate-y-1/2 text-slate-300 group-focus-within:text-[#0F9D58] transition-colors"></i>
+                        <input name="username" type="email" required placeholder="name@farm-ai.com"
+                               class="w-full pl-14 pr-5 py-4 bg-slate-50 border border-slate-200 rounded-[1.25rem] focus:bg-white focus:border-[#0F9D58] focus:ring-4 focus:ring-[#0F9D58]/10 outline-none font-semibold text-slate-700 transition-all placeholder:text-slate-300">
+                    </div>
                 </div>
                 
                 <div class="relative group">
-                    <label class="text-[10px] font-black uppercase tracking-widest text-gray-400 ml-1 mb-1 block">Secure Password</label>
-                    <i class="fa-solid fa-key absolute left-4 bottom-4 text-gray-300 group-focus-within:text-[#0F9D58] transition-colors"></i>
-                    <input id="password" name="password" type="password" required placeholder="••••••••"
-                           class="w-full pl-12 pr-12 py-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:border-[#0F9D58] focus:ring-4 focus:ring-[#0F9D58]/10 outline-none font-medium text-gray-700 transition-all">
-                    <button type="button" onclick="togglePassword()" class="absolute right-4 bottom-4 text-gray-400 hover:text-[#0F9D58] transition-colors">
-                        <i id="eye-icon" class="fa-solid fa-eye"></i>
-                    </button>
+                    <div class="flex justify-between items-end mb-2">
+                        <label class="text-[12px] font-black uppercase tracking-widest text-slate-400 ml-1 block">{% trans "Secure Password" %}</label>
+                        <a href="{% url 'password_reset' %}" class="text-[9px] font-black uppercase tracking-widest text-[#0F9D58] hover:underline transition-all">{% trans "Forgot?" %}</a>
+                    </div>
+                    <div class="relative">
+                        <i class="fa-solid fa-fingerprint absolute left-5 top-1/2 -translate-y-1/2 text-slate-300 group-focus-within:text-[#0F9D58] transition-colors"></i>
+                        <input id="password" name="password" type="password" required placeholder="••••••••"
+                               class="w-full pl-14 pr-14 py-4 bg-slate-50 border border-slate-200 rounded-[1.25rem] focus:bg-white focus:border-[#0F9D58] focus:ring-4 focus:ring-[#0F9D58]/10 outline-none font-semibold text-slate-700 transition-all placeholder:text-slate-300">
+                        <button type="button" onclick="togglePassword()" class="absolute right-5 top-1/2 -translate-y-1/2 text-slate-300 hover:text-slate-600 transition-colors">
+                            <i id="eye-icon" class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
                 </div>
             </div>
 
-            <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-widest">
-                <a href="{% url 'password_reset' %}" class="text-gray-400 hover:text-[#0F9D58] transition-colors">Forgot Password?</a>
-                <a href="{% url 'signup' %}" class="text-[#14B8A6] hover:text-[#0F9D58] transition-colors">Create Account</a>
+            <div class="pt-2">
+                <button type="submit" class="w-full bg-slate-900 text-white font-bold py-5 rounded-[1.25rem] uppercase tracking-[0.2em] text-xs flex items-center justify-center gap-4 hover:bg-[#0F9D58] hover:scale-[1.02] active:scale-95 transition-all shadow-2xl shadow-slate-900/40">
+                    <i class="fa-solid fa-unlock-keyhole"></i>
+                    <span>{% trans "Authorize Access" %}</span>
+                </button>
             </div>
 
-            <button type="submit" class="btn-glow w-full bg-[#0F9D58] text-white font-bold py-4 rounded-xl uppercase tracking-[0.2em] text-xs flex items-center justify-center gap-3 active:scale-95 transition-all shadow-lg shadow-[#0F9D58]/20">
-                <i class="fa-solid fa-right-to-bracket"></i> Sign In to Portal
-            </button>
+            <p class="text-center text-[11px] font-bold text-slate-400 uppercase tracking-widest">
+                {% trans "New to the platform?" %} 
+                <a href="{% url 'signup' %}" class="text-[#0F9D58] hover:underline ml-1">{% trans "Create Account" %}</a>
+            </p>
         </form>
     </div>
 </div>
+
+<style>
+    @keyframes bounce-short {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-4px); }
+    }
+    .animate-bounce-short {
+        animation: bounce-short 2s infinite ease-in-out;
+    }
+</style>
 
 <script>
     function togglePassword() {
@@ -70,12 +102,10 @@
         const eyeIcon = document.getElementById('eye-icon');
         if (passwordField.type === 'password') {
             passwordField.type = 'text';
-            eyeIcon.classList.remove('fa-eye');
-            eyeIcon.classList.add('fa-eye-slash');
+            eyeIcon.classList.replace('fa-eye', 'fa-eye-slash');
         } else {
             passwordField.type = 'password';
-            eyeIcon.classList.remove('fa-eye-slash');
-            eyeIcon.classList.add('fa-eye');
+            eyeIcon.classList.replace('fa-eye-slash', 'fa-eye');
         }
     }
 </script>

@@ -1,40 +1,39 @@
 {% extends 'partials/base_admin.html' %}
+{% load i18n %}
 
 {% block content %}
 
-<!-- PAGE HEADER -->
 <div class="mb-10">
     <h1 class="text-3xl font-black text-gray-800 tracking-tight">
-        Dataset Review
+        {% translate "Dataset Review" %}
     </h1>
     <p class="text-sm text-gray-400 font-bold uppercase tracking-widest mt-1">
-        Validate AI-generated training samples
+        {% translate "Validate AI-generated training samples" %}
     </p>
 </div>
 
-<!-- STATS -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-    <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+    <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm transition-all hover:shadow-md">
         <p class="text-xs font-black uppercase tracking-widest text-gray-400">
-            Pending
+            {% translate "Pending" %}
         </p>
         <p class="text-4xl font-black text-orange-500">
             {{ pending_count }}
         </p>
     </div>
 
-    <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+    <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm transition-all hover:shadow-md">
         <p class="text-xs font-black uppercase tracking-widest text-gray-400">
-            Validated
+            {% translate "Validated" %}
         </p>
         <p class="text-4xl font-black text-emerald-600">
             {{ validated_count }}
         </p>
     </div>
 
-    <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+    <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm transition-all hover:shadow-md">
         <p class="text-xs font-black uppercase tracking-widest text-gray-400">
-            Total Scans
+            {% translate "Total Scans" %}
         </p>
         <p class="text-4xl font-black text-indigo-600">
             {{ total_scans }}
@@ -42,73 +41,81 @@
     </div>
 </div>
 
-<!-- TABLE -->
 <div class="bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden">
     <div class="overflow-x-auto">
         <table class="w-full text-left">
             <thead class="bg-slate-50 border-b border-gray-100">
-                <tr class="text-xs uppercase tracking-widest text-gray-400 font-black">
-                    <th class="p-4">Image</th>
-                    <th class="p-4">Breed</th>
-                    <th class="p-4">Type</th>
-                    <th class="p-4">Confidence</th>
-                    <th class="p-4">User</th>
-                    <th class="p-4 text-center">Actions</th>
+                <tr class="text-[12px] uppercase tracking-widest text-gray-400 font-black">
+                    <th class="px-6 py-4">{% translate "Image Source" %}</th>
+                    <th class="px-6 py-4">{% translate "Breed" %}</th>
+                    <th class="px-6 py-4">{% translate "Type" %}</th>
+                    <th class="px-6 py-4">{% translate "Confidence" %}</th>
+                    <th class="px-6 py-4">{% translate "Provider" %}</th>
+                    <th class="px-6 py-4 text-center">{% translate "Decision" %}</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody class="divide-y divide-gray-50">
             {% for scan in pending_scans %}
-                <tr class="border-b border-gray-50 hover:bg-slate-50 transition">
-                    <td class="p-4">
-                        <img src="{{ scan.image.url }}"
-                             class="w-20 h-20 object-cover rounded-xl border">
+                <tr class="hover:bg-slate-50/50 transition-colors">
+                    <td class="px-6 py-4">
+                        <div class="relative w-20 h-20 group">
+                            <img src="{{ scan.image.url }}"
+                                 class="w-full h-full object-cover rounded-xl border border-gray-100 shadow-sm">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity rounded-xl flex items-center justify-center">
+                                <i class="fa-solid fa-magnifying-glass-plus text-white text-xs"></i>
+                            </div>
+                        </div>
                     </td>
-                    <td class="p-4 font-bold text-gray-800">
-                        {{ scan.breed_name }}
+                    <td class="px-6 py-4">
+                        <p class="font-bold text-gray-800">{{ scan.breed_name }}</p>
+                        <p class="text-[9px] text-gray-400 font-black uppercase tracking-tighter">{% translate "Label ID" %}: #{{ scan.id }}</p>
                     </td>
-                    <td class="p-4">
+                    <td class="px-6 py-4">
                         <span class="{% if scan.cattle_type == 'Cattle' %}
-                                     bg-orange-100 text-orange-600
+                                     bg-orange-50 text-orange-600 border border-orange-100
                                      {% else %}
-                                     bg-blue-100 text-blue-600
+                                     bg-blue-50 text-blue-600 border border-blue-100
                                      {% endif %}
-                                     px-3 py-1 rounded-full text-xs font-black">
+                                     px-3 py-1 rounded-full text-[12px] font-black uppercase">
                             {{ scan.cattle_type }}
                         </span>
                     </td>
-                    <td class="p-4 font-black text-gray-700">
-                        {{ scan.confidence_score }}%
+                    <td class="px-6 py-4">
+                        <div class="flex items-center gap-2">
+                            <span class="font-black text-gray-700 text-sm">{{ scan.confidence_score }}%</span>
+                            <div class="w-1.5 h-1.5 rounded-full {% if scan.confidence_score > 80 %}bg-emerald-500{% elif scan.confidence_score > 50 %}bg-orange-400{% else %}bg-red-400{% endif %}"></div>
+                        </div>
                     </td>
-                    <td class="p-4 text-sm text-gray-500 font-bold">
-                        {{ scan.user.email }}
+                    <td class="px-6 py-4 min-w-[150px]">
+                        <p class="text-xs text-gray-500 font-bold truncate">{{ scan.user.email }}</p>
                     </td>
-                    <td class="p-4">
-                        <div class="flex items-center justify-center gap-3">
-
-                            <!-- VALIDATE -->
+                    <td class="px-6 py-4">
+                        <div class="flex items-center justify-center gap-2">
                             <a href="{% url 'portal:dataset_validate' scan.id %}"
-                               class="bg-emerald-600 hover:bg-emerald-700
-                                      text-white px-4 py-2 rounded-xl
-                                      font-black text-xs transition shadow">
-                                <i class="fa-solid fa-check"></i>
+                               title="{% translate 'Approve for Training' %}"
+                               class="bg-emerald-500 hover:bg-emerald-600 text-white w-9 h-9 rounded-xl flex items-center justify-center transition shadow-sm hover:shadow-emerald-200">
+                                <i class="fa-solid fa-check text-xs"></i>
                             </a>
 
-                            <!-- DISCARD -->
                             <a href="{% url 'portal:dataset_discard' scan.id %}"
-                               onclick="return confirm('Discard this scan?')"
-                               class="bg-red-500 hover:bg-red-600
-                                      text-white px-4 py-2 rounded-xl
-                                      font-black text-xs transition shadow">
-                                <i class="fa-solid fa-trash"></i>
+                               onclick="return confirm('{% translate "Permanently discard this sample from the training pool?" %}')"
+                               title="{% translate 'Reject Sample' %}"
+                               class="bg-red-50 text-red-400 hover:bg-red-500 hover:text-white w-9 h-9 rounded-xl flex items-center justify-center transition shadow-sm">
+                                <i class="fa-solid fa-xmark text-xs"></i>
                             </a>
-
                         </div>
                     </td>
                 </tr>
             {% empty %}
                 <tr>
-                    <td colspan="6" class="text-center py-16 text-gray-400 font-bold">
-                        No pending dataset items 🎉
+                    <td colspan="6" class="text-center py-20 bg-gray-50/30">
+                        <div class="flex flex-col items-center">
+                            <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-sm mb-4">
+                                <i class="fa-solid fa-box-open text-gray-200 text-2xl"></i>
+                            </div>
+                            <h4 class="font-bold text-gray-900">{% translate "No pending dataset items" %}</h4>
+                            <p class="text-xs text-gray-400 mt-1">{% translate "All AI inferences have been reviewed." %}</p>
+                        </div>
                     </td>
                 </tr>
             {% endfor %}

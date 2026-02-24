@@ -1,13 +1,16 @@
 {% extends 'base2.html' %}
 {% load i18n %}
-{% block content %}
 
+{% block content %}
 {% block dashboard_content %}
 <div class="max-w-7xl mx-auto space-y-8 animate-in fade-in duration-700">
+    
     <div class="bg-red-800 p-10 rounded-[3rem] text-white flex justify-between items-center shadow-2xl relative overflow-hidden border border-white/5">
         <div class="relative z-10">
             <h1 class="logo-font text-3xl font-black uppercase">{% translate "Explorer Directory" %}</h1>
-            <p class="text-amber-400 text-[10px] font-bold uppercase tracking-[0.3em] mt-2">{% translate "Manage Traveler Identity & Access" %}</p>
+            <p class="text-amber-400 text-[12px] font-bold uppercase tracking-[0.3em] mt-2">
+                {% translate "Manage Traveler Identity & Access" %}
+            </p>
         </div>
         <div class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center border border-white/10">
             <i class="fa-solid fa-users-viewfinder text-amber-400 text-2xl"></i>
@@ -16,9 +19,10 @@
     </div>
 
     <div class="bg-white rounded-[3.5rem] border border-amber-100 shadow-sm overflow-hidden">
+        
         <div class="p-8 border-b border-amber-50 flex items-center justify-between bg-orange-50/10">
             <h3 class="text-sm font-black text-gray-800 uppercase tracking-widest">{% translate "Registered Travelers" %}</h3>
-            <span class="bg-amber-100 text-amber-800 px-4 py-1 rounded-full text-[10px] font-black uppercase">
+            <span class="bg-amber-100 text-amber-800 px-4 py-1 rounded-full text-[12px] font-black uppercase">
                 {{ users.count }} {% translate "Explorers" %}
             </span>
         </div>
@@ -27,11 +31,11 @@
             <table class="w-full text-left">
                 <thead class="bg-gray-50 border-b border-amber-50">
                     <tr>
-                        <th class="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-widest">{% translate "Traveler" %}</th>
-                        <th class="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-widest">{% translate "Access Level" %}</th>
-                        <th class="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-widest">{% translate "Join Date" %}</th>
-                        <th class="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-widest">{% translate "Profile Status" %}</th>
-                        <th class="px-8 py-5 text-[10px] font-black text-gray-400 uppercase tracking-widest text-right">{% translate "Actions" %}</th>
+                        <th class="px-8 py-5 text-[12px] font-black text-gray-400 uppercase tracking-widest">{% translate "Traveler" %}</th>
+                        <th class="px-8 py-5 text-[12px] font-black text-gray-400 uppercase tracking-widest">{% translate "Access Level" %}</th>
+                        <th class="px-8 py-5 text-[12px] font-black text-gray-400 uppercase tracking-widest">{% translate "Join Date" %}</th>
+                        <th class="px-8 py-5 text-[12px] font-black text-gray-400 uppercase tracking-widest">{% translate "Profile Status" %}</th>
+                        <th class="px-8 py-5 text-[12px] font-black text-gray-400 uppercase tracking-widest text-right">{% translate "Actions" %}</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-50">
@@ -68,7 +72,7 @@
                         <td class="px-8 py-6">
                             <div class="flex items-center gap-2">
                                 <div class="w-2 h-2 {% if u.is_active %}bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.4)]{% else %}bg-gray-300{% endif %} rounded-full"></div>
-                                <span class="text-[10px] font-black uppercase {% if u.is_active %}text-green-600{% else %}text-gray-400{% endif %}">
+                                <span class="text-[12px] font-black uppercase {% if u.is_active %}text-green-600{% else %}text-gray-400{% endif %}">
                                     {% if u.is_active %}{% translate "Active" %}{% else %}{% translate "Suspended" %}{% endif %}
                                 </span>
                             </div>
@@ -78,18 +82,21 @@
                             <div class="flex justify-end gap-2">
                                 {% if u != request.user %}
                                     <a href="{% url 'toggle_user_status' u.id %}" 
-                                       title="{% if u.is_active %}Suspend Explorer{% else %}Activate Explorer{% endif %}"
+                                       title="{% if u.is_active %}{% translate 'Suspend Explorer' %}{% else %}{% translate 'Activate Explorer' %}{% endif %}"
                                        class="w-9 h-9 rounded-xl flex items-center justify-center transition-all 
                                               {% if u.is_active %}bg-amber-50 text-amber-600 hover:bg-amber-600 hover:text-white{% else %}bg-green-50 text-green-600 hover:bg-green-600 hover:text-white{% endif %}">
                                         <i class="fa-solid {% if u.is_active %}fa-user-slash{% else %}fa-user-check{% endif %} text-xs"></i>
                                     </a>
+                                    
                                     <a href="{% url 'delete_explorer' u.id %}" 
                                        onclick="return confirm('{% translate "Permanently delete this explorer record?" %}')"
                                        class="w-9 h-9 bg-red-50 text-red-600 rounded-xl flex items-center justify-center hover:bg-red-600 hover:text-white transition-all">
                                         <i class="fa-solid fa-trash-can text-xs"></i>
                                     </a>
                                 {% else %}
-                                    <span class="text-[8px] font-black text-gray-300 uppercase tracking-widest">{% translate "Current Admin" %}</span>
+                                    <span class="text-[8px] font-black text-gray-300 uppercase tracking-widest">
+                                        {% translate "Current Admin" %}
+                                    </span>
                                 {% endif %}
                             </div>
                         </td>

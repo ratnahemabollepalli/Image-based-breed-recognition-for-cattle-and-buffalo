@@ -1,0 +1,2237 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-02-24 11:29+0530\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: .\core\settings.py:111
+msgid "English"
+msgstr "ఇంగ్లీష్"
+
+#: .\core\settings.py:112
+msgid "Hindi"
+msgstr "లేదు"
+
+#: .\core\settings.py:113
+msgid "Telugu"
+msgstr "Telugu"
+
+#: .\templates\accounts\login.html:3
+msgid "Login | Livestock AI Portal"
+msgstr "లాగిన్ | పశువుల AI పోర్టల్"
+
+#: .\templates\accounts\login.html:23
+msgid "Welcome"
+msgstr "స్వాగతం"
+
+#: .\templates\accounts\login.html:23
+msgid "Back"
+msgstr "వెనుకకు"
+
+#: .\templates\accounts\login.html:26
+msgid "Secure Farmer Authentication"
+msgstr "సురక్షిత రైతు ప్రమాణీకరణ"
+
+#: .\templates\accounts\login.html:50
+msgid "Account Email"
+msgstr "ఖాతా ఇమెయిల్"
+
+#: .\templates\accounts\login.html:60
+msgid "Secure Password"
+msgstr "సురక్షిత పాస్వర్డ్"
+
+#: .\templates\accounts\login.html:61
+msgid "Forgot?"
+msgstr "మర్చిపోయారా?"
+
+#: .\templates\accounts\login.html:77
+msgid "Authorize Access"
+msgstr "యాక్సెస్‌ని ఆథరైజ్ చేయండి"
+
+#: .\templates\accounts\login.html:82
+msgid "New to the platform?"
+msgstr "ప్లాట్‌ఫారమ్‌కి కొత్తవా?"
+
+#: .\templates\accounts\login.html:83
+msgid "Create Account"
+msgstr "ఖాతాను సృష్టించండి"
+
+#: .\templates\accounts\signup.html:3
+msgid "Create Account | Livestock AI System"
+msgstr "ఖాతాను సృష్టించండి | పశువుల AI వ్యవస్థ"
+
+#: .\templates\accounts\signup.html:23
+msgid "Create"
+msgstr "సృష్టించు"
+
+#: .\templates\accounts\signup.html:23
+#: .\templates\accounts\verify_success.html:24
+msgid "Account"
+msgstr "ఖాతా"
+
+#: .\templates\accounts\signup.html:26
+msgid "Join the Livestock Recognition Network"
+msgstr "లైవ్‌స్టాక్ రికగ్నిషన్ నెట్‌వర్క్‌లో చేరండి"
+
+#: .\templates\accounts\signup.html:35
+msgid "Account Type"
+msgstr "ఖాతా రకం"
+
+#: .\templates\accounts\signup.html:40
+msgid "Farmer / Livestock Owner"
+msgstr "రైతు / పశువుల యజమాని"
+
+#: .\templates\accounts\signup.html:41
+msgid "Administrator / Researcher"
+msgstr "నిర్వాహకుడు / పరిశోధకుడు"
+
+#: .\templates\accounts\signup.html:48
+msgid "Email Address"
+msgstr "ఇమెయిల్ చిరునామా"
+
+#: .\templates\accounts\signup.html:57
+msgid "Security Password"
+msgstr "భద్రతా పాస్వర్డ్"
+
+#: .\templates\accounts\signup.html:71
+msgid ""
+"A secure verification code will be sent to your email to activate your "
+"profile."
+msgstr ""
+"మీ ప్రొఫైల్‌ని సక్రియం చేయడానికి సురక్షిత ధృవీకరణ కోడ్ మీ ఇమెయిల్‌కు "
+"పంపబడుతుంది."
+
+#: .\templates\accounts\signup.html:79
+msgid "Initialize Registration"
+msgstr "నమోదు ప్రారంభించండి"
+
+#: .\templates\accounts\signup.html:84
+msgid "Already have an account?"
+msgstr "ఇప్పటికే ఖాతా ఉందా?"
+
+#: .\templates\accounts\signup.html:85
+msgid "Sign In"
+msgstr "సైన్ ఇన్ చేయండి"
+
+#: .\templates\accounts\verify_failed.html:3
+msgid "Verification Failed | Livestock AI System"
+msgstr "ధృవీకరణ విఫలమైంది | పశువుల AI వ్యవస్థ"
+
+#: .\templates\accounts\verify_failed.html:24
+#: .\templates\portal\admin_dataset.html:80
+msgid "Verification"
+msgstr "ధృవీకరణ"
+
+#: .\templates\accounts\verify_failed.html:24
+msgid "Failed"
+msgstr "విఫలమైంది"
+
+#: .\templates\accounts\verify_failed.html:29
+msgid ""
+"The security OTP is either invalid or has reached its 10-minute expiration "
+"threshold."
+msgstr ""
+"భద్రతా OTP చెల్లదు లేదా దాని 10 నిమిషాల గడువు థ్రెషోల్డ్‌కు చేరుకుంది."
+
+#: .\templates\accounts\verify_failed.html:33
+msgid ""
+"Please re-register to re-initialize your account and receive a fresh "
+"verification link."
+msgstr ""
+"దయచేసి మీ ఖాతాను పునఃప్రారంభించడానికి మరియు తాజా ధృవీకరణ లింక్‌ను "
+"స్వీకరించడానికి మళ్లీ నమోదు చేసుకోండి."
+
+#: .\templates\accounts\verify_failed.html:41
+msgid "Restart Registration"
+msgstr "రిజిస్ట్రేషన్ పునఃప్రారంభించండి"
+
+#: .\templates\accounts\verify_failed.html:45
+msgid "Back to Home"
+msgstr "ఇంటికి తిరిగి వెళ్ళు"
+
+#: .\templates\accounts\verify_otp.html:3
+msgid "Verify Identity | Livestock AI System"
+msgstr "గుర్తింపును ధృవీకరించండి | పశువుల AI వ్యవస్థ"
+
+#: .\templates\accounts\verify_otp.html:23
+msgid "Verify"
+msgstr "ధృవీకరించండి"
+
+#: .\templates\accounts\verify_otp.html:23
+msgid "Identity"
+msgstr "గుర్తింపు"
+
+#: .\templates\accounts\verify_otp.html:26
+msgid "Check your email for the 6-digit access code"
+msgstr "6-అంకెల యాక్సెస్ కోడ్ కోసం మీ ఇమెయిల్‌ను తనిఖీ చేయండి"
+
+#: .\templates\accounts\verify_otp.html:47
+msgid "Activate Access Portal"
+msgstr "యాక్సెస్ పోర్టల్‌ని యాక్టివేట్ చేయండి"
+
+#: .\templates\accounts\verify_otp.html:54
+msgid "Didn't receive the transmission?"
+msgstr "ప్రసారాన్ని అందుకోలేదా?"
+
+#: .\templates\accounts\verify_otp.html:56
+msgid "Resend Verification Code"
+msgstr "ధృవీకరణ కోడ్‌ని మళ్లీ పంపండి"
+
+#: .\templates\accounts\verify_success.html:3
+msgid "Account Activated | Livestock AI System"
+msgstr "ఖాతా సక్రియం చేయబడింది | పశువుల AI వ్యవస్థ"
+
+#: .\templates\accounts\verify_success.html:24
+msgid "Activated"
+msgstr "యాక్టివేట్ చేయబడింది"
+
+#: .\templates\accounts\verify_success.html:29
+msgid "Identity verification successful."
+msgstr "గుర్తింపు ధృవీకరణ విజయవంతమైంది."
+
+#: .\templates\accounts\verify_success.html:33
+msgid "Your access node is now"
+msgstr "మీ యాక్సెస్ నోడ్ ఇప్పుడు ఉంది"
+
+#: .\templates\accounts\verify_success.html:33
+msgid "fully operational"
+msgstr "పూర్తిగా కార్యాచరణ"
+
+#: .\templates\accounts\verify_success.html:34
+msgid "You can now securely sign in to the livestock management portal."
+msgstr "మీరు ఇప్పుడు పశువుల నిర్వహణ పోర్టల్‌కి సురక్షితంగా సైన్ ఇన్ చేయవచ్చు."
+
+#: .\templates\accounts\verify_success.html:42
+msgid "Proceed to Login"
+msgstr "లాగిన్ చేయడానికి కొనసాగండి"
+
+#: .\templates\accounts\verify_success.html:46
+msgid "Redirecting in 5 seconds..."
+msgstr "5 సెకన్లలో దారి మళ్లిస్తోంది..."
+
+#: .\templates\base1.html:87
+msgid "Precision Recognition"
+msgstr "ఖచ్చితమైన గుర్తింపు"
+
+#: .\templates\base1.html:93 .\templates\base1.html:115
+#: .\templates\recognition\result.html:85
+msgid "Home"
+msgstr "హోమ్"
+
+#: .\templates\base1.html:94 .\templates\base1.html:116
+msgid "Features"
+msgstr "ఫీచర్లు"
+
+#: .\templates\base1.html:95 .\templates\base1.html:117
+msgid "About"
+msgstr "గురించి"
+
+#: .\templates\base1.html:99 .\templates\base1.html:119
+msgid "Login"
+msgstr "లాగిన్ చేయండి"
+
+#: .\templates\base1.html:101 .\templates\landing.html:24
+msgid "Get Started"
+msgstr "ప్రారంభించండి"
+
+#: .\templates\base1.html:120
+msgid "Join System"
+msgstr "సిస్టమ్‌లో చేరండి"
+
+#: .\templates\base1.html:143
+msgid "B.Tech Final Year Project"
+msgstr "B.Tech ఫైనల్ ఇయర్ ప్రాజెక్ట్"
+
+#: .\templates\base1.html:146
+msgid "Empowering Indian Livestock Management"
+msgstr "భారతీయ లైవ్‌స్టాక్ మేనేజ్‌మెంట్‌కు సాధికారత కల్పించడం"
+
+#: .\templates\base_portal.html:7
+msgid "Livestock AI - Portal"
+msgstr "పశువుల AI - పోర్టల్"
+
+#: .\templates\base_portal.html:112
+msgid "Livestock"
+msgstr "పశువులు"
+
+#: .\templates\base_portal.html:113
+msgid "Precision Farming"
+msgstr "ఖచ్చితమైన వ్యవసాయం"
+
+#: .\templates\base_portal.html:122
+msgid "Menu"
+msgstr "మెనూ"
+
+#: .\templates\base_portal.html:126
+msgid "Overview"
+msgstr "అవలోకనం"
+
+#: .\templates\base_portal.html:131 .\templates\base_portal.html:298
+msgid "AI Classifier"
+msgstr "AI వర్గీకరణ"
+
+#: .\templates\base_portal.html:136 .\templates\base_portal.html:300
+msgid "Scan Reports"
+msgstr "నివేదికలను స్కాన్ చేయండి"
+
+#: .\templates\base_portal.html:141 .\templates\base_portal.html:299
+#: .\templates\landing.html:84
+msgid "Breed Library"
+msgstr "జాతి లైబ్రరీ"
+
+#: .\templates\base_portal.html:146
+msgid "Analytics"
+msgstr "విశ్లేషణలు"
+
+#: .\templates\base_portal.html:151
+msgid "Support"
+msgstr "మద్దతు"
+
+#: .\templates\base_portal.html:155 .\templates\base_portal.html:296
+msgid "About System"
+msgstr "సిస్టమ్ గురించి"
+
+#: .\templates\base_portal.html:160
+msgid "Settings"
+msgstr "సెట్టింగ్‌లు"
+
+#: .\templates\base_portal.html:178
+msgid "Verified Account"
+msgstr "ధృవీకరించబడిన ఖాతా"
+
+#: .\templates\base_portal.html:187
+msgid "System Portal"
+msgstr "సిస్టమ్ పోర్టల్"
+
+#: .\templates\base_portal.html:190
+msgid "Live AI Engine Active"
+msgstr "లైవ్ AI ఇంజిన్ యాక్టివ్"
+
+#: .\templates\base_portal.html:202 .\templates\recognition\result.html:79
+msgid "New Scan"
+msgstr "కొత్త స్కాన్"
+
+#: .\templates\base_portal.html:232
+msgid "Activity Statistics"
+msgstr "కార్యాచరణ గణాంకాలు"
+
+#: .\templates\base_portal.html:236
+#: .\templates\dashboards\dataset_review.html:36
+#: .\templates\reports\report_dashboard.html:18
+msgid "Total Scans"
+msgstr "మొత్తం స్కాన్‌లు"
+
+#: .\templates\base_portal.html:240
+msgid "Avg Accuracy"
+msgstr "సగటు ఖచ్చితత్వం"
+
+#: .\templates\base_portal.html:244 .\templates\portal\home.html:38
+msgid "Quick Actions"
+msgstr "త్వరిత చర్యలు"
+
+#: .\templates\base_portal.html:250
+msgid "Update Profile"
+msgstr "ప్రొఫైల్‌ను నవీకరించండి"
+
+#: .\templates\base_portal.html:259
+msgid "Sign Out"
+msgstr "సైన్ అవుట్ చేయండి"
+
+#: .\templates\base_portal.html:296
+msgid "Documentation & Mission"
+msgstr "డాక్యుమెంటేషన్ & మిషన్"
+
+#: .\templates\base_portal.html:297 .\templates\landing.html:94
+#: .\templates\portal\user_dashboard.html:65
+msgid "Data Insights"
+msgstr "డేటా అంతర్దృష్టులు"
+
+#: .\templates\base_portal.html:297
+msgid "Real-time Analytics"
+msgstr "రియల్ టైమ్ అనలిటిక్స్"
+
+#: .\templates\base_portal.html:298
+msgid "Breed Recognition Engine"
+msgstr "బ్రీడ్ రికగ్నిషన్ ఇంజిన్"
+
+#: .\templates\base_portal.html:299
+msgid "Educational Database"
+msgstr "విద్యా డేటాబేస్"
+
+#: .\templates\base_portal.html:300
+msgid "Archive & Logs"
+msgstr "ఆర్కైవ్ & లాగ్‌లు"
+
+#: .\templates\base_portal.html:301 .\templates\profiles\profile_view.html:81
+msgid "Account Settings"
+msgstr "ఖాతా సెట్టింగ్‌లు"
+
+#: .\templates\base_portal.html:301
+msgid "Manage Personal Info"
+msgstr "వ్యక్తిగత సమాచారాన్ని నిర్వహించండి"
+
+#: .\templates\base_portal.html:315
+msgid "Dashboard Overview"
+msgstr "డాష్‌బోర్డ్ అవలోకనం"
+
+#: .\templates\breeds\add_breed.html:14
+#: .\templates\dashboards\admin_dashboard.html:125
+msgid "Edit"
+msgstr "సవరించు"
+
+#: .\templates\breeds\add_breed.html:14
+msgid "Breed Entry"
+msgstr "జాతి ప్రవేశం"
+
+#: .\templates\breeds\add_breed.html:16
+msgid "Add New"
+msgstr "క్రొత్తదాన్ని జోడించండి"
+
+#: .\templates\breeds\add_breed.html:16
+#: .\templates\breeds\admin_breed_manage.html:8
+#: .\templates\breeds\breed_list.html:14
+#: .\templates\dashboards\dataset_review.html:50
+msgid "Breed"
+msgstr "జాతి"
+
+#: .\templates\breeds\add_breed.html:21
+msgid ""
+"Create or update cattle and buffalo breed entries for AI recognition and "
+"dataset expansion."
+msgstr ""
+"AI గుర్తింపు మరియు డేటాసెట్ విస్తరణ కోసం పశువులు మరియు గేదె జాతి ఎంట్రీలను "
+"సృష్టించండి లేదా నవీకరించండి."
+
+#: .\templates\breeds\add_breed.html:28
+msgid "Back to Manager"
+msgstr "తిరిగి మేనేజర్కి"
+
+#: .\templates\breeds\add_breed.html:45
+msgid "Basic Information"
+msgstr "ప్రాథమిక సమాచారం"
+
+#: .\templates\breeds\add_breed.html:51
+msgid "Breed Name"
+msgstr "జాతి పేరు"
+
+#: .\templates\breeds\add_breed.html:58
+msgid "Classification Category"
+msgstr "వర్గీకరణ వర్గం"
+
+#: .\templates\breeds\add_breed.html:72
+msgid "Visual Assets"
+msgstr "విజువల్ ఆస్తులు"
+
+#: .\templates\breeds\add_breed.html:77
+msgid "Thumbnail Identity Image"
+msgstr "థంబ్‌నెయిల్ గుర్తింపు చిత్రం"
+
+#: .\templates\breeds\add_breed.html:83
+msgid "Click to browse or drag and drop"
+msgstr "బ్రౌజ్ చేయడానికి లేదా లాగి వదలడానికి క్లిక్ చేయండి"
+
+#: .\templates\breeds\add_breed.html:84
+msgid "High resolution JPG/PNG preferred"
+msgstr "అధిక రిజల్యూషన్ JPG/PNG ప్రాధాన్యత"
+
+#: .\templates\breeds\add_breed.html:108
+msgid "Characteristics & Metadata"
+msgstr "లక్షణాలు & మెటాడేటా"
+
+#: .\templates\breeds\add_breed.html:114
+msgid "Geographic Origin"
+msgstr "భౌగోళిక మూలం"
+
+#: .\templates\breeds\add_breed.html:121
+msgid "Avg. Annual Milk Yield"
+msgstr "సగటు. వార్షిక పాల దిగుబడి"
+
+#: .\templates\breeds\add_breed.html:129
+msgid "Detailed Description"
+msgstr "వివరణాత్మక వివరణ"
+
+#: .\templates\breeds\add_breed.html:136
+msgid "External Reference Video Link"
+msgstr "బాహ్య సూచన వీడియో లింక్"
+
+#: .\templates\breeds\add_breed.html:153
+msgid "Visibility Status"
+msgstr "దృశ్యమానత స్థితి"
+
+#: .\templates\breeds\add_breed.html:154
+msgid "Toggle if this breed is visible to AI recognition system"
+msgstr "ఈ జాతి AI గుర్తింపు వ్యవస్థకు కనిపిస్తే టోగుల్ చేయండి"
+
+#: .\templates\breeds\add_breed.html:165
+msgid "Discard Changes"
+msgstr "మార్పులను విస్మరించండి"
+
+#: .\templates\breeds\add_breed.html:171
+msgid "Update Breed"
+msgstr "జాతిని నవీకరించండి"
+
+#: .\templates\breeds\add_breed.html:171
+msgid "Commit to Database"
+msgstr "డేటాబేస్‌కు కట్టుబడి ఉండండి"
+
+#: .\templates\breeds\admin_breed_manage.html:8
+msgid "Management"
+msgstr "నిర్వహణ"
+
+#: .\templates\breeds\admin_breed_manage.html:11
+msgid "Maintain and update the primary livestock database for AI recognition."
+msgstr ""
+"AI గుర్తింపు కోసం ప్రాథమిక పశువుల డేటాబేస్‌ను నిర్వహించండి మరియు "
+"నవీకరించండి."
+
+#: .\templates\breeds\admin_breed_manage.html:18
+#: .\templates\dashboards\admin_dashboard.html:94
+msgid "Add New Breed"
+msgstr "కొత్త జాతిని జోడించండి"
+
+#: .\templates\breeds\admin_breed_manage.html:27
+msgid "Breed Identity"
+msgstr "జాతి గుర్తింపు"
+
+#: .\templates\breeds\admin_breed_manage.html:28
+#: .\templates\portal\admin_dataset.html:78
+#: .\templates\portal\user_dashboard.html:107
+msgid "Classification"
+msgstr "వర్గీకరణ"
+
+#: .\templates\breeds\admin_breed_manage.html:29
+msgid "Origin Node"
+msgstr "మూలం నోడ్"
+
+#: .\templates\breeds\admin_breed_manage.html:30
+msgid "Status"
+msgstr "స్థితి"
+
+#: .\templates\breeds\admin_breed_manage.html:31
+msgid "Operations"
+msgstr "కార్యకలాపాలు"
+
+#: .\templates\breeds\admin_breed_manage.html:51
+msgid "ID"
+msgstr "ID"
+
+#: .\templates\breeds\admin_breed_manage.html:71
+#: .\templates\dashboards\admin_dashboard.html:36
+#: .\templates\dashboards\user_directory.html:76
+msgid "Active"
+msgstr "చురుకుగా"
+
+#: .\templates\breeds\admin_breed_manage.html:73
+#: .\templates\dashboards\admin_dashboard.html:121
+msgid "Inactive"
+msgstr "నిష్క్రియ"
+
+#: .\templates\breeds\admin_breed_manage.html:81
+msgid "Edit Entry"
+msgstr "ఎంట్రీని సవరించండి"
+
+#: .\templates\breeds\admin_breed_manage.html:88
+msgid "CRITICAL: Are you sure you want to delete this breed entry?"
+msgstr "క్లిష్టమైనది: మీరు ఖచ్చితంగా ఈ జాతి ఎంట్రీని తొలగించాలనుకుంటున్నారా?"
+
+#: .\templates\breeds\admin_breed_manage.html:90
+msgid "Delete Entry"
+msgstr "ఎంట్రీని తొలగించండి"
+
+#: .\templates\breeds\admin_breed_manage.html:104
+msgid "No Data Found"
+msgstr "డేటా ఏదీ కనుగొనబడలేదు"
+
+#: .\templates\breeds\admin_breed_manage.html:105
+msgid "The livestock database is currently empty."
+msgstr "పశువుల డేటాబేస్ ప్రస్తుతం ఖాళీగా ఉంది."
+
+#: .\templates\breeds\breed_list.html:14
+#: .\templates\partials\base_user.html:75
+#: .\templates\portal\user_dashboard.html:46
+msgid "Library"
+msgstr "లైబ్రరీ"
+
+#: .\templates\breeds\breed_list.html:16
+msgid "Discover and identify native Indian livestock breeds."
+msgstr "స్థానిక భారతీయ పశువుల జాతులను కనుగొనండి మరియు గుర్తించండి."
+
+#: .\templates\breeds\breed_list.html:28
+msgid "Search breed, state, or traits..."
+msgstr "జాతి, రాష్ట్రం లేదా లక్షణాలను శోధించండి..."
+
+#: .\templates\breeds\breed_list.html:41
+msgid "All Species"
+msgstr "అన్ని జాతులు"
+
+#: .\templates\breeds\breed_list.html:51
+#: .\templates\breeds\user_breed_detail.html:25
+msgid "Cattle"
+msgstr "పశువులు"
+
+#: .\templates\breeds\breed_list.html:61
+#: .\templates\breeds\user_breed_detail.html:29
+msgid "Buffalo"
+msgstr "గేదె"
+
+#: .\templates\breeds\breed_list.html:118
+msgid "No Results Found"
+msgstr "ఫలితాలు ఏవీ కనుగొనబడలేదు"
+
+#: .\templates\breeds\breed_list.html:119
+msgid "We couldn't find any breeds matching"
+msgstr "మేము సరిపోలే జాతులు ఏవీ కనుగొనలేకపోయాము"
+
+#: .\templates\breeds\breed_list.html:119
+msgid "Try searching for a state like 'Gujarat' or a type like 'Buffalo'."
+msgstr ""
+"'గుజరాత్' వంటి రాష్ట్రం లేదా 'బఫెలో' వంటి రకం కోసం వెతకడానికి ప్రయత్నించండి."
+
+#: .\templates\breeds\breed_list.html:120
+msgid "Clear all filters"
+msgstr "అన్ని ఫిల్టర్‌లను క్లియర్ చేయండి"
+
+#: .\templates\breeds\confirm_delete.html:13
+msgid "Confirm"
+msgstr "నిర్ధారించండి"
+
+#: .\templates\breeds\confirm_delete.html:13
+msgid "Deletion"
+msgstr "తొలగింపు"
+
+#: .\templates\breeds\confirm_delete.html:18
+msgid "You are about to delete"
+msgstr "మీరు తొలగించబోతున్నారు"
+
+#: .\templates\breeds\confirm_delete.html:23
+msgid ""
+"This action is permanent. Deleting this breed will remove it from the AI "
+"recognition database and the public library. This cannot be undone."
+msgstr ""
+"ఈ చర్య శాశ్వతమైనది. ఈ జాతిని తొలగించడం వలన ఇది AI గుర్తింపు డేటాబేస్ మరియు "
+"పబ్లిక్ లైబ్రరీ నుండి తీసివేయబడుతుంది. ఇది రద్దు చేయబడదు."
+
+#: .\templates\breeds\confirm_delete.html:33
+msgid "Cancel & Go Back"
+msgstr "రద్దు చేసి వెనక్కి వెళ్లండి"
+
+#: .\templates\breeds\confirm_delete.html:39
+msgid "Permanently Delete"
+msgstr "శాశ్వతంగా తొలగించండి"
+
+#: .\templates\breeds\user_breed_detail.html:11
+msgid "Back to Breeds"
+msgstr "తిరిగి జాతులకి"
+
+#: .\templates\breeds\user_breed_detail.html:35
+msgid "Breed Description"
+msgstr "జాతి వివరణ"
+
+#: .\templates\breeds\user_breed_detail.html:47
+msgid "Place of Origin"
+msgstr "మూలస్థానం"
+
+#: .\templates\breeds\user_breed_detail.html:55
+msgid "Milk Yield"
+msgstr "పాల దిగుబడి"
+
+#: .\templates\breeds\user_breed_detail.html:63
+msgid "Breed Status"
+msgstr "జాతి స్థితి"
+
+#: .\templates\breeds\user_breed_detail.html:64
+msgid "Verified"
+msgstr "ధృవీకరించబడింది"
+
+#: .\templates\breeds\user_breed_detail.html:71
+msgid "Print Datasheet"
+msgstr "డేటాషీట్‌ను ప్రింట్ చేయండి"
+
+#: .\templates\breeds\user_breed_detail.html:74
+msgid "Analyze This Breed"
+msgstr "ఈ జాతిని విశ్లేషించండి"
+
+#: .\templates\dashboards\admin_dashboard.html:11
+msgid "Command"
+msgstr "ఆదేశం"
+
+#: .\templates\dashboards\admin_dashboard.html:11
+msgid "Center"
+msgstr "కేంద్రం"
+
+#: .\templates\dashboards\admin_dashboard.html:14
+msgid "Manage breeds, datasets, and neural link status"
+msgstr "జాతులు, డేటాసెట్‌లు మరియు న్యూరల్ లింక్ స్థితిని నిర్వహించండి"
+
+#: .\templates\dashboards\admin_dashboard.html:19
+msgid "Explorer View"
+msgstr "ఎక్స్‌ప్లోరర్ వీక్షణ"
+
+#: .\templates\dashboards\admin_dashboard.html:35
+msgid "Neural Link"
+msgstr "న్యూరాలింక్"
+
+#: .\templates\dashboards\admin_dashboard.html:45
+#: .\templates\dashboards\user_directory.html:26
+msgid "Explorers"
+msgstr "అన్వేషకులు"
+
+#: .\templates\dashboards\admin_dashboard.html:55
+msgid "Sacred Dataset"
+msgstr "పవిత్ర డేటాసెట్"
+
+#: .\templates\dashboards\admin_dashboard.html:56
+msgid "Breeds"
+msgstr "జాతులు"
+
+#: .\templates\dashboards\admin_dashboard.html:65
+msgid "Engine"
+msgstr "ఇంజిన్"
+
+#: .\templates\dashboards\admin_dashboard.html:76
+msgid "Breed Database"
+msgstr "జాతి డేటాబేస్"
+
+#: .\templates\dashboards\admin_dashboard.html:79
+msgid "Validation Queue"
+msgstr "ధ్రువీకరణ క్యూ"
+
+#: .\templates\dashboards\admin_dashboard.html:82
+#: .\templates\dashboards\analytics.html:11
+msgid "Intelligence"
+msgstr "ఇంటెలిజెన్స్"
+
+#: .\templates\dashboards\admin_dashboard.html:85
+msgid "User Access"
+msgstr "వినియోగదారు యాక్సెస్"
+
+#: .\templates\dashboards\admin_dashboard.html:91
+msgid "Manage Breed Records"
+msgstr "బ్రీడ్ రికార్డ్‌లను నిర్వహించండి"
+
+#: .\templates\dashboards\admin_dashboard.html:113
+msgid "Inference Accuracy"
+msgstr "అనుమితి ఖచ్చితత్వం"
+
+#: .\templates\dashboards\admin_dashboard.html:121
+msgid "Live"
+msgstr "ప్రత్యక్షం"
+
+#: .\templates\dashboards\admin_dashboard.html:132
+msgid "No breed records found in the sacred directory."
+msgstr "పవిత్ర డైరెక్టరీలో జాతి రికార్డులు ఏవీ కనుగొనబడలేదు."
+
+#: .\templates\dashboards\admin_dashboard.html:141
+msgid "Global Neural Feed"
+msgstr "గ్లోబల్ న్యూరల్ ఫీడ్"
+
+#: .\templates\dashboards\admin_dashboard.html:144
+msgid "Live Traffic"
+msgstr "ప్రత్యక్ష ట్రాఫిక్"
+
+#: .\templates\dashboards\admin_dashboard.html:151
+msgid "User Node"
+msgstr "వినియోగదారు నోడ్"
+
+#: .\templates\dashboards\admin_dashboard.html:152
+msgid "Detection"
+msgstr "డిటెక్షన్"
+
+#: .\templates\dashboards\admin_dashboard.html:153
+#: .\templates\dashboards\dataset_review.html:52
+#: .\templates\history\history_detail.html:32
+msgid "Confidence"
+msgstr "విశ్వాసం"
+
+#: .\templates\dashboards\admin_dashboard.html:154
+msgid "Timestamp"
+msgstr "సమయముద్ర"
+
+#: .\templates\dashboards\admin_dashboard.html:183
+msgid "No neural activity recorded in the global feed."
+msgstr "గ్లోబల్ ఫీడ్‌లో నాడీ కార్యకలాపాలు నమోదు చేయబడలేదు."
+
+#: .\templates\dashboards\ai_monitor.html:11
+msgid "AI Core"
+msgstr "AI కోర్"
+
+#: .\templates\dashboards\ai_monitor.html:11
+msgid "Monitor"
+msgstr "మానిటర్"
+
+#: .\templates\dashboards\ai_monitor.html:14
+msgid "Neural Link Status & Performance"
+msgstr "న్యూరల్ లింక్ స్థితి & పనితీరు"
+
+#: .\templates\dashboards\ai_monitor.html:24
+msgid "Synchronized"
+msgstr "సమకాలీకరించబడింది"
+
+#: .\templates\dashboards\ai_monitor.html:34
+msgid "Active Neural Engine"
+msgstr "యాక్టివ్ న్యూరల్ ఇంజిన్"
+
+#: .\templates\dashboards\ai_monitor.html:42
+msgid "Inference Latency"
+msgstr "అనుమితి జాప్యం"
+
+#: .\templates\dashboards\ai_monitor.html:50
+msgid "Cycle Request Count"
+msgstr "సైకిల్ అభ్యర్థన గణన"
+
+#: .\templates\dashboards\ai_monitor.html:59 .\templates\portal\home.html:96
+msgid "Core Capabilities"
+msgstr "కోర్ సామర్థ్యాలు"
+
+#: .\templates\dashboards\ai_monitor.html:70
+msgid "Initializing sub-routines..."
+msgstr "ఉప-రొటీన్‌లను ప్రారంభిస్తోంది..."
+
+#: .\templates\dashboards\ai_monitor.html:77
+msgid "Neural Architecture Overview"
+msgstr "న్యూరల్ ఆర్కిటెక్చర్ అవలోకనం"
+
+#: .\templates\dashboards\ai_monitor.html:84
+msgid "Optimized for sacred geometry analysis"
+msgstr "పవిత్ర జ్యామితి విశ్లేషణ కోసం ఆప్టిమైజ్ చేయబడింది"
+
+#: .\templates\dashboards\analytics.html:11
+msgid "Platform"
+msgstr "వేదిక"
+
+#: .\templates\dashboards\analytics.html:14
+msgid "Data-Driven Insights into Sacred Tourism"
+msgstr "సేక్రేడ్ టూరిజంలో డేటా-ఆధారిత అంతర్దృష్టులు"
+
+#: .\templates\dashboards\analytics.html:23
+msgid "Most Visited Sacred Sites"
+msgstr "ఎక్కువగా సందర్శించే పవిత్ర స్థలాలు"
+
+#: .\templates\dashboards\analytics.html:33
+msgid "Insufficient Travel Data"
+msgstr "ప్రయాణ డేటా సరిపోదు"
+
+#: .\templates\dashboards\analytics.html:42
+msgid "Category Diversity"
+msgstr "వర్గం వైవిధ్యం"
+
+#: .\templates\dashboards\analytics.html:52
+msgid "No Categories Indexed"
+msgstr "ఇండెక్స్ చేయబడిన వర్గాలు లేవు"
+
+#: .\templates\dashboards\analytics.html:77
+msgid "Total Views"
+msgstr "మొత్తం వీక్షణలు"
+
+#: .\templates\dashboards\bulk_upload.html:9
+msgid "Bulk Upload Places"
+msgstr "బల్క్ అప్‌లోడ్ స్థలాలు"
+
+#: .\templates\dashboards\bulk_upload.html:13
+msgid "Instructions"
+msgstr "సూచనలు"
+
+#: .\templates\dashboards\bulk_upload.html:15
+msgid "Upload a"
+msgstr "అప్‌లోడ్ ఎ"
+
+#: .\templates\dashboards\bulk_upload.html:15
+msgid "file containing an array of place objects."
+msgstr "స్థల వస్తువుల శ్రేణిని కలిగి ఉన్న ఫైల్."
+
+#: .\templates\dashboards\bulk_upload.html:16
+msgid "Ensure mandatory fields are included"
+msgstr "తప్పనిసరి ఫీల్డ్‌లు చేర్చబడ్డాయని నిర్ధారించుకోండి"
+
+#: .\templates\dashboards\bulk_upload.html:16
+msgid "and"
+msgstr "మరియు"
+
+#: .\templates\dashboards\bulk_upload.html:22
+msgid "Expected JSON Structure"
+msgstr "ఆశించిన JSON నిర్మాణం"
+
+#: .\templates\dashboards\bulk_upload.html:46
+msgid "Click to select JSON file"
+msgstr "JSON ఫైల్‌ని ఎంచుకోవడానికి క్లిక్ చేయండి"
+
+#: .\templates\dashboards\bulk_upload.html:47
+msgid "Max file size: 5MB"
+msgstr "గరిష్ట ఫైల్ పరిమాణం: 5MB"
+
+#: .\templates\dashboards\bulk_upload.html:54
+msgid "Start Bulk Import"
+msgstr "బల్క్ దిగుమతిని ప్రారంభించండి"
+
+#: .\templates\dashboards\bulk_upload.html:57
+msgid "Cancel"
+msgstr "రద్దు చేయి"
+
+#: .\templates\dashboards\bulk_upload.html:68
+msgid "Selected"
+msgstr "ఎంపిక చేయబడింది"
+
+#: .\templates\dashboards\dataset_review.html:8
+msgid "Dataset Review"
+msgstr "డేటాసెట్ సమీక్ష"
+
+#: .\templates\dashboards\dataset_review.html:11
+msgid "Validate AI-generated training samples"
+msgstr "AI రూపొందించిన శిక్షణ నమూనాలను ధృవీకరించండి"
+
+#: .\templates\dashboards\dataset_review.html:18
+msgid "Pending"
+msgstr "పెండింగ్‌లో ఉంది"
+
+#: .\templates\dashboards\dataset_review.html:27
+msgid "Validated"
+msgstr "ధృవీకరించబడింది"
+
+#: .\templates\dashboards\dataset_review.html:49
+msgid "Image Source"
+msgstr "చిత్ర మూలం"
+
+#: .\templates\dashboards\dataset_review.html:51
+msgid "Type"
+msgstr "టైప్ చేయండి"
+
+#: .\templates\dashboards\dataset_review.html:53
+msgid "Provider"
+msgstr "ప్రొవైడర్"
+
+#: .\templates\dashboards\dataset_review.html:54
+msgid "Decision"
+msgstr "నిర్ణయం"
+
+#: .\templates\dashboards\dataset_review.html:71
+msgid "Label ID"
+msgstr "లేబుల్ ID"
+
+#: .\templates\dashboards\dataset_review.html:95
+msgid "Approve for Training"
+msgstr "శిక్షణ కోసం ఆమోదించండి"
+
+#: .\templates\dashboards\dataset_review.html:101
+msgid "Permanently discard this sample from the training pool?"
+msgstr "శిక్షణ పూల్ నుండి ఈ నమూనాను శాశ్వతంగా విస్మరించాలా?"
+
+#: .\templates\dashboards\dataset_review.html:102
+msgid "Reject Sample"
+msgstr "నమూనాను తిరస్కరించండి"
+
+#: .\templates\dashboards\dataset_review.html:116
+msgid "No pending dataset items"
+msgstr "పెండింగ్‌లో ఉన్న డేటాసెట్ అంశాలు లేవు"
+
+#: .\templates\dashboards\dataset_review.html:117
+msgid "All AI inferences have been reviewed."
+msgstr "అన్ని AI అనుమానాలు సమీక్షించబడ్డాయి."
+
+#: .\templates\dashboards\user_directory.html:10
+msgid "Explorer Directory"
+msgstr "ఎక్స్‌ప్లోరర్ డైరెక్టరీ"
+
+#: .\templates\dashboards\user_directory.html:12
+msgid "Manage Traveler Identity & Access"
+msgstr "ట్రావెలర్ ఐడెంటిటీ & యాక్సెస్‌ని మేనేజ్ చేయండి"
+
+#: .\templates\dashboards\user_directory.html:24
+msgid "Registered Travelers"
+msgstr "నమోదిత యాత్రికులు"
+
+#: .\templates\dashboards\user_directory.html:34
+msgid "Traveler"
+msgstr "యాత్రికుడు"
+
+#: .\templates\dashboards\user_directory.html:35
+msgid "Access Level"
+msgstr "యాక్సెస్ స్థాయి"
+
+#: .\templates\dashboards\user_directory.html:36
+msgid "Join Date"
+msgstr "చేరిన తేదీ"
+
+#: .\templates\dashboards\user_directory.html:37
+msgid "Profile Status"
+msgstr "ప్రొఫైల్ స్థితి"
+
+#: .\templates\dashboards\user_directory.html:38
+msgid "Actions"
+msgstr "చర్యలు"
+
+#: .\templates\dashboards\user_directory.html:59
+msgid "Site Admin"
+msgstr "సైట్ అడ్మిన్"
+
+#: .\templates\dashboards\user_directory.html:63
+msgid "Verified Tourist"
+msgstr "ధృవీకరించబడిన పర్యాటకుడు"
+
+#: .\templates\dashboards\user_directory.html:76
+msgid "Suspended"
+msgstr "సస్పెండ్ చేయబడింది"
+
+#: .\templates\dashboards\user_directory.html:85
+msgid "Suspend Explorer"
+msgstr "ఎక్స్‌ప్లోరర్‌ని సస్పెండ్ చేయండి"
+
+#: .\templates\dashboards\user_directory.html:85
+msgid "Activate Explorer"
+msgstr "ఎక్స్‌ప్లోరర్‌ని సక్రియం చేయండి"
+
+#: .\templates\dashboards\user_directory.html:92
+msgid "Permanently delete this explorer record?"
+msgstr "ఈ ఎక్స్‌ప్లోరర్ రికార్డ్‌ను శాశ్వతంగా తొలగించాలా?"
+
+#: .\templates\dashboards\user_directory.html:98
+msgid "Current Admin"
+msgstr "ప్రస్తుత అడ్మిన్"
+
+#: .\templates\dashboards\user_directory.html:108
+msgid "No Travelers Found"
+msgstr "యాత్రికులు కనుగొనబడలేదు"
+
+#: .\templates\history\history_detail.html:5
+msgid "Scan Analysis"
+msgstr "స్కాన్ విశ్లేషణ"
+
+#: .\templates\history\history_detail.html:13
+msgid "Scan Details"
+msgstr "స్కాన్ వివరాలు"
+
+#: .\templates\history\history_detail.html:15
+msgid "Detailed breed recognition result"
+msgstr "వివరణాత్మక జాతి గుర్తింపు ఫలితం"
+
+#: .\templates\history\history_detail.html:40
+msgid "This result was generated by the CattleBreed AI v2.0 neural engine."
+msgstr "ఈ ఫలితం CattleBreed AI v2.0 న్యూరల్ ఇంజిన్ ద్వారా రూపొందించబడింది."
+
+#: .\templates\history\history_detail.html:48
+#: .\templates\recognition\result.html:35
+msgid "Identified Breed"
+msgstr "గుర్తించబడిన జాతి"
+
+#: .\templates\history\history_detail.html:50
+msgid "Unknown Specimen"
+msgstr "తెలియని నమూనా"
+
+#: .\templates\history\history_detail.html:55
+msgid "Category"
+msgstr "వర్గం"
+
+#: .\templates\history\history_detail.html:64
+msgid "Inference Date"
+msgstr "అనుమితి తేదీ"
+
+#: .\templates\history\history_detail.html:75
+msgid "Biological Markers"
+msgstr "జీవసంబంధమైన గుర్తులు"
+
+#: .\templates\history\history_detail.html:79
+msgid "Heat Tolerant"
+msgstr "వేడిని తట్టుకునేది"
+
+#: .\templates\history\history_detail.html:83
+msgid "High Milk Yield"
+msgstr "అధిక పాల దిగుబడి"
+
+#: .\templates\history\history_detail.html:91
+msgid "Print Report"
+msgstr "నివేదికను ముద్రించండి"
+
+#: .\templates\history\history_detail.html:95
+msgid "View Encyclopedia"
+msgstr "ఎన్సైక్లోపీడియాను వీక్షించండి"
+
+#: .\templates\history\history_list.html:5
+#: .\templates\history\history_list.html:13
+msgid "Recognition History"
+msgstr "గుర్తింపు చరిత్ర"
+
+#: .\templates\history\history_list.html:15
+msgid "Review your past livestock analysis"
+msgstr "మీ గత పశువుల విశ్లేషణను సమీక్షించండి"
+
+#: .\templates\history\history_list.html:20
+msgid "Total Records"
+msgstr "మొత్తం రికార్డులు"
+
+#: .\templates\history\history_list.html:28
+msgid "High Confidence"
+msgstr "అధిక విశ్వాసం"
+
+#: .\templates\history\history_list.html:34
+msgid "Low Confidence"
+msgstr "తక్కువ విశ్వాసం"
+
+#: .\templates\history\history_list.html:40
+#: .\templates\notifications\notification_list.html:23
+msgid "All"
+msgstr "అన్నీ"
+
+#: .\templates\history\history_list.html:61
+msgid "Unknown Breed"
+msgstr "తెలియని జాతి"
+
+#: .\templates\history\history_list.html:76
+msgid "View Details"
+msgstr "వివరాలను వీక్షించండి"
+
+#: .\templates\history\history_list.html:88
+msgid "No recognition history found"
+msgstr "గుర్తింపు చరిత్ర కనుగొనబడలేదు"
+
+#: .\templates\history\history_list.html:89
+msgid "Start analyzing your livestock today."
+msgstr "ఈ రోజు మీ పశువులను విశ్లేషించడం ప్రారంభించండి."
+
+#: .\templates\history\history_list.html:92
+msgid "Start First Scan"
+msgstr "మొదటి స్కాన్ ప్రారంభించండి"
+
+#: .\templates\landing.html:5
+msgid "Welcome | Image-Based Breed Recognition System"
+msgstr "స్వాగతం | ఇమేజ్-బేస్డ్ బ్రీడ్ రికగ్నిషన్ సిస్టమ్"
+
+#: .\templates\landing.html:14
+msgid "Next-Gen Agri-Tech Solution"
+msgstr "నెక్స్ట్-జెన్ అగ్రి-టెక్ సొల్యూషన్"
+
+#: .\templates\landing.html:17
+msgid "Identify Indian"
+msgstr "భారతీయుడిని గుర్తించండి"
+
+#: .\templates\landing.html:17
+msgid "Cattle Breeds"
+msgstr "పశువుల జాతులు"
+
+#: .\templates\landing.html:17
+msgid "Instantly"
+msgstr "తక్షణమే"
+
+#: .\templates\landing.html:20
+msgid ""
+"An AI-powered platform for farmers and veterinarians to recognize cattle and"
+" buffalo breeds using just a photo. Precision livestock management starts "
+"here."
+msgstr ""
+"రైతులు మరియు పశువైద్యులు కేవలం ఫోటోను ఉపయోగించి పశువులు మరియు గేదెల జాతులను "
+"గుర్తించడానికి AI-ఆధారిత ప్లాట్‌ఫారమ్. ఖచ్చితమైన పశువుల నిర్వహణ ఇక్కడ "
+"ప్రారంభమవుతుంది."
+
+#: .\templates\landing.html:27
+msgid "Learn More"
+msgstr "మరింత తెలుసుకోండి"
+
+#: .\templates\landing.html:41 .\templates\landing.html:48
+msgid "Gir Cow"
+msgstr "గిర్ ఆవు"
+
+#: .\templates\landing.html:47
+msgid "Recognition Result"
+msgstr "గుర్తింపు ఫలితం"
+
+#: .\templates\landing.html:51
+#, python-format
+msgid "98.4%% Match"
+msgstr "98.4% మ్యాచ్"
+
+#: .\templates\landing.html:65
+msgid "Powerful Features for Livestock"
+msgstr "పశువుల కోసం శక్తివంతమైన లక్షణాలు"
+
+#: .\templates\landing.html:74
+msgid "AI Analysis"
+msgstr "విశ్లేషణ AI"
+
+#: .\templates\landing.html:76
+msgid ""
+"Powered by Gemini AI to extract features and identify breeds with high "
+"confidence scores."
+msgstr ""
+"లక్షణాలను సంగ్రహించడానికి మరియు అధిక విశ్వాస స్కోర్‌లతో జాతులను "
+"గుర్తించడానికి Gemini AI ద్వారా ఆధారితం."
+
+#: .\templates\landing.html:86
+msgid ""
+"Access detailed information about origin, milk yield, and characteristics of"
+" Indian breeds."
+msgstr ""
+"మూలం, పాల దిగుబడి మరియు భారతీయ జాతుల లక్షణాల గురించి వివరణాత్మక సమాచారాన్ని "
+"యాక్సెస్ చేయండి."
+
+#: .\templates\landing.html:96
+msgid ""
+"Generate monthly reports and distribution charts for your livestock "
+"recognition history."
+msgstr ""
+"మీ పశువుల గుర్తింపు చరిత్ర కోసం నెలవారీ నివేదికలు మరియు పంపిణీ చార్ట్‌లను "
+"రూపొందించండి."
+
+#: .\templates\landing.html:108
+msgid "Ready to digitize your farm?"
+msgstr "మీ పొలాన్ని డిజిటలైజ్ చేయడానికి సిద్ధంగా ఉన్నారా?"
+
+#: .\templates\landing.html:110
+msgid ""
+"Join our platform to start recognizing breeds and building a digital history"
+" of your livestock management."
+msgstr ""
+"జాతులను గుర్తించడం మరియు మీ పశువుల నిర్వహణ యొక్క డిజిటల్ చరిత్రను "
+"రూపొందించడం ప్రారంభించడానికి మా ప్లాట్‌ఫారమ్‌లో చేరండి."
+
+#: .\templates\landing.html:114
+msgid "Register Now"
+msgstr "ఇప్పుడే నమోదు చేసుకోండి"
+
+#: .\templates\notifications\notification_list.html:4
+#: .\templates\notifications\notification_list.html:12
+#: .\templates\partials\base_user.html:80
+#: .\templates\profiles\profile_view.html:110
+msgid "Notifications"
+msgstr "నోటిఫికేషన్‌లు"
+
+#: .\templates\notifications\notification_list.html:15
+#, python-format
+msgid "%(count)s unread notifications"
+msgstr "_ PLACEHOLDER _0 _ చదవని నోటిఫికేషన్‌లు"
+
+#: .\templates\notifications\notification_list.html:28
+msgid "Unread"
+msgstr "చదవలేదు"
+
+#: .\templates\notifications\notification_list.html:61
+#: .\templates\registration\password_reset_confirm.html:16
+msgid "New"
+msgstr "కొత్తది"
+
+#: .\templates\notifications\notification_list.html:68
+#, python-format
+msgid "%(time)s ago"
+msgstr "%(time)s క్రితం"
+
+#: .\templates\notifications\notification_list.html:76
+msgid "Mark as Read"
+msgstr "చదివినట్లు గుర్తు పెట్టండి"
+
+#: .\templates\notifications\notification_list.html:82
+msgid "Delete"
+msgstr "తొలగించు"
+
+#: .\templates\notifications\notification_list.html:92
+msgid "No notifications"
+msgstr "నోటిఫికేషన్‌లు లేవు"
+
+#: .\templates\notifications\notification_list.html:93
+msgid "You're all caught up!"
+msgstr "మీరంతా పట్టుకున్నారు!"
+
+#: .\templates\partials\base_admin.html:8
+msgid "Admin Core"
+msgstr "అడ్మిన్ కోర్"
+
+#: .\templates\partials\base_admin.html:106
+msgid "Main Console"
+msgstr "ప్రధాన కన్సోల్"
+
+#: .\templates\partials\base_admin.html:111
+msgid "System Overview"
+msgstr "సిస్టమ్ అవలోకనం"
+
+#: .\templates\partials\base_admin.html:116
+msgid "Breed Intelligence"
+msgstr "జాతి మేధస్సు"
+
+#: .\templates\partials\base_admin.html:121
+msgid "Inference Logs"
+msgstr "అనుమితి లాగ్‌లు"
+
+#: .\templates\partials\base_admin.html:126
+msgid "Communication"
+msgstr "కమ్యూనికేషన్"
+
+#: .\templates\partials\base_admin.html:131
+msgid "Broadcast Center"
+msgstr "ప్రసార కేంద్రం"
+
+#: .\templates\partials\base_admin.html:139
+msgid "AI Engine"
+msgstr "AI ఇంజిన్"
+
+#: .\templates\partials\base_admin.html:140
+msgid "Operational"
+msgstr "కార్యాచరణ"
+
+#: .\templates\partials\base_admin.html:146
+msgid "Exit Portal"
+msgstr "పోర్టల్ నుండి నిష్క్రమించండి"
+
+#: .\templates\partials\base_admin.html:155
+msgid "Command Center"
+msgstr "కమాండ్ సెంటర్"
+
+#: .\templates\partials\base_admin.html:158
+msgid "Real-time agricultural telemetry"
+msgstr "నిజ-సమయ వ్యవసాయ టెలిమెట్రీ"
+
+#: .\templates\partials\base_admin.html:165
+msgid "Root Access"
+msgstr "రూట్ యాక్సెస్"
+
+#: .\templates\partials\base_admin.html:179
+msgid "Hardware Accelerated Admin Layer"
+msgstr "హార్డ్‌వేర్ యాక్సిలరేటెడ్ అడ్మిన్ లేయర్"
+
+#: .\templates\partials\base_user.html:7
+msgid "Farmer Portal"
+msgstr "రైతు పోర్టల్"
+
+#: .\templates\partials\base_user.html:64
+msgid "Neural Portal"
+msgstr "నాడీ పోర్టల్"
+
+#: .\templates\partials\base_user.html:72
+msgid "Dashboard"
+msgstr "డాష్‌బోర్డ్"
+
+#: .\templates\partials\base_user.html:94
+msgid "Verified Node"
+msgstr "ధృవీకరించబడిన నోడ్"
+
+#: .\templates\partials\base_user.html:119
+msgid "Sustainable Precision Agriculture"
+msgstr "సస్టైనబుల్ ప్రెసిషన్ అగ్రికల్చర్"
+
+#: .\templates\partials\chatbot_body.html:51
+msgid "Virtual Monk"
+msgstr "వర్చువల్ సన్యాసి"
+
+#: .\templates\partials\chatbot_body.html:52
+msgid "Sikkim Wisdom Core v2.1"
+msgstr "సిక్కిం విజ్డమ్ కోర్ v2.1"
+
+#: .\templates\partials\chatbot_body.html:57
+msgid "End Session"
+msgstr "సెషన్ ముగింపు"
+
+#: .\templates\partials\chatbot_body.html:63
+msgid "Greeting"
+msgstr "నమస్కారం"
+
+#: .\templates\partials\chatbot_body.html:65
+msgid ""
+"Tashi Delek! I am your AI Virtual Monk. Whether you seek the history of a "
+"monastery, travel routes through the Himalayas, or spiritual insights, I am "
+"here to guide you."
+msgstr ""
+"తాషి డెలెక్! నేను మీ AI వర్చువల్ సన్యాసిని. మీరు మఠం యొక్క చరిత్రను "
+"కోరుకున్నా, హిమాలయాల గుండా ప్రయాణించే మార్గాలు లేదా ఆధ్యాత్మిక "
+"అంతర్దృష్టులను కోరుకున్నా, మీకు మార్గనిర్దేశం చేయడానికి నేను ఇక్కడ ఉన్నాను."
+
+#: .\templates\partials\chatbot_body.html:89
+msgid "Ask about monasteries, routes, or heritage..."
+msgstr "మఠాలు, మార్గాలు లేదా వారసత్వం గురించి అడగండి..."
+
+#: .\templates\partials\chatbot_body.html:135
+msgid "Analyzing sacred location..."
+msgstr "పవిత్ర స్థానాన్ని విశ్లేషిస్తోంది..."
+
+#: .\templates\partials\chatbot_body.html:167
+msgid "Monastery Wisdom"
+msgstr "మఠం జ్ఞానం"
+
+#: .\templates\partials\chatbot_body.html:197
+msgid "Spiritual connection lost. Try again."
+msgstr "ఆధ్యాత్మిక సంబంధం కోల్పోయింది. మళ్లీ ప్రయత్నించండి."
+
+#: .\templates\partials\lens_body.html:12
+msgid "Sacred"
+msgstr "పవిత్రమైనది"
+
+#: .\templates\partials\lens_body.html:12
+msgid "Lens"
+msgstr "లెన్స్"
+
+#: .\templates\partials\lens_body.html:16
+msgid "AI-Powered Monastery Recognition"
+msgstr "AI-ఆధారిత మఠం గుర్తింపు"
+
+#: .\templates\partials\lens_body.html:41
+msgid "Drop image or click to upload"
+msgstr "చిత్రాన్ని వదలండి లేదా అప్‌లోడ్ చేయడానికి క్లిక్ చేయండి"
+
+#: .\templates\partials\lens_body.html:42
+msgid "Capture a monastery to reveal its heritage"
+msgstr "దాని వారసత్వాన్ని బహిర్గతం చేయడానికి ఒక మఠాన్ని సంగ్రహించండి"
+
+#: .\templates\partials\lens_body.html:51
+msgid "Consulting Digital Scrolls..."
+msgstr "డిజిటల్ స్క్రోల్‌లను సంప్రదిస్తోంది..."
+
+#: .\templates\partials\lens_body.html:57
+msgid "Recognition Verified"
+msgstr "గుర్తింపు ధృవీకరించబడింది"
+
+#: .\templates\partials\lens_body.html:61
+msgid "Explore Ancient History"
+msgstr "ప్రాచీన చరిత్రను అన్వేషించండి"
+
+#: .\templates\partials\lens_body.html:68
+msgid "Good Lighting"
+msgstr "మంచి లైటింగ్"
+
+#: .\templates\partials\lens_body.html:71
+msgid "Full Architecture"
+msgstr "పూర్తి ఆర్కిటెక్చర్"
+
+#: .\templates\partials\lens_body.html:132
+msgid "Lama's Insight"
+msgstr "లామా యొక్క అంతర్దృష్టి"
+
+#: .\templates\partials\lens_body.html:135
+msgid "Reset Vision"
+msgstr "విజన్ రీసెట్ చేయండి"
+
+#: .\templates\partials\lens_body.html:144
+msgid "The vision is blurred. Check connection."
+msgstr "దృష్టి మసకబారింది. కనెక్షన్‌ని తనిఖీ చేయండి."
+
+#: .\templates\portal\about.html:14
+msgid "Neural Livestock"
+msgstr "నాడీ పశుసంపద"
+
+#: .\templates\portal\about.html:16
+msgid "Classifier Engine v1.0 Stable"
+msgstr "వర్గీకరణ ఇంజిన్ v1.0 స్థిరమైనది"
+
+#: .\templates\portal\about.html:22
+msgid ""
+"Our AI-driven platform is engineered for precision agriculture. We bridge "
+"the gap between traditional farming and computer vision, enabling instant "
+"breed identification for cattle and buffalo with scientific accuracy."
+msgstr ""
+"మా AI ఆధారిత ప్లాట్‌ఫారమ్ ఖచ్చితమైన వ్యవసాయం కోసం రూపొందించబడింది. మేము "
+"సాంప్రదాయ వ్యవసాయం మరియు కంప్యూటర్ దృష్టి మధ్య అంతరాన్ని తగ్గించాము, "
+"శాస్త్రీయ ఖచ్చితత్వంతో పశువులు మరియు గేదెల కోసం తక్షణ జాతి గుర్తింపును "
+"ప్రారంభిస్తాము."
+
+#: .\templates\portal\about.html:32
+msgid "System Capabilities"
+msgstr "సిస్టమ్ సామర్థ్యాలు"
+
+#: .\templates\portal\about.html:41 .\templates\portal\user_dashboard.html:106
+msgid "Breed Identification"
+msgstr "జాతి గుర్తింపు"
+
+#: .\templates\portal\about.html:42
+msgid "Distinguishes between 50+ regional cattle and buffalo breeds."
+msgstr "50+ ప్రాంతీయ పశువులు మరియు గేదె జాతుల మధ్య తేడాను చూపుతుంది."
+
+#: .\templates\portal\about.html:50
+msgid "Instant Inference"
+msgstr "తక్షణ అనుమితి"
+
+#: .\templates\portal\about.html:51
+msgid "Processes high-resolution imagery in milliseconds."
+msgstr "మిల్లీసెకన్లలో అధిక-రిజల్యూషన్ చిత్రాలను ప్రాసెస్ చేస్తుంది."
+
+#: .\templates\portal\about.html:59
+msgid "Cloud Persistence"
+msgstr "క్లౌడ్ పెర్సిస్టెన్స్"
+
+#: .\templates\portal\about.html:60
+msgid "Encrypted scan history accessible across all your devices."
+msgstr ""
+"ఎన్‌క్రిప్టెడ్ స్కాన్ హిస్టరీని మీ అన్ని పరికరాల్లో యాక్సెస్ చేయవచ్చు."
+
+#: .\templates\portal\about.html:68
+msgid "Knowledge Hub"
+msgstr "నాలెడ్జ్ హబ్"
+
+#: .\templates\portal\about.html:69
+msgid "Detailed biological profiles for research and education."
+msgstr "పరిశోధన మరియు విద్య కోసం వివరణాత్మక బయోలాజికల్ ప్రొఫైల్స్."
+
+#: .\templates\portal\about.html:82
+msgid "The Neural Journey"
+msgstr "ది న్యూరల్ జర్నీ"
+
+#: .\templates\portal\about.html:90
+msgid "Visual Input"
+msgstr "విజువల్ ఇన్‌పుట్"
+
+#: .\templates\portal\about.html:91
+msgid "Upload a clear side-profile or full-body photograph."
+msgstr ""
+"స్పష్టమైన సైడ్ ప్రొఫైల్ లేదా పూర్తి శరీర ఛాయాచిత్రాన్ని అప్‌లోడ్ చేయండి."
+
+#: .\templates\portal\about.html:95
+msgid "Deep Analysis"
+msgstr "లోతైన విశ్లేషణ"
+
+#: .\templates\portal\about.html:96
+msgid "Neural networks extract physiological landmarks."
+msgstr "న్యూరల్ నెట్‌వర్క్‌లు ఫిజియోలాజికల్ ల్యాండ్‌మార్క్‌లను సంగ్రహిస్తాయి."
+
+#: .\templates\portal\about.html:100
+msgid "Data Synthesis"
+msgstr "డేటా సింథసిస్"
+
+#: .\templates\portal\about.html:101
+msgid "Receive confidence scores and detailed breed history."
+msgstr "విశ్వాస స్కోర్‌లు మరియు వివరణాత్మక జాతి చరిత్రను స్వీకరించండి."
+
+#: .\templates\portal\about.html:111
+msgid "User Community"
+msgstr "వినియోగదారు సంఘం"
+
+#: .\templates\portal\about.html:119
+msgid "Dairy Farm Owners"
+msgstr "డెయిరీ ఫామ్ యజమానులు"
+
+#: .\templates\portal\about.html:125
+msgid "Veterinarians"
+msgstr "పశువైద్యులు"
+
+#: .\templates\portal\about.html:131
+msgid "Trade Professionals"
+msgstr "ట్రేడ్ ప్రొఫెషనల్స్"
+
+#: .\templates\portal\about.html:137
+msgid "Agri-Students"
+msgstr "వ్యవసాయ విద్యార్థులు"
+
+#: .\templates\portal\about.html:147
+msgid "Enterprise-Grade Security"
+msgstr "ఎంటర్‌ప్రైజ్-గ్రేడ్ సెక్యూరిటీ"
+
+#: .\templates\portal\about.html:149
+msgid ""
+"Your proprietary livestock data and images are fully encrypted. We maintain "
+"zero-knowledge storage—your scans are visible only to you."
+msgstr ""
+"మీ యాజమాన్య పశువుల డేటా మరియు చిత్రాలు పూర్తిగా గుప్తీకరించబడ్డాయి. మేము "
+"జీరో-నాలెడ్జ్ స్టోరేజ్‌ని నిర్వహిస్తాము-మీ స్కాన్‌లు మీకు మాత్రమే "
+"కనిపిస్తాయి."
+
+#: .\templates\portal\about.html:156
+msgid "Privacy Preferences"
+msgstr "గోప్యతా ప్రాధాన్యతలు"
+
+#: .\templates\portal\admin_dataset.html:8
+msgid "Dataset Hub"
+msgstr "డేటాసెట్ హబ్"
+
+#: .\templates\portal\admin_dataset.html:9
+msgid "Neural Training Repository Management"
+msgstr "న్యూరల్ ట్రైనింగ్ రిపోజిటరీ మేనేజ్‌మెంట్"
+
+#: .\templates\portal\admin_dataset.html:13
+msgid "Bulk Upload"
+msgstr ""
+
+#: .\templates\portal\admin_dataset.html:24
+msgid "Total Dataset"
+msgstr "మొత్తం డేటాసెట్"
+
+#: .\templates\portal\admin_dataset.html:32
+msgid "Validated Data"
+msgstr "ధృవీకరించబడిన డేటా"
+
+#: .\templates\portal\admin_dataset.html:40
+msgid "Pending Review"
+msgstr "పెండింగ్ రివ్యూ"
+
+#: .\templates\portal\admin_dataset.html:48
+msgid "Model Version"
+msgstr "మోడల్ వెర్షన్"
+
+#: .\templates\portal\admin_dataset.html:64
+msgid "Training Validation Queue"
+msgstr "శిక్షణ ధ్రువీకరణ క్యూ"
+
+#: .\templates\portal\admin_dataset.html:68
+msgid "Awaiting Human Verification"
+msgstr "మానవ ధృవీకరణ కోసం వేచి ఉంది"
+
+#: .\templates\portal\admin_dataset.html:77
+msgid "Preview"
+msgstr "ప్రివ్యూ"
+
+#: .\templates\portal\admin_dataset.html:79
+msgid "Arrival Date"
+msgstr "రాక తేదీ"
+
+#: .\templates\portal\admin_dataset.html:116
+msgid "Approve"
+msgstr "ఆమోదించండి"
+
+#: .\templates\portal\admin_dataset.html:121
+msgid "Discard"
+msgstr "విస్మరించండి"
+
+#: .\templates\portal\admin_dataset.html:135
+msgid "Queue is clear. No training data requires verification."
+msgstr "క్యూ స్పష్టంగా ఉంది. శిక్షణ డేటాకు ధృవీకరణ అవసరం లేదు."
+
+#: .\templates\portal\home.html:11
+msgid "Next-Gen Agriculture"
+msgstr "తదుపరి తరం వ్యవసాయం"
+
+#: .\templates\portal\home.html:14
+msgid "Welcome back,"
+msgstr "తిరిగి స్వాగతం,"
+
+#: .\templates\portal\home.html:14
+msgid "Farmer!"
+msgstr "రైతు!"
+
+#: .\templates\portal\home.html:17
+msgid ""
+"Your AI-powered livestock classification system is ready. Upload photos to "
+"identify breeds, track your scan history, and explore our comprehensive "
+"breed library."
+msgstr ""
+"మీ AI-ఆధారిత పశువుల వర్గీకరణ వ్యవస్థ సిద్ధంగా ఉంది. జాతులను గుర్తించడానికి "
+"ఫోటోలను అప్‌లోడ్ చేయండి, మీ స్కాన్ చరిత్రను ట్రాక్ చేయండి మరియు మా సమగ్ర "
+"జాతి లైబ్రరీని అన్వేషించండి."
+
+#: .\templates\portal\home.html:22
+msgid "Start Classification"
+msgstr "వర్గీకరణను ప్రారంభించండి"
+
+#: .\templates\portal\home.html:25
+msgid "System Status: Online"
+msgstr "సిస్టమ్ స్థితి: ఆన్‌లైన్"
+
+#: .\templates\portal\home.html:52
+msgid "Classify Animal"
+msgstr "జంతువును వర్గీకరించండి"
+
+#: .\templates\portal\home.html:53
+msgid "Upload a photo to instantly identify breed with AI precision."
+msgstr "AI ఖచ్చితత్వంతో జాతిని తక్షణమే గుర్తించడానికి ఫోటోను అప్‌లోడ్ చేయండి."
+
+#: .\templates\portal\home.html:55
+msgid "Launch Lens"
+msgstr "లెన్స్‌ని ప్రారంభించండి"
+
+#: .\templates\portal\home.html:69
+msgid "View History"
+msgstr "చరిత్రను వీక్షించండి"
+
+#: .\templates\portal\home.html:70
+msgid "Access all your previous scans and classification results."
+msgstr "మీ మునుపటి స్కాన్‌లు మరియు వర్గీకరణ ఫలితాలను యాక్సెస్ చేయండి."
+
+#: .\templates\portal\home.html:72
+msgid "Review Logs"
+msgstr "రివ్యూ లాగ్‌లు"
+
+#: .\templates\portal\home.html:86
+msgid "Browse Breeds"
+msgstr "బ్రౌజ్ జాతులు"
+
+#: .\templates\portal\home.html:87
+msgid "Explore detailed information on 50+ cattle and buffalo breeds."
+msgstr "50+ పశువులు మరియు గేదెల జాతులపై వివరణాత్మక సమాచారాన్ని అన్వేషించండి."
+
+#: .\templates\portal\home.html:89
+msgid "Open Library"
+msgstr "లైబ్రరీని తెరవండి"
+
+#: .\templates\portal\home.html:103
+msgid "Instant Results"
+msgstr "తక్షణ ఫలితాలు"
+
+#: .\templates\portal\home.html:104
+msgid "Identification in under 3 seconds using our optimized AI architecture."
+msgstr ""
+"మా ఆప్టిమైజ్ చేసిన AI ఆర్కిటెక్చర్‌ని ఉపయోగించి 3 సెకన్లలోపు గుర్తింపు."
+
+#: .\templates\portal\home.html:109
+msgid "Track Analytics"
+msgstr "ట్రాక్ విశ్లేషణలు"
+
+#: .\templates\portal\home.html:110
+msgid "Monitor classification patterns and population trends in real-time."
+msgstr "నిజ సమయంలో వర్గీకరణ నమూనాలు మరియు జనాభా పోకడలను పర్యవేక్షించండి."
+
+#: .\templates\portal\home.html:115
+msgid "Deep Data"
+msgstr "లోతైన డేటా"
+
+#: .\templates\portal\home.html:116
+msgid "Rich biological data for every recognized regional breed."
+msgstr "ప్రతి గుర్తించబడిన ప్రాంతీయ జాతికి సంబంధించిన రిచ్ బయోలాజికల్ డేటా."
+
+#: .\templates\portal\home.html:121
+msgid "Verified Records"
+msgstr "ధృవీకరించబడిన రికార్డులు"
+
+#: .\templates\portal\home.html:122
+msgid "Every scan is timestamped and geolocated for farm management."
+msgstr ""
+"వ్యవసాయ నిర్వహణ కోసం ప్రతి స్కాన్ టైమ్‌స్టాంప్ చేయబడింది మరియు జియోలొకేట్ "
+"చేయబడుతుంది."
+
+#: .\templates\portal\home.html:129
+msgid "The Neural Process"
+msgstr "నాడీ ప్రక్రియ"
+
+#: .\templates\portal\home.html:133
+msgid "Visual Capture"
+msgstr "విజువల్ క్యాప్చర్"
+
+#: .\templates\portal\home.html:134
+msgid "Submit a clear side profile of the animal"
+msgstr "జంతువు యొక్క స్పష్టమైన సైడ్ ప్రొఫైల్‌ను సమర్పించండి"
+
+#: .\templates\portal\home.html:138
+msgid "Feature Mapping"
+msgstr "ఫీచర్ మ్యాపింగ్"
+
+#: .\templates\portal\home.html:139
+msgid "AI analyzes horns, hump, and coat patterns"
+msgstr "AI కొమ్ములు, మూపురం మరియు కోటు నమూనాలను విశ్లేషిస్తుంది"
+
+#: .\templates\portal\home.html:143
+msgid "Insight Delivery"
+msgstr "అంతర్దృష్టి డెలివరీ"
+
+#: .\templates\portal\home.html:144
+msgid "Get breed specs and confidence scoring"
+msgstr "జాతి స్పెక్స్ మరియు కాన్ఫిడెన్స్ స్కోరింగ్ పొందండి"
+
+#: .\templates\portal\home.html:155
+msgid "Optimizing Your Results"
+msgstr "మీ ఫలితాలను ఆప్టిమైజ్ చేయడం"
+
+#: .\templates\portal\home.html:158
+msgid "Use natural daylight"
+msgstr "సహజ పగటిపూట ఉపయోగించండి"
+
+#: .\templates\portal\home.html:161
+msgid "Capture full side-profile"
+msgstr "పూర్తి సైడ్ ప్రొఫైల్‌ను క్యాప్చర్ చేయండి"
+
+#: .\templates\portal\home.html:164
+msgid "Focus on unique horn sets"
+msgstr "ప్రత్యేకమైన హార్న్ సెట్‌లపై దృష్టి పెట్టండి"
+
+#: .\templates\portal\home.html:167
+msgid "Avoid crowded backgrounds"
+msgstr "రద్దీగా ఉండే నేపథ్యాలను నివారించండి"
+
+#: .\templates\portal\user_dashboard.html:12
+#: .\templates\recognition\result.html:14
+msgid "Recognition"
+msgstr "గుర్తింపు"
+
+#: .\templates\portal\user_dashboard.html:14
+msgid "Control Center Overview"
+msgstr "నియంత్రణ కేంద్రం అవలోకనం"
+
+#: .\templates\portal\user_dashboard.html:24
+msgid "Lifetime Scans"
+msgstr "జీవితకాల స్కాన్‌లు"
+
+#: .\templates\portal\user_dashboard.html:29
+msgid "Activity This Week"
+msgstr "ఈ వారం కార్యాచరణ"
+
+#: .\templates\portal\user_dashboard.html:34
+msgid "Breeds Identified"
+msgstr "గుర్తించబడిన జాతులు"
+
+#: .\templates\portal\user_dashboard.html:47
+msgid "Breed Encyclopedia"
+msgstr "జాతి ఎన్సైక్లోపీడియా"
+
+#: .\templates\portal\user_dashboard.html:55
+msgid "History"
+msgstr "చరిత్ర"
+
+#: .\templates\portal\user_dashboard.html:56
+msgid "Scan Archives"
+msgstr "ఆర్కైవ్‌లను స్కాన్ చేయండి"
+
+#: .\templates\portal\user_dashboard.html:64
+msgid "Reports"
+msgstr "నివేదికలు"
+
+#: .\templates\portal\user_dashboard.html:78
+msgid "Launch AI Recognition"
+msgstr "AI గుర్తింపును ప్రారంభించండి"
+
+#: .\templates\portal\user_dashboard.html:80
+#, python-format
+msgid ""
+"Upload cattle or buffalo images for instant breed analysis with 95%%+ "
+"accuracy."
+msgstr ""
+"95%%+ ఖచ్చితత్వంతో తక్షణ జాతి విశ్లేషణ కోసం పశువులు లేదా గేదె చిత్రాలను "
+"అప్‌లోడ్ చేయండి."
+
+#: .\templates\portal\user_dashboard.html:86
+msgid "Start Scan"
+msgstr "స్కాన్ ప్రారంభించండి"
+
+#: .\templates\portal\user_dashboard.html:94
+msgid "Recent Neural Scans"
+msgstr "ఇటీవలి నాడీ స్కాన్లు"
+
+#: .\templates\portal\user_dashboard.html:98
+msgid "View Full Archive"
+msgstr "పూర్తి ఆర్కైవ్‌ని వీక్షించండి"
+
+#: .\templates\portal\user_dashboard.html:108
+msgid "AI Confidence"
+msgstr "AI విశ్వాసం"
+
+#: .\templates\portal\user_dashboard.html:109
+msgid "Date"
+msgstr "తేదీ"
+
+#: .\templates\portal\user_dashboard.html:142
+msgid "No system activity detected yet."
+msgstr "సిస్టమ్ కార్యాచరణ ఇంకా కనుగొనబడలేదు."
+
+#: .\templates\profiles\profile_edit.html:12
+msgid "Edit Profile"
+msgstr "ప్రొఫైల్‌ని సవరించండి"
+
+#: .\templates\profiles\profile_edit.html:35
+msgid "Update Profile Photo"
+msgstr "ప్రొఫైల్ ఫోటోను నవీకరించండి"
+
+#: .\templates\profiles\profile_edit.html:41
+#: .\templates\profiles\profile_view.html:44
+msgid "Full Name"
+msgstr "పూర్తి పేరు"
+
+#: .\templates\profiles\profile_edit.html:45
+msgid "Enter your full name"
+msgstr "మీ పూర్తి పేరును నమోదు చేయండి"
+
+#: .\templates\profiles\profile_edit.html:51
+msgid "Phone Number"
+msgstr "ఫోన్ నంబర్"
+
+#: .\templates\profiles\profile_edit.html:55
+msgid "+91 00000 00000"
+msgstr "+91 00000 00000"
+
+#: .\templates\profiles\profile_edit.html:61
+msgid "Farm Location"
+msgstr "వ్యవసాయ స్థానం"
+
+#: .\templates\profiles\profile_edit.html:65
+msgid "e.g. Gujarat, India"
+msgstr ""
+
+#: .\templates\profiles\profile_edit.html:71
+msgid "Bio / Farm Notes"
+msgstr "బయో / ఫార్మ్ నోట్స్"
+
+#: .\templates\profiles\profile_edit.html:72
+msgid "Briefly describe your livestock or farm..."
+msgstr "మీ పశువులు లేదా పొలాన్ని క్లుప్తంగా వివరించండి..."
+
+#: .\templates\profiles\profile_edit.html:79
+msgid "Save Profile Changes"
+msgstr "ప్రొఫైల్ మార్పులను సేవ్ చేయండి"
+
+#: .\templates\profiles\profile_edit.html:83
+msgid "Discard and Go Back"
+msgstr "విస్మరించండి మరియు తిరిగి వెళ్లండి"
+
+#: .\templates\profiles\profile_view.html:31
+msgid "Livestock Owner"
+msgstr ""
+
+#: .\templates\profiles\profile_view.html:45
+msgid "Not Configured"
+msgstr "కాన్ఫిగర్ చేయబడలేదు"
+
+#: .\templates\profiles\profile_view.html:54
+msgid "Email"
+msgstr "ఇమెయిల్"
+
+#: .\templates\profiles\profile_view.html:64
+msgid "Contact"
+msgstr "సంప్రదించండి"
+
+#: .\templates\profiles\profile_view.html:65
+msgid "Not Set"
+msgstr "సెట్ చేయబడలేదు"
+
+#: .\templates\profiles\profile_view.html:74
+msgid "Location"
+msgstr "స్థానం"
+
+#: .\templates\profiles\profile_view.html:75
+msgid "Location Unknown"
+msgstr "స్థానం తెలియదు"
+
+#: .\templates\profiles\profile_view.html:88
+msgid "App Language"
+msgstr "యాప్ భాష"
+
+#: .\templates\profiles\profile_view.html:122
+msgid "Admin Control Center"
+msgstr "అడ్మిన్ కంట్రోల్ సెంటర్"
+
+#: .\templates\profiles\profile_view.html:130
+msgid "System Activity"
+msgstr "సిస్టమ్ కార్యాచరణ"
+
+#: .\templates\profiles\profile_view.html:134
+#: .\templates\reports\report_dashboard.html:99
+msgid "Scans"
+msgstr "స్కాన్ చేస్తుంది"
+
+#: .\templates\profiles\profile_view.html:139
+msgid "Unique"
+msgstr "విశిష్టమైనది"
+
+#: .\templates\profiles\profile_view.html:148
+msgid "Secure Logout"
+msgstr "సురక్షిత లాగ్అవుట్"
+
+#: .\templates\recognition\result.html:14
+msgid "Result"
+msgstr "ఫలితం"
+
+#: .\templates\recognition\result.html:16
+msgid "Detailed AI analysis of your livestock"
+msgstr "మీ పశువుల యొక్క వివరణాత్మక AI విశ్లేషణ"
+
+#: .\templates\recognition\result.html:25
+msgid "AI Processed"
+msgstr "AI ప్రాసెస్ చేయబడింది"
+
+#: .\templates\recognition\result.html:64
+msgid "AI Confidence Level"
+msgstr "AI కాన్ఫిడెన్స్ స్థాయి"
+
+#: .\templates\recognition\result.html:72
+msgid "Save to History"
+msgstr "చరిత్రకు సేవ్ చేయండి"
+
+#: .\templates\recognition\result.html:94
+msgid "Expert Insight"
+msgstr "నిపుణుల అంతర్దృష్టి"
+
+#: .\templates\recognition\result.html:97
+#, python-format
+msgid ""
+"\n"
+"            The %(breed)s is specifically recognized for its distinct physical features and environmental adaptability. Check the Library for full details.\n"
+"            "
+msgstr ""
+"%(breed)s దాని ప్రత్యేక భౌతిక లక్షణాలు మరియు పర్యావరణ అనుకూలత కోసం "
+"ప్రత్యేకంగా గుర్తించబడింది. పూర్తి వివరాల కోసం లైబ్రరీని తనిఖీ చేయండి."
+
+#: .\templates\recognition\upload.html:14
+#: .\templates\registration\password_reset_email.html:10
+msgid "AI"
+msgstr "AI"
+
+#: .\templates\recognition\upload.html:14
+msgid "Scanner"
+msgstr "స్కానర్"
+
+#: .\templates\recognition\upload.html:16
+msgid "Identify cattle and buffalo breeds instantly."
+msgstr "పశువులు మరియు గేదెల జాతులను తక్షణమే గుర్తించండి."
+
+#: .\templates\recognition\upload.html:26
+msgid "Pro Tip"
+msgstr "చిట్కా కోసం"
+
+#: .\templates\recognition\upload.html:28
+msgid ""
+"Use a clear side-profile or full-body image for the highest identification "
+"accuracy."
+msgstr ""
+"అత్యధిక గుర్తింపు ఖచ్చితత్వం కోసం స్పష్టమైన సైడ్ ప్రొఫైల్ లేదా పూర్తి శరీర "
+"చిత్రాన్ని ఉపయోగించండి."
+
+#: .\templates\recognition\upload.html:48
+msgid "Open Camera"
+msgstr "కెమెరాను తెరవండి"
+
+#: .\templates\recognition\upload.html:49
+msgid "Capture a new photo from the field"
+msgstr "ఫీల్డ్ నుండి కొత్త ఫోటోను క్యాప్చర్ చేయండి"
+
+#: .\templates\recognition\upload.html:58
+msgid "Browse Gallery"
+msgstr "గ్యాలరీని బ్రౌజ్ చేయండి"
+
+#: .\templates\recognition\upload.html:59
+msgid "Select an existing image from storage"
+msgstr "నిల్వ నుండి ఇప్పటికే ఉన్న చిత్రాన్ని ఎంచుకోండి"
+
+#: .\templates\recognition\upload.html:76
+msgid "Analyzing Breed"
+msgstr "జాతిని విశ్లేషించడం"
+
+#: .\templates\recognition\upload.html:82
+msgid "Processing Neural Networks"
+msgstr "న్యూరల్ నెట్‌వర్క్‌లను ప్రాసెస్ చేస్తోంది"
+
+#: .\templates\registration\password_reset_complete.html:4
+msgid "Credentials Updated"
+msgstr "ఆధారాలు నవీకరించబడ్డాయి"
+
+#: .\templates\registration\password_reset_complete.html:4
+#: .\templates\registration\password_reset_confirm.html:4
+#: .\templates\registration\password_reset_done.html:4
+#: .\templates\registration\password_reset_form.html:4
+msgid "CattleBreed AI System"
+msgstr "CattleBreed AI సిస్టమ్"
+
+#: .\templates\registration\password_reset_complete.html:16
+#: .\templates\registration\password_reset_confirm.html:16
+msgid "Credentials"
+msgstr "ఆధారాలు"
+
+#: .\templates\registration\password_reset_complete.html:16
+msgid "Updated"
+msgstr "నవీకరించబడింది"
+
+#: .\templates\registration\password_reset_complete.html:20
+msgid ""
+"Your security credentials have been successfully re-configured. The access "
+"portal is ready for re-authentication."
+msgstr ""
+"మీ భద్రతా ఆధారాలు విజయవంతంగా రీ-కాన్ఫిగర్ చేయబడ్డాయి. యాక్సెస్ పోర్టల్ "
+"పునఃప్రామాణీకరణ కోసం సిద్ధంగా ఉంది."
+
+#: .\templates\registration\password_reset_complete.html:26
+msgid "You can now use your new password to sign in."
+msgstr "మీరు ఇప్పుడు సైన్ ఇన్ చేయడానికి మీ కొత్త పాస్‌వర్డ్‌ని ఉపయోగించవచ్చు."
+
+#: .\templates\registration\password_reset_complete.html:32
+msgid "Sign In Now"
+msgstr "ఇప్పుడే సైన్ ఇన్ చేయండి"
+
+#: .\templates\registration\password_reset_complete.html:37
+msgid "Secure System Access Protocol"
+msgstr "సురక్షిత సిస్టమ్ యాక్సెస్ ప్రోటోకాల్"
+
+#: .\templates\registration\password_reset_confirm.html:4
+msgid "Reset Credentials"
+msgstr "ఆధారాలను రీసెట్ చేయండి"
+
+#: .\templates\registration\password_reset_confirm.html:20
+msgid "Re-configure your security access portal"
+msgstr "మీ భద్రతా యాక్సెస్ పోర్టల్‌ని మళ్లీ కాన్ఫిగర్ చేయండి"
+
+#: .\templates\registration\password_reset_confirm.html:30
+msgid "New Password"
+msgstr "కొత్త పాస్‌వర్డ్"
+
+#: .\templates\registration\password_reset_confirm.html:38
+msgid "Enter New Password"
+msgstr "కొత్త పాస్‌వర్డ్‌ని నమోదు చేయండి"
+
+#: .\templates\registration\password_reset_confirm.html:45
+msgid "Security Protocol Status"
+msgstr "భద్రతా ప్రోటోకాల్ స్థితి"
+
+#: .\templates\registration\password_reset_confirm.html:50
+msgid "8+ Characters"
+msgstr "8+ అక్షరాలు"
+
+#: .\templates\registration\password_reset_confirm.html:54
+msgid "Uppercase Requirement"
+msgstr "పెద్ద అక్షరం అవసరం"
+
+#: .\templates\registration\password_reset_confirm.html:58
+msgid "Passwords Match"
+msgstr "పాస్‌వర్డ్‌ల మ్యాచ్"
+
+#: .\templates\registration\password_reset_confirm.html:65
+msgid "Confirm Password"
+msgstr "పాస్‌వర్డ్‌ని నిర్ధారించండి"
+
+#: .\templates\registration\password_reset_confirm.html:73
+msgid "Confirm New Password"
+msgstr "కొత్త పాస్‌వర్డ్‌ని నిర్ధారించండి"
+
+#: .\templates\registration\password_reset_confirm.html:85
+msgid "Update Access Credentials"
+msgstr "యాక్సెస్ ఆధారాలను నవీకరించండి"
+
+#: .\templates\registration\password_reset_done.html:4
+msgid "Email Dispatched"
+msgstr "ఇమెయిల్ పంపబడింది"
+
+#: .\templates\registration\password_reset_done.html:15
+msgid "Reset Link"
+msgstr "లింక్‌ని రీసెట్ చేయండి"
+
+#: .\templates\registration\password_reset_done.html:15
+msgid "Dispatched"
+msgstr "పంపబడింది"
+
+#: .\templates\registration\password_reset_done.html:19
+msgid ""
+"Check your inbox for the recovery email. The system has dispatched reset "
+"instructions to your registered account email."
+msgstr ""
+"పునరుద్ధరణ ఇమెయిల్ కోసం మీ ఇన్‌బాక్స్‌ని తనిఖీ చేయండి. సిస్టమ్ మీ నమోదిత "
+"ఖాతా ఇమెయిల్‌కి రీసెట్ సూచనలను పంపింది."
+
+#: .\templates\registration\password_reset_done.html:24
+msgid ""
+"If you don't see the email within 5 minutes, please check your spam folder "
+"or try again."
+msgstr ""
+"మీకు 5 నిమిషాలలోపు ఇమెయిల్ కనిపించకుంటే, దయచేసి మీ స్పామ్ ఫోల్డర్‌ని తనిఖీ "
+"చేయండి లేదా మళ్లీ ప్రయత్నించండి."
+
+#: .\templates\registration\password_reset_done.html:32
+#: .\templates\registration\password_reset_form.html:56
+msgid "Return to Login"
+msgstr "లాగిన్‌కి తిరిగి వెళ్ళు"
+
+#: .\templates\registration\password_reset_email.html:10
+msgid "CATTLEBREED"
+msgstr "CATTLEBREED"
+
+#: .\templates\registration\password_reset_email.html:13
+msgid "Secure Access Protocol"
+msgstr "సురక్షిత యాక్సెస్ ప్రోటోకాల్"
+
+#: .\templates\registration\password_reset_email.html:18
+#, python-format
+msgid ""
+"\n"
+"            Security Notification for User: <strong>%(username)s</strong>,\n"
+"            "
+msgstr "వినియోగదారు కోసం భద్రతా నోటిఫికేషన్: <strong>%(username)s</strong>,"
+
+#: .\templates\registration\password_reset_email.html:24
+#, python-format
+msgid ""
+"\n"
+"            A password reset has been requested for your account on the <strong>%(site_name)s</strong> platform.\n"
+"            "
+msgstr ""
+"<strong>%(site_name)s</strong> ప్లాట్‌ఫారమ్‌లో మీ ఖాతా కోసం పాస్‌వర్డ్ "
+"రీసెట్ అభ్యర్థించబడింది."
+
+#: .\templates\registration\password_reset_email.html:30
+msgid ""
+"To initialize the credential reconfiguration, please use the secure button "
+"below:"
+msgstr ""
+"క్రెడెన్షియల్ రీకాన్ఫిగరేషన్‌ని ప్రారంభించడానికి, దయచేసి దిగువ సురక్షిత "
+"బటన్‌ను ఉపయోగించండి:"
+
+#: .\templates\registration\password_reset_email.html:49
+msgid "Reset Password"
+msgstr "పాస్‌వర్డ్‌ని రీసెట్ చేయండి"
+
+#: .\templates\registration\password_reset_email.html:54
+msgid ""
+"If you did not request this change, please ignore this email. Your account "
+"remains secure and no changes have been made."
+msgstr ""
+"మీరు ఈ మార్పును అభ్యర్థించనట్లయితే, దయచేసి ఈ ఇమెయిల్‌ను విస్మరించండి. మీ "
+"ఖాతా సురక్షితంగా ఉంది మరియు ఎటువంటి మార్పులు చేయలేదు."
+
+#: .\templates\registration\password_reset_email.html:61
+#, python-format
+msgid ""
+"\n"
+"                System Core,<br>\n"
+"                The %(site_name)s Technical Team\n"
+"                "
+msgstr ""
+"సిస్టమ్ కోర్,<br>\n"
+"                %(site_name)s సాంకేతిక బృందం"
+
+#: .\templates\registration\password_reset_form.html:4
+msgid "Account Recovery"
+msgstr "ఖాతా రికవరీ"
+
+#: .\templates\registration\password_reset_form.html:16
+msgid "Reset"
+msgstr "రీసెట్ చేయండి"
+
+#: .\templates\registration\password_reset_form.html:16
+msgid "Access"
+msgstr "యాక్సెస్"
+
+#: .\templates\registration\password_reset_form.html:20
+msgid "Initialize System Account Recovery"
+msgstr "సిస్టమ్ ఖాతా రికవరీని ప్రారంభించండి"
+
+#: .\templates\registration\password_reset_form.html:29
+msgid "Registered Account Email"
+msgstr "నమోదిత ఖాతా ఇమెయిల్"
+
+#: .\templates\registration\password_reset_form.html:37
+msgid "your-email@example.com"
+msgstr "your-email@example.com"
+
+#: .\templates\registration\password_reset_form.html:42
+msgid ""
+"Enter the email address you used during registration to receive a secure "
+"link."
+msgstr ""
+"సురక్షిత లింక్‌ను స్వీకరించడానికి మీరు రిజిస్ట్రేషన్ సమయంలో ఉపయోగించిన "
+"ఇమెయిల్ చిరునామాను నమోదు చేయండి."
+
+#: .\templates\registration\password_reset_form.html:49
+msgid "Transmit Recovery Link"
+msgstr "రికవరీ లింక్‌ని ప్రసారం చేయండి"
+
+#: .\templates\registration\password_reset_subject.txt:2
+msgid "CattleBreed AI: Secure Access Portal - Password Reset Protocol"
+msgstr ""
+"CattleBreed AI: సురక్షిత యాక్సెస్ పోర్టల్ - పాస్‌వర్డ్ రీసెట్ ప్రోటోకాల్"
+
+#: .\templates\reports\report_dashboard.html:10
+msgid "Statistics & Insights"
+msgstr "గణాంకాలు & అంతర్దృష్టులు"
+
+#: .\templates\reports\report_dashboard.html:12
+msgid "Analyze your livestock recognition performance"
+msgstr "మీ పశువుల గుర్తింపు పనితీరును విశ్లేషించండి"
+
+#: .\templates\reports\report_dashboard.html:23
+msgid "Unique Breeds"
+msgstr "ప్రత్యేక జాతులు"
+
+#: .\templates\reports\report_dashboard.html:32
+msgid "Breed Distribution"
+msgstr "జాతి పంపిణీ"
+
+#: .\templates\reports\report_dashboard.html:42
+msgid "Monthly Activity"
+msgstr "నెలవారీ కార్యాచరణ"
+
+#: .\templates\reports\report_dashboard.html:54
+msgid "Download Full PDF Report"
+msgstr "పూర్తి PDF నివేదికను డౌన్‌లోడ్ చేయండి"

@@ -1,103 +1,149 @@
 {% load static %}
+{% load i18n %} 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ LANGUAGE_CODE|default:'en' }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Farmer Portal | CattleBreed AI{% endblock %}</title>
+    <title>{% block title %}{% translate "Farmer Portal" %} | CattleBreed AI{% endblock %}</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
 
     <style>
         :root {
             --primary-green: #0F9D58;
-            --soft-mint: #F6FFF8;
+            --dark-green: #0b7a44;
+            --soft-mint: #fcfdfe; /* Matches dashboard bg-slate-50 */
         }
 
         body {
             font-family: 'Poppins', sans-serif;
             background-color: var(--soft-mint);
+            color: #1a202c;
+            overflow-x: hidden;
         }
 
-        .rounded-agri {
-            border-radius: 16px;
-        }
+        .rounded-agri { border-radius: 2rem; }
+        .glass-nav { background: rgba(15, 157, 88, 0.9); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .shadow-soft { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04); }
 
-        .shadow-soft {
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        @keyframes slideIn {
+            from { transform: translate(-50%, -100%); opacity: 0; }
+            to { transform: translate(-50%, 0); opacity: 1; }
         }
-
-        /* ✅ NEW: Consistent Agri Card Border */
-        .card-border {
-            border: 1px solid rgba(15, 157, 88, 0.08);
-        }
-
-        .nav-link:hover {
-            color: #0F9D58;
-            background: rgba(15, 157, 88, 0.05);
-        }
+        .animate-slide-in { animation: slideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     </style>
 </head>
 
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col selection:bg-emerald-100 selection:text-emerald-900">
 
-<header class="bg-[#0F9D58] text-white shadow-lg h-20 flex items-center px-6 sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto w-full flex justify-between items-center">
-
-        <div class="flex items-center gap-3">
-            <a href="{% url 'portal:user_dashboard' %}" class="flex items-center gap-3 hover:opacity-90 transition">
-                <i class="fa-solid fa-cow text-2xl"></i>
-                <span class="text-xl font-bold tracking-tight">Breed Recognition</span>
-            </a>
+    {% if messages %}
+    <div class="fixed top-24 left-1/2 -translate-x-1/2 z-[100] w-full max-w-md px-4">
+        {% for message in messages %}
+        <div class="animate-slide-in mb-3 p-4 rounded-2xl shadow-2xl flex items-center gap-3 border 
+            {% if message.tags == 'success' %}bg-white border-emerald-200 text-emerald-800
+            {% else %}bg-white border-red-200 text-red-800{% endif %}">
+            <i class="fa-solid {% if message.tags == 'success' %}fa-circle-check text-emerald-500{% else %}fa-circle-exclamation text-red-500{% endif %} text-lg"></i>
+            <span class="text-[14px] font-black uppercase tracking-widest">{{ message }}</span>
         </div>
-
-        <div class="flex items-center gap-4 md:gap-8">
-
-            <!-- 🔔 Notifications -->
-            <a href="{% url 'notifications:notification_list' %}"
-               class="relative p-2 hover:bg-white/10 rounded-full transition">
-                <i class="fa-solid fa-bell text-xl"></i>
-
-                {% if notification_count > 0 %}
-                <span
-                    class="absolute top-1 right-1 bg-red-500 text-[10px] w-4 h-4 rounded-full flex items-center justify-center border-2 border-[#0F9D58] font-bold">
-                    {{ notification_count }}
-                </span>
-                {% endif %}
-            </a>
-
-            <!-- 👤 Profile -->
-            <a href="{% url 'profiles:profile_view' %}"
-               class="flex items-center gap-3 border-l border-white/20 pl-6 group">
-
-                <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center group-hover:bg-white/30 transition">
-                    <i class="fa-solid fa-user"></i>
-                </div>
-
-                <div class="hidden md:block">
-                    <p class="text-[10px] font-bold uppercase opacity-70 leading-none mb-1">
-                        Authenticated
-                    </p>
-                    <p class="text-sm font-semibold leading-none">
-                        {{ user.email|truncatechars:15 }}
-                    </p>
-                </div>
-            </a>
-        </div>
+        {% endfor %}
     </div>
-</header>
+    {% endif %}
 
-<main class="flex-grow p-6 max-w-7xl mx-auto w-full">
-    {% block content %}{% endblock %}
-</main>
+    <header class="glass-nav text-white h-20 flex items-center px-4 md:px-6 sticky top-0 z-50 transition-all duration-300">
+        <div class="max-w-[98%] mx-auto w-full flex justify-between items-center">
 
-<footer class="py-8 text-center bg-white/50 border-t border-gray-100">
-    <p class="text-gray-400 text-[10px] uppercase tracking-[0.3em] font-bold">
-        CattleBreed AI System &bull; Precision Agriculture Node
-    </p>
-</footer>
+            <div class="flex items-center gap-3">
+                <a href="{% url 'portal:user_dashboard' %}" class="flex items-center gap-3 group">
+                    <div class="bg-white text-emerald-600 p-2 rounded-xl group-hover:rotate-12 transition-transform shadow-lg">
+                        <i class="fa-solid fa-cow text-xl"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-lg font-black tracking-tighter italic leading-none">CATTLEBREED AI</span>
+                        <span class="text-[8px] font-bold uppercase tracking-[0.3em] opacity-80">{% translate "Neural Portal" %}</span>
+                    </div>
+                </a>
+            </div>
 
+            <div class="flex items-center gap-3 md:gap-6">
+                <nav class="hidden lg:flex items-center gap-6 mr-4 border-r border-white/20 pr-6">
+                    <a href="{% url 'portal:user_dashboard' %}" class="text-[14px] font-bold uppercase tracking-widest hover:text-emerald-200 transition-colors">
+                        {% translate "Dashboard" %}
+                    </a>
+                    <a href="{% url 'breeds:breed_list' %}" class="text-[14px] font-bold uppercase tracking-widest hover:text-emerald-200 transition-colors">
+                        {% translate "Library" %}
+                    </a>
+                </nav>
+
+                <div class="flex items-center bg-black/10 hover:bg-black/20 transition-colors p-1.5 rounded-xl border border-white/10">
+                    <i class="fa-solid fa-language text-white/60 ml-2"></i>
+                    <form action="{% url 'set_language' %}" method="post" class="flex items-center">
+                        {% csrf_token %}
+                        <select name="language" onchange="this.form.submit()" class="bg-transparent border-none focus:ring-0 text-[14px] font-black uppercase tracking-widest text-white cursor-pointer pr-8">
+                            {% get_current_language as LANGUAGE_CODE %}
+                            {% get_available_languages as LANGUAGES %}
+                            {% for lang in LANGUAGES %}
+                                <option value="{{ lang.0 }}" class="text-slate-900" {% if lang.0 == LANGUAGE_CODE %}selected{% endif %}>
+                                    {{ lang.0|upper }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </form>
+                </div>
+
+                <a href="{% url 'notifications:notification_list' %}"
+                   class="relative p-2.5 bg-white/10 hover:bg-white/20 rounded-xl transition-all group">
+                    <i class="fa-solid fa-bell text-lg opacity-90 group-hover:scale-110 transition-transform"></i>
+                    {% if notification_count > 0 %}
+                    <span class="absolute -top-1 -right-1 bg-red-500 text-[8px] w-5 h-5 rounded-full flex items-center justify-center border-2 border-[#0F9D58] font-black shadow-lg">
+                        {{ notification_count }}
+                    </span>
+                    {% endif %}
+                </a>
+
+                <a href="{% url 'profiles:profile_view' %}"
+                   class="flex items-center gap-3 pl-2 group">
+                    <div class="hidden sm:block text-right">
+                        <p class="text-[8px] font-black uppercase opacity-60 leading-none mb-1">{% translate "Node" %}</p>
+                        <p class="text-[14px] font-bold leading-none tracking-tight">{{ user.email|truncatechars:15 }}</p>
+                    </div>
+                    <div class="w-10 h-10 bg-white text-emerald-700 rounded-xl flex items-center justify-center border border-white/20 group-hover:scale-105 transition-all shadow-md">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow w-full max-w-[98%] mx-auto py-4">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="py-12 text-center bg-white/20 border-t border-emerald-100/30">
+        <div class="mb-4 flex justify-center gap-6 opacity-20 text-emerald-900">
+            <i class="fa-solid fa-leaf text-lg"></i>
+            <i class="fa-solid fa-microchip text-lg"></i>
+            <i class="fa-solid fa-dna text-lg"></i>
+        </div>
+        <p class="text-emerald-900/40 text-[9px] uppercase tracking-[0.4em] font-black">
+            &copy; 2026 CattleBreed AI &bull; {% translate "Sustainable Precision Agriculture" %}
+        </p>
+    </footer>
+
+    <script>
+        // Header shrink effect on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('h-16', 'shadow-2xl');
+                header.classList.remove('h-20');
+            } else {
+                header.classList.add('h-20');
+                header.classList.remove('h-16', 'shadow-2xl');
+            }
+        });
+    </script>
 </body>
 </html>

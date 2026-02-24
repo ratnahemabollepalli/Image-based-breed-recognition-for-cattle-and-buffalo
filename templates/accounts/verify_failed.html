@@ -1,35 +1,60 @@
 {% extends 'base1.html' %}
 {% load i18n %}
-{% block title %}Verification Failed | CattleBreed AI System{% endblock %}
+{% block title %}{% trans "Verification Failed | Livestock AI System" %}{% endblock %}
 
 {% block content %}
-<div class="flex items-center justify-center py-24 px-4 min-h-[80vh]">
-    <div class="max-w-md w-full text-center bg-white p-12 rounded-[3rem] border border-red-100 shadow-2xl transition-all duration-500 hover:shadow-red-500/5">
+<div class="relative min-h-[90vh] flex items-center justify-center py-20 px-4 overflow-hidden bg-slate-100">
+    
+    <div class="absolute inset-0 z-0">
+        <img src="https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?auto=format&fit=crop&q=80&w=2000" 
+             class="w-full h-full object-cover" 
+             alt="Cattle Background"
+             onerror="this.src='https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&q=80&w=2000'">
+        <div class="absolute inset-0 bg-slate-900/70 backdrop-blur-[4px]"></div>
+    </div>
+
+    <div class="relative z-10 max-w-md w-full text-center bg-white/95 backdrop-blur-xl p-12 rounded-[3rem] border border-red-100 shadow-[0_32px_64px_-16px_rgba(220,38,38,0.2)] animate-in fade-in zoom-in duration-700">
         
-        <div class="w-20 h-20 bg-red-50 border-2 border-red-500/20 rounded-full flex items-center justify-center mx-auto mb-8 animate-pulse">
-            <i class="fa-solid fa-triangle-exclamation text-4xl text-red-500"></i>
+        <div class="w-24 h-24 bg-red-50 border-2 border-red-500/10 rounded-full flex items-center justify-center mx-auto mb-10 relative">
+            <span class="absolute inset-0 rounded-full bg-red-500/20 animate-ping"></span>
+            <i class="fa-solid fa-circle-exclamation text-5xl text-red-500 relative z-10"></i>
         </div>
 
-        <h1 class="text-2xl font-bold text-gray-900 mb-6 tracking-tight">
-            Verification <span class="text-red-500">Failed</span>
+        <h1 class="text-3xl font-extrabold text-slate-900 mb-6 tracking-tight">
+            {% trans "Verification" %} <span class="text-red-500">{% trans "Failed" %}</span>
         </h1>
 
-        <p class="text-[11px] font-bold text-gray-400 uppercase tracking-[0.2em] leading-relaxed mb-10 px-4">
-            The security OTP is either invalid or has reached its 10-minute expiration threshold.  <br>
-            <span class="text-gray-500">Please re-register to re-initialize your account verification.</span>
-        </p>
+        <div class="space-y-4 mb-10 px-2">
+            <p class="text-[12px] font-black text-slate-400 uppercase tracking-[0.3em] leading-relaxed">
+                {% trans "The security OTP is either invalid or has reached its 10-minute expiration threshold." %}
+            </p>
+            <div class="h-px w-12 bg-slate-200 mx-auto"></div>
+            <p class="text-xs font-semibold text-slate-600">
+                {% trans "Please re-register to re-initialize your account and receive a fresh verification link." %}
+            </p>
+        </div>
         
-        <a href="{% url 'signup' %}"
-           class="btn-glow-error bg-red-500 text-white px-10 py-4 rounded-xl font-bold uppercase tracking-[0.2em] text-xs inline-flex items-center justify-center transition-all hover:bg-red-600 active:scale-95 shadow-lg shadow-red-500/20">
-            <i class="fa-solid fa-rotate-right mr-3"></i> Restart Registration
-        </a>
+        <div class="space-y-6">
+            <a href="{% url 'signup' %}"
+               class="w-full bg-red-500 text-white px-10 py-5 rounded-2xl font-bold uppercase tracking-[0.2em] text-xs flex items-center justify-center transition-all hover:bg-red-600 hover:scale-[1.02] active:scale-95 shadow-xl shadow-red-500/30">
+                <i class="fa-solid fa-rotate-right mr-3"></i> 
+                {% trans "Restart Registration" %}
+            </a>
+            
+            <a href="{% url 'portal:landing' %}" class="block text-[12px] font-black text-slate-400 uppercase tracking-widest hover:text-slate-900 transition-colors">
+                <i class="fa-solid fa-arrow-left mr-2"></i> {% trans "Back to Home" %}
+            </a>
+        </div>
     </div>
 </div>
 
 <style>
-    /* Specialized Error Glow for the Failed State based on design system rules */
-    .btn-glow-error:hover {
-        box-shadow: 0 0 25px rgba(239, 68, 68, 0.4);
+    /* Pulse effect customization for the error state */
+    @keyframes ping {
+        75%, 100% {
+            transform: scale(1.8);
+            opacity: 0;
+        }
     }
 </style>
 {% endblock %}

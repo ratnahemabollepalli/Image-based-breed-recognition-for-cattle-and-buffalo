@@ -121,21 +121,28 @@ def admin_dashboard_view(request):
 
 @user_passes_test(lambda u: u.is_superuser)
 def admin_analytics_view(request):
-    breed_counts = BreedScan.objects.values('breed_name').annotate(total=Count('id'))
-
+    """
+    Combines System Inference Logs and Dataset Review logic.
+    """
+    # 1. Statistics for the Header Cards
+    breed_counts = BreedScan.objects.values('breed_name').annotate(total=Count('id')).order_by('-total')
+    
+    # 2. Logic for the Dataset Review (Pending Validation)
     recent_uploads = BreedScan.objects.filter(
         is_validated=False
-    ).order_by('-scanned_at')[:10]
+    ).order_by('-scanned_at')[:12]
 
-    return render(request, 'portal/admin_dataset.html', {
+    context = {
         'labels': [b['breed_name'] for b in breed_counts],
         'data': [b['total'] for b in breed_counts],
         'recent_uploads': recent_uploads,
         'total_training_images': BreedScan.objects.count(),
         'validated_count': BreedScan.objects.filter(is_validated=True).count(),
         'pending_count': BreedScan.objects.filter(is_validated=False).count(),
-    })
+        'header_title': "Intelligence Analytics & Logs"
+    }
 
+    return render(request, 'portal/admin_dataset.html', context)
 
 @user_passes_test(lambda u: u.is_superuser)
 def toggle_user_status(request, user_id):
@@ -166,3 +173,38 @@ def dataset_discard(request, scan_id):
     scan.delete()
     messages.warning(request, "Image discarded.")
     return redirect('portal:admin_analytics')
+
+
+@user_passes_test(lambda u: u.is_superuser)
+def explorer_directory_view(request):
+    """
+    Final optimized view for the Explorer (User) Directory.
+    Calculates activity stats and lists all system nodes (users).
+    """
+    User = get_user_model()
+    
+    # Fetch all users and count their individual BreedScans
+    explorers = User.objects.annotate(
+        scan_count=Count('breedscan')
+    ).order_by('-date_joined')
+
+    context = {
+        'explorers': explorers,
+        'total_explorers': explorers.count(),
+        # Count users who logged in within the last 24 hours
+        'active_nodes': explorers.filter(
+            last_login__gte=timezone.now() - timedelta(days=1)
+        ).count(),
+        'header_title': "Explorer Directory",
+        'system_status': 'Operational',
+        'model_version': 'v3.2.1-Quantum'
+    }
+    
+    return render(request, 'portal/explorer_directory.html', context)
+
+# Add this under the "USER PORTAL" section
+@login_required
+def breed_library_view(request):
+    # Fetch all breeds to display in the library
+    breeds = Breed.objects.all()
+    return render(request, 'portal/breed_library.html', {'breeds': breeds})

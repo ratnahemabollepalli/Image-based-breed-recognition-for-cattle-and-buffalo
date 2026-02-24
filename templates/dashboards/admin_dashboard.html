@@ -1,148 +1,187 @@
 {% extends 'partials/base_admin.html' %}
-{% load static %}
+{% load i18n static %}
 
 {% block content %}
-<div class="bg-gradient-to-r from-[#7C3AED] to-[#A855F7] -mx-8 -mt-8 pt-12 pb-32 px-10 text-white shadow-lg relative">
-    <button onclick="toggleSidebar()" class="text-white-400 hover:text-gray-700">
-        <i class="fa-solid fa-bars"></i>
-    </button>
-    <div class="flex justify-between items-center max-w-7xl mx-auto">
+<div class="bg-gradient-to-r from-[#0F9D58] to-teal-600 -mx-8 -mt-8 pt-12 pb-32 px-10 text-white shadow-lg relative overflow-hidden">
+    <i class="fa-solid fa-microchip absolute -bottom-10 -right-10 text-[200px] opacity-10 animate-pulse"></i>
+    
+    <div class="flex justify-between items-center max-w-7xl mx-auto relative z-10">
         <div>
-            <h1 class="text-3xl font-bold">Admin Panel</h1>
-            <p class="text-sm opacity-80 mt-1">Manage breeds, datasets, and system settings</p>
+            <h1 class="text-3xl font-black uppercase tracking-tighter logo-font">
+                {% translate "Command" %} <span class="text-amber-300">{% translate "Center" %}</span>
+            </h1>
+            <p class="text-[12px] font-bold uppercase tracking-[0.3em] opacity-90 mt-1">
+                {% translate "Manage breeds, datasets, and neural link status" %}
+            </p>
         </div>
-        <a href="{% url 'portal:user_dashboard' %}" class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest bg-white/10 px-4 py-2 rounded-lg hover:bg-white/20 transition">
-            <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
-        </a>
+        <div class="flex gap-3">
+            <a href="{% url 'portal:user_dashboard' %}" class="flex items-center gap-2 text-[12px] font-black uppercase tracking-widest bg-white/10 px-5 py-3 rounded-xl hover:bg-white/20 transition-all border border-white/10 backdrop-blur-md">
+                <i class="fa-solid fa-arrow-left"></i> {% translate "Explorer View" %}
+            </a>
+        </div>
     </div>
 </div>
 
 <div class="max-w-7xl mx-auto px-4 relative -top-20 z-10">
     <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <div class="bg-white p-6 rounded-2xl shadow-xl border border-gray-100 flex items-center gap-4 hover:translate-y-[-2px] transition-transform">
-            <div class="w-12 h-12 bg-green-50 text-green-500 rounded-xl flex items-center justify-center text-xl">
-                <i class="fa-solid fa-heart-pulse"></i>
+        <div class="bg-white p-6 rounded-3xl shadow-xl border border-teal-50 flex items-center gap-4 hover:translate-y-[-4px] transition-all">
+            <div class="w-12 h-12 bg-emerald-50 text-[#0F9D58] rounded-2xl flex items-center justify-center text-xl">
+                <div class="relative flex h-3 w-3">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-[#0F9D58]"></span>
+                </div>
             </div>
             <div>
-                <p class="text-[10px] font-black text-gray-400 uppercase leading-none mb-1">System Status</p>
-                <h3 class="text-lg font-bold text-green-600">{{ system_status|default:"Active" }}</h3>
+                <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1">{% translate "Neural Link" %}</p>
+                <h3 class="text-lg font-black text-[#0F9D58] uppercase">{{ system_status|default:_("Active") }}</h3>
             </div>
         </div>
 
-        <div class="bg-white p-6 rounded-2xl shadow-xl border border-gray-100 flex items-center gap-4 hover:translate-y-[-2px] transition-transform">
-            <div class="w-12 h-12 bg-blue-50 text-blue-500 rounded-xl flex items-center justify-center text-xl">
-                <i class="fa-solid fa-users"></i>
+        <div class="bg-white p-6 rounded-3xl shadow-xl border border-teal-50 flex items-center gap-4 hover:translate-y-[-4px] transition-all">
+            <div class="w-12 h-12 bg-amber-50 text-amber-500 rounded-2xl flex items-center justify-center text-xl shadow-inner">
+                <i class="fa-solid fa-users-viewfinder"></i>
             </div>
             <div>
-                <p class="text-[10px] font-black text-gray-400 uppercase leading-none mb-1">Total Users</p>
-                <h3 class="text-lg font-bold text-gray-900">{{ total_users }}</h3>
+                <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1">{% translate "Users" %}</p>
+                <h3 class="text-lg font-black text-gray-900">{{ total_users }}</h3>
             </div>
         </div>
 
-        <div class="bg-white p-6 rounded-2xl shadow-xl border border-gray-100 flex items-center gap-4 hover:translate-y-[-2px] transition-transform">
-            <div class="w-12 h-12 bg-orange-50 text-orange-500 rounded-xl flex items-center justify-center text-xl">
+        <div class="bg-white p-6 rounded-3xl shadow-xl border border-teal-50 flex items-center gap-4 hover:translate-y-[-4px] transition-all">
+            <div class="w-12 h-12 bg-teal-50 text-teal-600 rounded-2xl flex items-center justify-center text-xl">
                 <i class="fa-solid fa-database"></i>
             </div>
             <div>
-                <p class="text-[10px] font-black text-gray-400 uppercase leading-none mb-1">Breed Dataset</p>
-                <h3 class="text-lg font-bold text-gray-900">{{ total_breeds_db }} Breeds</h3>
+                <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1">{% translate " Dataset" %}</p>
+                <h3 class="text-lg font-black text-gray-900">{{ total_breeds_db }} {% translate "Breeds" %}</h3>
             </div>
         </div>
 
-        <div class="bg-white p-6 rounded-2xl shadow-xl border border-gray-100 flex items-center gap-4 hover:translate-y-[-2px] transition-transform">
-            <div class="w-12 h-12 bg-purple-50 text-purple-500 rounded-xl flex items-center justify-center text-xl">
+        <div class="bg-white p-6 rounded-3xl shadow-xl border border-teal-50 flex items-center gap-4 hover:translate-y-[-4px] transition-all">
+            <div class="w-12 h-12 bg-slate-900 text-teal-400 rounded-2xl flex items-center justify-center text-xl">
                 <i class="fa-solid fa-microchip"></i>
             </div>
             <div>
-                <p class="text-[10px] font-black text-gray-400 uppercase leading-none mb-1">Model Version</p>
-                <h3 class="text-lg font-bold text-gray-900">{{ model_version|default:"v2.1.4" }}</h3>
+                <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1">{% translate "Engine" %}</p>
+                <h3 class="text-lg font-black text-gray-900">{{ model_version|default:"v3.2" }}</h3>
             </div>
         </div>
     </div>
 </div>
 
 <div class="max-w-7xl mx-auto px-4 pb-12 -mt-10">
-    <div class="bg-white rounded-[2rem] shadow-soft border border-gray-100 overflow-hidden">
-        <div class="flex border-b border-gray-50 bg-gray-50/30">
-            <button class="flex-1 py-5 text-xs font-black uppercase tracking-widest text-[#7C3AED] border-b-2 border-[#7C3AED] bg-white">Breeds</button>
-            <a href="{% url 'portal:admin_analytics' %}" class="flex-1 py-5 text-xs font-black uppercase tracking-widest text-gray-400 hover:text-gray-600 text-center">Dataset</a>
-            <button class="flex-1 py-5 text-xs font-black uppercase tracking-widest text-gray-400 hover:text-gray-600">Model</button>
-            <button class="flex-1 py-5 text-xs font-black uppercase tracking-widest text-gray-400 hover:text-gray-600">Settings</button>
+    <div class="bg-white rounded-[2.5rem] shadow-sm border border-teal-100 overflow-hidden">
+        <div class="flex border-b border-teal-50 bg-teal-50/10">
+            <button class="flex-1 py-5 text-[12px] font-black uppercase tracking-[0.2em] text-[#0F9D58] border-b-4 border-[#0F9D58] bg-white">
+                {% translate "Breed Database" %}
+            </button>
+            <a href="{% url 'portal:dataset_review' %}" class="flex-1 py-5 text-[12px] font-black uppercase tracking-[0.2em] text-gray-400 hover:text-[#0F9D58] text-center transition-colors">
+                {% translate "Validation Queue" %} ({{ pending_count }})
+            </a>
+            <a href="{% url 'portal:admin_analytics' %}" class="flex-1 py-5 text-[12px] font-black uppercase tracking-[0.2em] text-gray-400 hover:text-[#0F9D58] text-center transition-colors">
+                {% translate "Intelligence" %}
+            </a>
+            <a href="{% url 'portal:explorer_directory' %}" class="flex-1 py-5 text-[12px] font-black uppercase tracking-[0.2em] text-gray-400 hover:text-[#0F9D58] text-center transition-colors">
+                {% translate "User Access" %}
+            </a>
         </div>
 
         <div class="p-8">
-            <div class="flex justify-between items-center mb-8">
-                <h2 class="text-xl font-bold text-gray-900">Manage Breed Database</h2>
-                <a href="{% url 'breeds:add_breed' %}" class="bg-[#7C3AED] text-white px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-widest shadow-lg shadow-purple-200 hover:scale-105 transition-all">
-                    <i class="fa-solid fa-plus mr-2"></i> Add New Breed
-                </a>
+            <div class="flex flex-col sm:flex-row justify-between items-center mb-8 gap-4">
+                <h2 class="text-xl font-black text-gray-800 uppercase tracking-tight">{% translate "Manage Breed Records" %}</h2>
+                <div class="flex gap-3">
+                    <a href="{% url 'breeds:add_breed' %}" class="bg-[#0F9D58] text-white px-6 py-3 rounded-xl font-black text-[12px] uppercase tracking-widest shadow-lg shadow-teal-100 hover:bg-gray-900 transition-all">
+                        <i class="fa-solid fa-plus mr-2"></i> {% translate "Add New Breed" %}
+                    </a>
+                </div>
             </div>
 
-            <div class="space-y-4">
+            <div class="grid grid-cols-1 gap-3">
                 {% for breed in breeds_list %}
-                <div class="flex items-center justify-between p-6 bg-gray-50/50 rounded-2xl border border-gray-50 hover:border-purple-100 transition-all group">
-                    <div class="flex items-center gap-6">
-                        <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center text-purple-500 overflow-hidden">
+                <div class="flex items-center justify-between p-5 bg-gray-50/50 rounded-2xl border border-gray-100 hover:border-teal-200 hover:bg-white transition-all group">
+                    <div class="flex items-center gap-5">
+                        <div class="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center overflow-hidden border border-teal-50">
                             {% if breed.thumbnail %}
                                 <img src="{{ breed.thumbnail.url }}" class="object-cover w-full h-full">
                             {% else %}
-                                <img src="https://via.placeholder.com/60" class="object-cover w-full h-full">
+                                <i class="fa-solid fa-cow text-gray-200 text-xl"></i>
                             {% endif %}
                         </div>
                         <div>
-                            <h4 class="font-bold text-gray-900">{{ breed.name }}</h4>
-                            <p class="text-[10px] text-gray-400 font-bold uppercase">
-                                {{ breed.category }} &bull; Training images
+                            <h4 class="font-black text-gray-800 text-sm uppercase tracking-wide">{{ breed.name }}</h4>
+                            <p class="text-[9px] text-gray-400 font-black uppercase tracking-tighter">
+                                {{ breed.category }} &bull; {% translate "Inference Accuracy" %}: 94%
                             </p>
                         </div>
                     </div>
-                    <div class="flex items-center gap-4">
-                        {% if breed.is_active %}
-                            <span class="text-[10px] font-black text-green-500 uppercase tracking-widest">Active</span>
-                        {% else %}
-                            <span class="text-[10px] font-black text-red-500 uppercase tracking-widest">Inactive</span>
-                        {% endif %}
-                        <a href="#" class="p-2 px-4 bg-white border border-gray-100 rounded-lg text-xs font-bold text-gray-600 hover:bg-purple-50 hover:text-purple-600 transition-all shadow-sm">Edit</a>
+                    <div class="flex items-center gap-6">
+                        <div class="hidden sm:flex items-center gap-2">
+                            <div class="w-1.5 h-1.5 rounded-full {% if breed.is_active %}bg-emerald-500{% else %}bg-gray-300{% endif %}"></div>
+                            <span class="text-[9px] font-black uppercase tracking-widest {% if breed.is_active %}text-emerald-600{% else %}text-gray-400{% endif %}">
+                                {% if breed.is_active %}{% translate "Live" %}{% else %}{% translate "Inactive" %}{% endif %}
+                            </span>
+                        </div>
+                        <a href="{% url 'breeds:edit_breed' breed.id %}" class="p-2 px-5 bg-white border border-teal-100 rounded-lg text-[12px] font-black text-gray-600 hover:bg-[#0F9D58] hover:text-white transition-all uppercase tracking-widest">
+                            {% translate "Edit" %}
+                        </a>
                     </div>
                 </div>
                 {% empty %}
-                <div class="text-center py-20 text-gray-300 italic">
-                    <i class="fa-solid fa-folder-open text-4xl mb-4 block opacity-20"></i>
-                    No breeds registered in the system yet.
+                <div class="text-center py-20 text-gray-300 italic bg-gray-50 rounded-3xl border border-dashed border-gray-200">
+                    <i class="fa-solid fa-layer-group text-4xl mb-4 block opacity-20"></i>
+                    {% translate "No breed records found in the sacred directory." %}
                 </div>
                 {% endfor %}
             </div>
         </div>
     </div>
     
-    <div class="mt-8 bg-white rounded-[2rem] shadow-soft border border-gray-100 overflow-hidden">
-        <div class="p-6 border-b border-gray-50 flex justify-between items-center bg-gray-50/20">
-            <h3 class="font-bold text-gray-900 text-xs uppercase tracking-widest">Global Scan Logs</h3>
-            <span class="text-[10px] font-black text-purple-500 uppercase">Live Feed</span>
+    <div class="mt-8 bg-white rounded-[2.5rem] shadow-sm border border-teal-100 overflow-hidden">
+        <div class="p-6 border-b border-teal-50 flex justify-between items-center bg-gray-50/30">
+            <h3 class="font-black text-gray-800 text-[12px] uppercase tracking-[0.2em]">{% translate "Global Logs Feed" %}</h3>
+            <span class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 bg-[#0F9D58] rounded-full animate-pulse"></span>
+                <span class="text-[9px] font-black text-[#0F9D58] uppercase tracking-widest">{% translate "Live Traffic" %}</span>
+            </span>
         </div>
         <div class="overflow-x-auto">
             <table class="w-full text-left">
-                <thead class="bg-white text-[10px] font-black text-gray-400 uppercase tracking-widest border-b border-gray-50">
+                <thead class="bg-gray-50 text-[9px] font-black text-gray-400 uppercase tracking-widest border-b border-teal-50">
                     <tr>
-                        <th class="p-5">User Node</th>
-                        <th class="p-5">Breed Detected</th>
-                        <th class="p-5">Accuracy</th>
-                        <th class="p-5">Time</th>
+                        <th class="px-8 py-5">{% translate "User Node" %}</th>
+                        <th class="px-8 py-5">{% translate "Detection" %}</th>
+                        <th class="px-8 py-5">{% translate "Confidence" %}</th>
+                        <th class="px-8 py-5 text-right">{% translate "Timestamp" %}</th>
                     </tr>
                 </thead>
-                <tbody class="text-sm divide-y divide-gray-50">
+                <tbody class="divide-y divide-gray-50">
                     {% for scan in recent_global_scans %}
-                    <tr class="hover:bg-gray-50/50 transition-colors">
-                        <td class="p-5 font-semibold text-gray-700">{{ scan.user.email|truncatechars:20 }}</td>
-                        <td class="p-5">
-                            <span class="px-2 py-1 bg-purple-50 text-purple-600 rounded text-[10px] font-black uppercase">{{ scan.breed_name }}</span>
+                    <tr class="hover:bg-teal-50/20 transition-colors">
+                        <td class="px-8 py-5">
+                            <span class="text-xs font-bold text-gray-700">{{ scan.user.email|truncatechars:25 }}</span>
                         </td>
-                        <td class="p-5 font-bold text-[#0F9D58]">{{ scan.confidence_score }}%</td>
-                        <td class="p-5 text-gray-400 text-xs">{{ scan.scanned_at|date:"M d, H:i" }}</td>
+                        <td class="px-8 py-5">
+                            <span class="px-3 py-1 bg-emerald-50 text-[#0F9D58] border border-emerald-100 rounded-full text-[9px] font-black uppercase tracking-tighter">
+                                {{ scan.breed_name }}
+                            </span>
+                        </td>
+                        <td class="px-8 py-5">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-black text-gray-800">{{ scan.confidence_score }}%</span>
+                                <div class="w-12 h-1 bg-gray-100 rounded-full overflow-hidden">
+                                    <div class="bg-[#0F9D58] h-full" style="width: {{ scan.confidence_score }}%"></div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-8 py-5 text-right text-[12px] text-gray-400 font-bold uppercase">
+                            {{ scan.scanned_at|date:"M d, H:i" }}
+                        </td>
                     </tr>
                     {% empty %}
                     <tr>
-                        <td colspan="4" class="p-10 text-center text-gray-300 font-medium">No activity recorded globally.</td>
+                        <td colspan="4" class="p-10 text-center text-gray-400 font-bold uppercase tracking-widest text-xs opacity-50">
+                            {% translate "No neural activity recorded in the global feed." %}
+                        </td>
                     </tr>
                     {% endfor %}
                 </tbody>

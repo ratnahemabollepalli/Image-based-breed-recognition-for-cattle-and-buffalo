@@ -1,0 +1,134 @@
+{% extends 'partials/base_admin.html' %}
+{% load i18n static %}
+
+{% block content %}
+<div class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 -mx-8 -mt-8 pt-12 pb-32 px-10 text-white shadow-lg relative overflow-hidden">
+    <i class="fa-solid fa-users-gear absolute -bottom-10 -right-10 text-[220px] opacity-5 animate-pulse"></i>
+    
+    <div class="flex justify-between items-center max-w-7xl mx-auto relative z-10">
+        <div>
+            <h1 class="text-3xl font-black uppercase tracking-tighter logo-font">
+                {% translate "Explorer" %} <span class="text-amber-400">{% translate "Directory" %}</span>
+            </h1>
+            <p class="text-[12px] font-bold uppercase tracking-[0.3em] opacity-80 mt-1">
+                {% translate "Monitoring field agent activity & neural node status" %}
+            </p>
+        </div>
+        <div class="flex gap-3">
+            <a href="{% url 'portal:admin_dashboard' %}" class="flex items-center gap-2 text-[12px] font-black uppercase tracking-widest bg-white/5 px-5 py-3 rounded-xl hover:bg-white/10 transition-all border border-white/10 backdrop-blur-md">
+                <i class="fa-solid fa-vanguard mr-1"></i> {% translate "Command Center" %}
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-4 relative -top-20 z-10">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="bg-white p-5 rounded-3xl shadow-xl border border-slate-100 flex items-center gap-4">
+            <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center text-xl">
+                <i class="fa-solid fa-tower-broadcast"></i>
+            </div>
+            <div>
+                <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest">{% translate "Total Nodes" %}</p>
+                <h3 class="text-xl font-black text-slate-900">{{ total_explorers }}</h3>
+            </div>
+        </div>
+
+        <div class="bg-white p-5 rounded-3xl shadow-xl border border-slate-100 flex items-center gap-4">
+            <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center text-xl">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div>
+                <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest">{% translate "Active 24h" %}</p>
+                <h3 class="text-xl font-black text-emerald-600">{{ active_nodes }}</h3>
+            </div>
+        </div>
+
+        <div class="bg-white p-5 rounded-3xl shadow-xl border border-slate-100 flex items-center gap-4">
+            <div class="w-12 h-12 bg-slate-900 text-amber-400 rounded-2xl flex items-center justify-center text-xl">
+                <i class="fa-solid fa-microchip"></i>
+            </div>
+            <div>
+                <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest">{% translate "System Version" %}</p>
+                <h3 class="text-xl font-black text-slate-900">{{ model_version }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-[2.5rem] shadow-sm border border-slate-100 overflow-hidden">
+        <div class="flex border-b border-slate-50 bg-slate-50/30">
+            <a href="{% url 'portal:admin_dashboard' %}" class="flex-1 py-5 text-[12px] font-black uppercase tracking-[0.2em] text-gray-400 hover:text-slate-800 text-center transition-colors">
+                {% translate "Breed Database" %}
+            </a>
+            <button class="flex-1 py-5 text-[12px] font-black uppercase tracking-[0.2em] text-slate-900 border-b-4 border-slate-900 bg-white">
+                {% translate "User Access" %}
+            </button>
+            <a href="{% url 'portal:admin_analytics' %}" class="flex-1 py-5 text-[12px] font-black uppercase tracking-[0.2em] text-gray-400 hover:text-slate-800 text-center transition-colors">
+                {% translate "Intelligence" %}
+            </a>
+        </div>
+
+        <div class="p-8">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead class="bg-slate-50 text-[9px] font-black text-slate-400 uppercase tracking-widest border-b border-slate-100">
+                        <tr>
+                            <th class="px-8 py-5">{% translate "Explorer Node" %}</th>
+                            <th class="px-8 py-5">{% translate "Neural Activity" %}</th>
+                            <th class="px-8 py-5">{% translate "Last Uplink" %}</th>
+                            <th class="px-8 py-5">{% translate "Access Level" %}</th>
+                            <th class="px-8 py-5 text-right">{% translate "Actions" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-50">
+                        {% for explorer in explorers %}
+                        <tr class="hover:bg-slate-50/50 transition-colors group">
+                            <td class="px-8 py-6">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-500 font-black text-xs border border-slate-200">
+                                        {{ explorer.email|slice:":1"|upper }}
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-black text-slate-800">{{ explorer.email }}</p>
+                                        <p class="text-[9px] text-slate-400 font-bold uppercase tracking-tight">Node: #{{ explorer.id }}</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-8 py-6">
+                                <span class="px-3 py-1 bg-amber-50 text-amber-700 border border-amber-100 rounded-lg text-[9px] font-black uppercase tracking-tighter">
+                                    {{ explorer.scan_count }} {% translate "Inferences" %}
+                                </span>
+                            </td>
+                            <td class="px-8 py-6">
+                                <span class="text-[12px] text-slate-500 font-bold uppercase">{{ explorer.last_login|date:"M d, H:i"|default:"Offline" }}</span>
+                            </td>
+                            <td class="px-8 py-6">
+                                {% if explorer.is_superuser %}
+                                    <span class="text-[9px] font-black text-slate-900 bg-slate-100 px-2 py-1 rounded">{% translate "Root Admin" %}</span>
+                                {% else %}
+                                    <span class="text-[9px] font-black text-slate-400 uppercase">{% translate "Field Agent" %}</span>
+                                {% endif %}
+                            </td>
+                            <td class="px-8 py-6 text-right">
+                                {% if not explorer.is_superuser %}
+                                <a href="{% url 'portal:toggle_user' explorer.id %}" class="px-5 py-2 {% if explorer.is_active %}bg-slate-900 text-white{% else %}bg-emerald-500 text-white{% endif %} rounded-lg text-[9px] font-black uppercase tracking-widest hover:shadow-lg transition-all">
+                                    {% if explorer.is_active %}{% translate "Deactivate" %}{% else %}{% translate "Activate" %}{% endif %}
+                                </a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="p-20 text-center">
+                                <i class="fa-solid fa-ghost text-4xl text-slate-100 mb-4 block"></i>
+                                <span class="text-[12px] font-black text-slate-300 uppercase tracking-[0.2em]">{% translate "No explorer nodes found in the current sector." %}</span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

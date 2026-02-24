@@ -1,86 +1,133 @@
 {% extends 'partials/base_user.html' %}
+{% load i18n %}
 
 {% block content %}
 
-<!-- HEADER -->
-<div class="bg-gradient-to-r from-[#0F9D58] to-[#1DB954] -mx-6 -mt-6 p-8 mb-8 text-white rounded-b-[2rem] shadow-lg">
-    <div class="flex items-center gap-4 mb-2">
-        <a href="{% url 'portal:user_dashboard' %}" class="hover:opacity-80">
-            <i class="fa-solid fa-arrow-left"></i>
-        </a>
-        <h1 class="text-2xl font-bold">Upload Image</h1>
+<div class="bg-gradient-to-br from-[#0F9D58] to-[#1DB954] -mx-6 -mt-6 pt-12 pb-20 px-8 text-white rounded-b-[3rem] shadow-xl relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-20 -mt-20 blur-3xl"></div>
+    
+    <div class="relative z-10">
+        <div class="flex items-center gap-4 mb-3">
+            <a href="{% url 'portal:user_dashboard' %}" class="w-10 h-10 flex items-center justify-center bg-white/20 rounded-full hover:bg-white/30 transition-all backdrop-blur-md">
+                <i class="fa-solid fa-chevron-left"></i>
+            </a>
+            <h1 class="text-3xl font-extrabold tracking-tight">{% trans "AI" %} <span class="text-emerald-200">{% trans "Scanner" %}</span></h1>
+        </div>
+        <p class="text-emerald-50/80 text-sm font-medium ml-14">{% trans "Identify cattle and buffalo breeds instantly." %}</p>
     </div>
-    <p class="opacity-90 text-sm">Recognize cattle or buffalo breed</p>
 </div>
 
-<!-- TIP -->
-<div class="bg-blue-50 border border-blue-100 p-4 rounded-xl flex items-center gap-4 mb-8">
-    <i class="fa-solid fa-lightbulb text-blue-500 text-xl"></i>
-    <p class="text-xs text-blue-700 font-medium">
-        Tip: Use a clear full-body image with good lighting for 95%+ accuracy.
-    </p>
+<div class="px-2 relative -top-8 z-20">
+    <div class="bg-white border border-emerald-100 p-5 rounded-2xl flex items-center gap-5 shadow-xl shadow-emerald-900/5">
+        <div class="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center flex-shrink-0">
+            <i class="fa-solid fa-wand-magic-sparkles text-emerald-500 text-xl"></i>
+        </div>
+        <div>
+            <h4 class="text-[15px] font-black uppercase text-emerald-600 tracking-widest mb-1">{% trans "Pro Tip" %}</h4>
+            <p class="text-[14px] text-slate-500 font-bold leading-relaxed">
+                {% trans "Use a clear side-profile or full-body image for the highest identification accuracy." %}
+            </p>
+        </div>
+    </div>
 </div>
 
-<!-- FORM -->
-<form method="POST" enctype="multipart/form-data" id="uploadForm">
+<form method="POST" enctype="multipart/form-data" id="uploadForm" class="mt-4 px-2">
     {% csrf_token %}
 
-    <input type="file" name="cattle_image" id="cameraInput" class="hidden"
-           accept="image/*" capture="environment">
+    <input type="file" name="cattle_image" id="cameraInput" class="hidden" accept="image/*" capture="environment">
+    <input type="file" name="cattle_image" id="galleryInput" class="hidden" accept="image/*">
 
-    <input type="file" name="cattle_image" id="galleryInput" class="hidden"
-           accept="image/*">
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="grid grid-cols-2 gap-4">
 
         <div onclick="triggerUpload('cameraInput')"
-             class="upload-card bg-white p-10 rounded-agri border-2 border-dashed border-[#0F9D58]
-                    text-center cursor-pointer hover:bg-green-50 transition-colors shadow-soft">
-
-            <i class="fa-solid fa-camera text-4xl text-[#0F9D58] mb-4"></i>
-            <h3 class="font-bold text-gray-900">Take Photo</h3>
-            <p class="text-xs text-gray-500 mt-1">Uses device camera (mobile)</p>
+             class="upload-card group bg-white p-6 rounded-[2rem] border-2 border-dashed border-emerald-200 text-center cursor-pointer hover:border-emerald-500 hover:bg-emerald-50/30 transition-all duration-300 shadow-sm">
+            
+            <div class="w-20 h-20 bg-emerald-500 text-white rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-emerald-500/30 group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-camera text-3xl"></i>
+            </div>
+            <h3 class="font-black text-slate-800 uppercase tracking-widest text-[15px]">{% trans "Camera" %}</h3>
+            <p class="text-[11px] font-bold text-slate-400 mt-1 uppercase tracking-tighter">{% trans "New Photo" %}</p>
         </div>
 
         <div onclick="triggerUpload('galleryInput')"
-             class="upload-card bg-white p-10 rounded-agri border-2 border-dashed border-gray-200
-                    text-center cursor-pointer hover:bg-gray-50 transition-colors shadow-soft">
-
-            <i class="fa-solid fa-images text-4xl text-gray-400 mb-4"></i>
-            <h3 class="font-bold text-gray-900">Choose from Gallery</h3>
-            <p class="text-xs text-gray-500 mt-1">Select existing image</p>
+             class="upload-card group bg-white p-6 rounded-[2rem] border-2 border-dashed border-slate-200 text-center cursor-pointer hover:border-slate-400 hover:bg-slate-50 transition-all duration-300 shadow-sm">
+            
+            <div class="w-20 h-20 bg-slate-100 text-slate-400 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:bg-slate-200 group-hover:text-slate-600 transition-colors">
+                <i class="fa-solid fa-images text-3xl"></i>
+            </div>
+            <h3 class="font-black text-slate-800 uppercase tracking-widest text-[15px]">{% trans "Gallery" %}</h3>
+            <p class="text-[11px] font-bold text-slate-400 mt-1 uppercase tracking-tighter">{% trans "Upload File" %}</p>
         </div>
 
     </div>
 </form>
 
-<!-- LOADING OVERLAY -->
-<div id="loadingOverlay" class="hidden fixed inset-0 bg-white/95 flex items-center justify-center z-50">
+<div id="loadingOverlay" class="hidden fixed inset-0 bg-slate-900/95 backdrop-blur-md flex items-center justify-center z-50 p-10">
     <div class="text-center">
-        <i class="fa-solid fa-spinner fa-spin text-5xl text-[#0F9D58]"></i>
-        <p class="mt-6 font-bold text-gray-700 text-lg">Analyzing Image...</p>
-        <p class="text-xs text-gray-400 mt-2">AI is identifying breed</p>
+        <div class="relative w-32 h-32 mx-auto mb-10">
+            <div class="absolute inset-0 border-4 border-emerald-500/20 rounded-full"></div>
+            <div class="absolute inset-0 border-4 border-t-emerald-500 rounded-full animate-spin"></div>
+            <div class="absolute inset-4 border-4 border-b-teal-400 rounded-full animate-spin-slow"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+                <i class="fa-solid fa-brain text-4xl text-emerald-400"></i>
+            </div>
+        </div>
+        
+        <h2 class="text-2xl font-black text-white uppercase tracking-tighter mb-3">{% trans "Analyzing Breed" %}</h2>
+        <div class="flex items-center justify-center gap-2">
+            <span class="w-2 h-2 bg-emerald-500 rounded-full animate-bounce"></span>
+            <span class="w-2 h-2 bg-emerald-500 rounded-full animate-bounce [animation-delay:-0.15s]"></span>
+            <span class="w-2 h-2 bg-emerald-500 rounded-full animate-bounce [animation-delay:-0.3s]"></span>
+        </div>
+        <p class="text-[12px] font-black text-emerald-500/60 uppercase tracking-[0.3em] mt-8">{% trans "Processing Neural Networks" %}</p>
     </div>
 </div>
 
+<style>
+    .animate-spin-slow {
+        animation: spin 3s linear infinite;
+    }
+    @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+    
+    .upload-card {
+        -webkit-tap-highlight-color: transparent;
+    }
+</style>
+
 <script>
+/**
+ * Triggers the specific hidden file input
+ * @param {string} inputId 
+ */
 function triggerUpload(inputId) {
     document.getElementById(inputId).click();
 }
 
-document.getElementById('cameraInput').addEventListener('change', submitForm);
-document.getElementById('galleryInput').addEventListener('change', submitForm);
+// Watch for changes on both inputs
+document.getElementById('cameraInput').addEventListener('change', function() {
+    if(this.files.length > 0) submitForm();
+});
+document.getElementById('galleryInput').addEventListener('change', function() {
+    if(this.files.length > 0) submitForm();
+});
 
+/**
+ * Handles the visual transition and form submission
+ */
 function submitForm() {
     const overlay = document.getElementById('loadingOverlay');
     overlay.classList.remove('hidden');
 
-    // disable cards to prevent double upload
+    // Visual feedback for cards
     document.querySelectorAll('.upload-card').forEach(card => {
         card.style.pointerEvents = "none";
-        card.style.opacity = "0.5";
+        card.classList.add('opacity-30', 'scale-95');
     });
 
+    // Execute submission
     document.getElementById('uploadForm').submit();
 }
 </script>

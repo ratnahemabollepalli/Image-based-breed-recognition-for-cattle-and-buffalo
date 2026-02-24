@@ -1,149 +1,151 @@
 {% extends 'partials/base_user.html' %}
-{% load static %}
+{% load i18n static %}
 
 {% block content %}
-<div class="bg-gradient-to-r from-[#8B5CF6] to-[#D946EF] -mx-6 -mt-6 p-10 mb-8 text-white rounded-b-[2.5rem] relative shadow-lg">
+<div class="bg-gradient-to-br from-[#0F9D58] to-[#1DB954] -mx-6 -mt-6 pt-12 pb-20 px-10 text-white rounded-b-[3rem] relative shadow-xl overflow-hidden">
+    <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-20 -mt-20 blur-3xl"></div>
+    
     <div class="absolute top-6 left-6">
-        <a href="{% url 'portal:user_dashboard' %}" class="hover:opacity-80 text-white transition-all">
+        <a href="{% url 'portal:user_dashboard' %}" class="w-10 h-10 flex items-center justify-center bg-white/20 rounded-full hover:bg-white/30 transition-all backdrop-blur-md">
             <i class="fa-solid fa-arrow-left"></i>
         </a>
     </div>
     
-    <div class="text-center">
+    <div class="text-center relative z-10">
         <div class="relative inline-block mb-4">
-
             {% if profile.profile_picture %}
                 <img src="{{ profile.profile_picture.url }}"
-                     class="w-24 h-24 rounded-full border-4 border-white/30 shadow-2xl object-cover mx-auto">
+                     class="w-28 h-28 rounded-full border-4 border-white/30 shadow-2xl object-cover mx-auto">
             {% else %}
-                <img src="https://ui-avatars.com/api/?name={{ profile.full_name|default:user.email }}"
-                     class="w-24 h-24 rounded-full border-4 border-white/30 shadow-2xl object-cover mx-auto">
+                <img src="https://ui-avatars.com/api/?name={{ profile.full_name|default:user.email }}&background=0F9D58&color=fff"
+                     class="w-28 h-28 rounded-full border-4 border-white/30 shadow-2xl object-cover mx-auto">
             {% endif %}
 
-            <a href="{% url 'profiles:profile_edit' %}" class="absolute bottom-0 right-0 bg-[#D946EF] text-white w-8 h-8 rounded-full border-2 border-white flex items-center justify-center shadow-lg hover:scale-110 transition">
-                <i class="fa-solid fa-pen-to-square text-[10px]"></i>
+            <a href="{% url 'profiles:profile_edit' %}" 
+               class="absolute bottom-1 right-1 bg-[#D946EF] text-white w-9 h-9 rounded-full border-4 border-white flex items-center justify-center shadow-lg hover:scale-110 transition-transform active:scale-95">
+                <i class="fa-solid fa-camera text-[12px]"></i>
             </a>
         </div>
 
-        <h1 class="text-xl font-bold leading-none">{{ profile.full_name|default:"USER" }}</h1>
-        <p class="text-[10px] opacity-80 uppercase tracking-widest font-semibold mt-1">Livestock Owner</p>
-        
-        <a href="{% url 'profiles:profile_edit' %}" class="mt-4 inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all border border-white/10">
-            <i class="fa-solid fa-user-gear"></i> Edit Profile
-        </a>
+        <h1 class="text-2xl font-black tracking-tight leading-none uppercase">{{ profile.full_name|default:user.username }}</h1>
+        <p class="text-[12px] opacity-80 uppercase tracking-[0.2em] font-black mt-2">{% trans "Livestock Owner" %}</p>
     </div>
 </div>
 
-<div class="space-y-4 px-2">
+<div class="space-y-6 px-2 -mt-10 relative z-20 pb-10">
 
-    <div class="bg-white p-6 rounded-[2rem] shadow-soft border border-gray-50 space-y-6">
-
-        <div class="flex items-center gap-4 group">
-            <div class="w-10 h-10 bg-gray-50 rounded-xl flex items-center justify-center text-gray-400 group-hover:text-[#8B5CF6] transition-colors">
-                <i class="fa-solid fa-user-tag text-xs"></i>
+    <div class="bg-white p-8 rounded-[2.5rem] shadow-xl shadow-emerald-900/5 border border-emerald-50 space-y-8">
+        
+        <div class="flex items-center gap-5 group">
+            <div class="w-12 h-12 bg-slate-50 rounded-2xl flex items-center justify-center text-slate-400 group-hover:text-emerald-500 group-hover:bg-emerald-50 transition-all">
+                <i class="fa-solid fa-user-tag text-sm"></i>
             </div>
             <div class="flex-grow">
-                <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest leading-none mb-1">Full Name</p>
-                <p class="text-sm font-semibold text-gray-700">{{ profile.full_name|default:"Not Set" }}</p>
+                <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest leading-none mb-2">{% trans "Full Name" %}</p>
+                <p class="text-base font-bold text-slate-700">{{ profile.full_name|default:_("Not Configured") }}</p>
             </div>
         </div>
 
-        <div class="flex items-center gap-4 group">
-            <div class="w-10 h-10 bg-gray-50 rounded-xl flex items-center justify-center text-gray-400">
-                <i class="fa-solid fa-envelope text-xs"></i>
+        <div class="flex items-center gap-5 group">
+            <div class="w-12 h-12 bg-slate-50 rounded-2xl flex items-center justify-center text-slate-400">
+                <i class="fa-solid fa-envelope text-sm"></i>
             </div>
             <div class="flex-grow">
-                <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest leading-none mb-1">Email</p>
-                <p class="text-sm font-semibold text-gray-700 opacity-60">{{ user.email }}</p>
+                <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest leading-none mb-2">{% trans "Email" %}</p>
+                <p class="text-base font-bold text-slate-700 opacity-60">{{ user.email }}</p>
             </div>
         </div>
 
-        <div class="flex items-center gap-4 group">
-            <div class="w-10 h-10 bg-gray-50 rounded-xl flex items-center justify-center text-gray-400 group-hover:text-green-500 transition-colors">
-                <i class="fa-solid fa-phone text-xs"></i>
+        <div class="flex items-center gap-5 group">
+            <div class="w-12 h-12 bg-slate-50 rounded-2xl flex items-center justify-center text-slate-400 group-hover:text-blue-500 group-hover:bg-blue-50 transition-all">
+                <i class="fa-solid fa-phone text-sm"></i>
             </div>
             <div class="flex-grow">
-                <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest leading-none mb-1">Phone</p>
-                <p class="text-sm font-semibold text-gray-700">{{ profile.phone_number|default:"Not Set" }}</p>
+                <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest leading-none mb-2">{% trans "Contact" %}</p>
+                <p class="text-base font-bold text-slate-700">{{ profile.phone_number|default:_("Not Set") }}</p>
             </div>
         </div>
 
-        <div class="flex items-center gap-4 group">
-            <div class="w-10 h-10 bg-gray-50 rounded-xl flex items-center justify-center text-gray-400 group-hover:text-red-400 transition-colors">
-                <i class="fa-solid fa-location-dot text-xs"></i>
+        <div class="flex items-center gap-5 group">
+            <div class="w-12 h-12 bg-slate-50 rounded-2xl flex items-center justify-center text-slate-400 group-hover:text-orange-500 group-hover:bg-orange-50 transition-all">
+                <i class="fa-solid fa-location-dot text-sm"></i>
             </div>
             <div class="flex-grow">
-                <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest leading-none mb-1">Location</p>
-                <p class="text-sm font-semibold text-gray-700">{{ profile.farm_location|default:"Not Set" }}</p>
+                <p class="text-[9px] font-black text-slate-400 uppercase tracking-widest leading-none mb-2">{% trans "Location" %}</p>
+                <p class="text-base font-bold text-slate-700">{{ profile.farm_location|default:_("Location Unknown") }}</p>
             </div>
         </div>
-
     </div>
 
-    <div class="bg-white p-6 rounded-[2rem] shadow-soft border border-gray-50 space-y-4">
-        <h4 class="text-[10px] font-black text-gray-300 uppercase tracking-widest mb-2">Settings</h4>
+    <div class="bg-white p-8 rounded-[2.5rem] shadow-xl shadow-emerald-900/5 border border-emerald-50 space-y-5">
+        <h4 class="text-[12px] font-black text-slate-300 uppercase tracking-[0.3em] mb-4">{% trans "Account Settings" %}</h4>
         
         <div class="flex items-center justify-between py-2">
-            <div class="flex items-center gap-3">
-                <i class="fa-solid fa-language text-gray-400 text-sm"></i>
-                <p class="text-xs font-bold text-gray-700">App Language</p>
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 bg-slate-50 rounded-xl flex items-center justify-center">
+                    <i class="fa-solid fa-language text-slate-400 text-base"></i>
+                </div>
+                <p class="text-xs font-black text-slate-700 uppercase tracking-wider">{% trans "App Language" %}</p>
             </div>
-            <select class="bg-gray-50 border-none text-[10px] font-bold rounded-lg px-3 py-2 outline-none">
-                <option>English</option>
-                <option>Hindi</option>
-            </select>
+            <form action="{% url 'set_language' %}" method="post" class="flex items-center">
+                {% csrf_token %}
+                <input name="next" type="hidden" value="{{ request.get_full_path }}">
+                <select name="language" onchange="this.form.submit()" class="bg-slate-50 border-none text-[12px] font-black uppercase tracking-widest rounded-xl px-4 py-2.5 outline-none focus:ring-2 focus:ring-emerald-500/20 cursor-pointer">
+                    {% get_current_language as LANGUAGE_CODE %}
+                    {% get_available_languages as LANGUAGES %}
+                    {% for lang in LANGUAGES %}
+                        <option value="{{ lang.0 }}" {% if lang.0 == LANGUAGE_CODE %}selected{% endif %}>
+                            {{ lang.1 }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </form>
         </div>
 
         <div class="flex items-center justify-between py-2">
-            <div class="flex items-center gap-3">
-                <i class="fa-solid fa-bell text-gray-400 text-sm"></i>
-                <p class="text-xs font-bold text-gray-700">Push Notifications</p>
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 bg-slate-50 rounded-xl flex items-center justify-center">
+                    <i class="fa-solid fa-bell text-slate-400 text-base"></i>
+                </div>
+                <p class="text-xs font-black text-slate-700 uppercase tracking-wider">{% trans "Notifications" %}</p>
             </div>
-            <input type="checkbox" checked class="w-10 h-5 bg-gray-200 rounded-full appearance-none checked:bg-[#0F9D58] relative transition-all before:content-[''] before:absolute before:w-4 before:h-4 before:bg-white before:rounded-full before:top-0.5 before:left-0.5 checked:before:left-5 before:transition-all cursor-pointer">
+            <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" checked class="sr-only peer">
+                <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+            </label>
         </div>
 
         {% if user.is_staff %}
-        <a href="{% url 'portal:admin_dashboard' %}" class="flex items-center justify-between py-3 bg-gray-50 rounded-2xl px-4 mt-2 group hover:bg-[#F3E8FF] transition-all">
-            <div class="flex items-center gap-3">
-                <i class="fa-solid fa-shield-halved text-[#8B5CF6]"></i>
-                <p class="text-xs font-black text-[#8B5CF6] uppercase tracking-widest">Admin Control Center</p>
+        <a href="{% url 'portal:admin_dashboard' %}" class="flex items-center justify-between py-4 bg-purple-50 rounded-2xl px-5 mt-4 group hover:bg-purple-100 transition-all border border-purple-100/50">
+            <div class="flex items-center gap-4">
+                <i class="fa-solid fa-shield-halved text-purple-600"></i>
+                <p class="text-[12px] font-black text-purple-600 uppercase tracking-widest">{% trans "Admin Control Center" %}</p>
             </div>
-            <i class="fa-solid fa-chevron-right text-gray-300 group-hover:translate-x-1 transition-transform"></i>
+            <i class="fa-solid fa-chevron-right text-purple-300 group-hover:translate-x-1 transition-transform"></i>
         </a>
         {% endif %}
     </div>
 
-    <div class="bg-white p-6 rounded-[2rem] shadow-soft border border-gray-100">
-        <h4 class="text-[10px] font-black text-gray-300 uppercase tracking-widest mb-4">Your Activity</h4>
-        <div class="grid grid-cols-4 gap-3">
-
-            <div class="bg-[#F6FFF8] p-3 rounded-xl text-center">
-                <p class="text-lg font-black text-[#0F9D58] leading-none">{{ total_scans }}</p>
-                <p class="text-[7px] font-bold text-gray-400 uppercase mt-1">Total</p>
+    <div class="bg-white p-8 rounded-[2.5rem] shadow-xl shadow-emerald-900/5 border border-emerald-50">
+        <h4 class="text-[12px] font-black text-slate-300 uppercase tracking-[0.3em] mb-6">{% trans "System Activity" %}</h4>
+        <div class="grid grid-cols-2 gap-4">
+            <div class="bg-emerald-50 p-5 rounded-[1.5rem] text-center border border-emerald-100/50">
+                <p class="text-2xl font-black text-emerald-600 leading-none">{{ total_scans }}</p>
+                <p class="text-[8px] font-black text-emerald-400 uppercase tracking-widest mt-2">{% trans "Scans" %}</p>
             </div>
 
-            <div class="bg-blue-50 p-3 rounded-xl text-center">
-                <p class="text-lg font-black text-blue-500 leading-none">{{ this_week }}</p>
-                <p class="text-[7px] font-bold text-gray-400 uppercase mt-1">Week</p>
+            <div class="bg-blue-50 p-5 rounded-[1.5rem] text-center border border-blue-100/50">
+                <p class="text-2xl font-black text-blue-600 leading-none">{{ breeds_found }}</p>
+                <p class="text-[8px] font-black text-blue-400 uppercase tracking-widest mt-2">{% trans "Unique" %}</p>
             </div>
-
-            <div class="bg-orange-50 p-3 rounded-xl text-center">
-                <p class="text-lg font-black text-orange-500 leading-none">{{ breeds_found }}</p>
-                <p class="text-[7px] font-bold text-gray-400 uppercase mt-1">Breeds</p>
-            </div>
-
-            <div class="bg-purple-50 p-3 rounded-xl text-center">
-                <p class="text-lg font-black text-purple-500 leading-none">{{ avg_accuracy }}</p>
-                <p class="text-[7px] font-bold text-gray-400 uppercase mt-1">Accuracy</p>
-            </div>
-
         </div>
     </div>
 
-    <form action="{% url 'logout' %}" method="post" class="pb-10">
+    <form action="{% url 'logout' %}" method="post" class="pb-12">
         {% csrf_token %}
-        <button type="submit" class="w-full bg-red-50 text-red-500 py-4 rounded-2xl font-black uppercase tracking-[0.2em] text-[10px] flex items-center justify-center gap-3 hover:bg-red-500 hover:text-white transition-all shadow-sm border border-red-100">
-            <i class="fa-solid fa-power-off"></i> Secure Logout
+        <button type="submit" class="w-full bg-slate-900 text-white py-6 rounded-2xl font-black uppercase tracking-[0.3em] text-[12px] flex items-center justify-center gap-3 hover:bg-red-600 transition-all shadow-xl shadow-slate-900/10 active:scale-95 group">
+            <i class="fa-solid fa-power-off text-red-400 group-hover:text-white transition-colors"></i> 
+            {% trans "Secure Logout" %}
         </button>
     </form>
 
