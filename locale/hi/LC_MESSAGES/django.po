@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-24 11:29+0530\n"
+"POT-Creation-Date: 2026-02-24 13:50+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,21 +18,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: .\core\settings.py:111
+#: .\core\settings.py:112
 msgid "English"
 msgstr "अंग्रेज़ी"
 
-#: .\core\settings.py:112
-msgid "Hindi"
-msgstr "नहीं"
-
 #: .\core\settings.py:113
+msgid "Hindi"
+msgstr "हिंदी"
+
+#: .\core\settings.py:114
 msgid "Telugu"
 msgstr "तेलुगू"
 
 #: .\templates\accounts\login.html:3
 msgid "Login | Livestock AI Portal"
-msgstr "लॉगइन करें | पशुधन एआई पोर्टल"
+msgstr "लॉग इन करें |पशुधन एआई पोर्टल"
 
 #: .\templates\accounts\login.html:23
 msgid "Welcome"
@@ -72,7 +72,7 @@ msgstr "खाता बनाएं"
 
 #: .\templates\accounts\signup.html:3
 msgid "Create Account | Livestock AI System"
-msgstr "खाता बनाएं | पशुधन एआई प्रणाली"
+msgstr "खाता बनाएं |पशुधन एआई प्रणाली"
 
 #: .\templates\accounts\signup.html:23
 msgid "Create"
@@ -129,7 +129,7 @@ msgstr "दाखिल करना"
 
 #: .\templates\accounts\verify_failed.html:3
 msgid "Verification Failed | Livestock AI System"
-msgstr "सत्यापन विफल | पशुधन एआई प्रणाली"
+msgstr "सत्यापन विफल |पशुधन एआई प्रणाली"
 
 #: .\templates\accounts\verify_failed.html:24
 #: .\templates\portal\admin_dataset.html:80
@@ -166,7 +166,7 @@ msgstr "घर वापिस जा रहा हूँ"
 
 #: .\templates\accounts\verify_otp.html:3
 msgid "Verify Identity | Livestock AI System"
-msgstr "पहचान सत्यापित करें | पशुधन एआई प्रणाली"
+msgstr "पहचान सत्यापित करें |पशुधन एआई प्रणाली"
 
 #: .\templates\accounts\verify_otp.html:23
 msgid "Verify"
@@ -174,7 +174,7 @@ msgstr "सत्यापित करें"
 
 #: .\templates\accounts\verify_otp.html:23
 msgid "Identity"
-msgstr ""
+msgstr "पहचान"
 
 #: .\templates\accounts\verify_otp.html:26
 msgid "Check your email for the 6-digit access code"
@@ -194,7 +194,7 @@ msgstr "सत्यापन कोड पुनः भेजें"
 
 #: .\templates\accounts\verify_success.html:3
 msgid "Account Activated | Livestock AI System"
-msgstr "खाता सक्रिय | पशुधन एआई प्रणाली"
+msgstr "खाता सक्रिय |पशुधन एआई प्रणाली"
 
 #: .\templates\accounts\verify_success.html:24
 msgid "Activated"
@@ -224,40 +224,44 @@ msgstr "लॉगिन करने के लिए आगे बढ़ें"
 msgid "Redirecting in 5 seconds..."
 msgstr "5 सेकंड में पुनर्निर्देशन..."
 
-#: .\templates\base1.html:87
+#: .\templates\base1.html:103
 msgid "Precision Recognition"
 msgstr "परिशुद्धता पहचान"
 
-#: .\templates\base1.html:93 .\templates\base1.html:115
+#: .\templates\base1.html:109 .\templates\base1.html:148
 #: .\templates\recognition\result.html:85
 msgid "Home"
 msgstr "घर"
 
-#: .\templates\base1.html:94 .\templates\base1.html:116
+#: .\templates\base1.html:110 .\templates\base1.html:149
 msgid "Features"
 msgstr "विशेषताएँ"
 
-#: .\templates\base1.html:95 .\templates\base1.html:117
+#: .\templates\base1.html:111 .\templates\base1.html:150
 msgid "About"
 msgstr "के बारे में"
 
-#: .\templates\base1.html:99 .\templates\base1.html:119
+#: .\templates\base1.html:132 .\templates\base1.html:171
 msgid "Login"
 msgstr "लॉग इन करें"
 
-#: .\templates\base1.html:101 .\templates\landing.html:24
+#: .\templates\base1.html:134 .\templates\landing.html:24
 msgid "Get Started"
 msgstr "शुरू हो जाओ"
 
-#: .\templates\base1.html:120
+#: .\templates\base1.html:155
+msgid "Select Language"
+msgstr "भाषा चुने"
+
+#: .\templates\base1.html:172
 msgid "Join System"
 msgstr "सिस्टम से जुड़ें"
 
-#: .\templates\base1.html:143
+#: .\templates\base1.html:195
 msgid "B.Tech Final Year Project"
 msgstr "बी.टेक फाइनल ईयर प्रोजेक्ट"
 
-#: .\templates\base1.html:146
+#: .\templates\base1.html:198
 msgid "Empowering Indian Livestock Management"
 msgstr "भारतीय पशुधन प्रबंधन को सशक्त बनाना"
 
@@ -357,7 +361,6 @@ msgid "Documentation & Mission"
 msgstr "दस्तावेज़ीकरण एवं मिशन"
 
 #: .\templates\base_portal.html:297 .\templates\landing.html:94
-#: .\templates\portal\user_dashboard.html:65
 msgid "Data Insights"
 msgstr "डेटा अंतर्दृष्टि"
 
@@ -459,7 +462,7 @@ msgstr "भौगोलिक उत्पत्ति"
 
 #: .\templates\breeds\add_breed.html:121
 msgid "Avg. Annual Milk Yield"
-msgstr "औसत। वार्षिक दूध उपज"
+msgstr "औसत।वार्षिक दूध उपज"
 
 #: .\templates\breeds\add_breed.html:129
 msgid "Detailed Description"
@@ -479,7 +482,7 @@ msgstr "यदि यह नस्ल एआई पहचान प्रणा�
 
 #: .\templates\breeds\add_breed.html:165
 msgid "Discard Changes"
-msgstr ""
+msgstr "परिवर्तनों को निरस्त करें"
 
 #: .\templates\breeds\add_breed.html:171
 msgid "Update Breed"
@@ -509,7 +512,7 @@ msgstr "नस्ल की पहचान"
 
 #: .\templates\breeds\admin_breed_manage.html:28
 #: .\templates\portal\admin_dataset.html:78
-#: .\templates\portal\user_dashboard.html:107
+#: .\templates\portal\user_dashboard.html:147
 msgid "Classification"
 msgstr "वर्गीकरण"
 
@@ -561,8 +564,7 @@ msgid "The livestock database is currently empty."
 msgstr "पशुधन डेटाबेस वर्तमान में खाली है।"
 
 #: .\templates\breeds\breed_list.html:14
-#: .\templates\partials\base_user.html:75
-#: .\templates\portal\user_dashboard.html:46
+#: .\templates\partials\base_user.html:76
 msgid "Library"
 msgstr "पुस्तकालय"
 
@@ -621,8 +623,8 @@ msgid ""
 "This action is permanent. Deleting this breed will remove it from the AI "
 "recognition database and the public library. This cannot be undone."
 msgstr ""
-"यह क्रिया स्थायी है. इस नस्ल को हटाने से इसे एआई मान्यता डेटाबेस और "
-"सार्वजनिक पुस्तकालय से हटा दिया जाएगा। इसे असंपादित नहीं किया जा सकता है।"
+"यह क्रिया स्थायी है.इस नस्ल को हटाने से इसे एआई मान्यता डेटाबेस और सार्वजनिक"
+" पुस्तकालय से हटा दिया जाएगा।इसे असंपादित नहीं किया जा सकता है।"
 
 #: .\templates\breeds\confirm_delete.html:33
 msgid "Cancel & Go Back"
@@ -678,20 +680,19 @@ msgstr "नस्लों, डेटासेट और तंत्रिक�
 
 #: .\templates\dashboards\admin_dashboard.html:19
 msgid "Explorer View"
-msgstr ""
+msgstr "एक्सप्लोरर व्यू"
 
 #: .\templates\dashboards\admin_dashboard.html:35
 msgid "Neural Link"
 msgstr "न्यूरालिंक"
 
 #: .\templates\dashboards\admin_dashboard.html:45
-#: .\templates\dashboards\user_directory.html:26
-msgid "Explorers"
-msgstr "खोजकर्ता"
+msgid "Users"
+msgstr "उपयोगकर्ताओं"
 
 #: .\templates\dashboards\admin_dashboard.html:55
-msgid "Sacred Dataset"
-msgstr "पवित्र डेटासेट"
+msgid " Dataset"
+msgstr "डेटासेट"
 
 #: .\templates\dashboards\admin_dashboard.html:56
 msgid "Breeds"
@@ -702,6 +703,7 @@ msgid "Engine"
 msgstr "इंजन"
 
 #: .\templates\dashboards\admin_dashboard.html:76
+#: .\templates\dashboards\explorer_directory.html:61
 msgid "Breed Database"
 msgstr "नस्ल डेटाबेस"
 
@@ -711,10 +713,12 @@ msgstr "सत्यापन कतार"
 
 #: .\templates\dashboards\admin_dashboard.html:82
 #: .\templates\dashboards\analytics.html:11
+#: .\templates\dashboards\explorer_directory.html:67
 msgid "Intelligence"
 msgstr "बुद्धिमत्ता"
 
 #: .\templates\dashboards\admin_dashboard.html:85
+#: .\templates\dashboards\explorer_directory.html:64
 msgid "User Access"
 msgstr "उपयोगकर्ता की पहुंच"
 
@@ -735,8 +739,8 @@ msgid "No breed records found in the sacred directory."
 msgstr "पवित्र निर्देशिका में कोई नस्ल रिकॉर्ड नहीं मिला।"
 
 #: .\templates\dashboards\admin_dashboard.html:141
-msgid "Global Neural Feed"
-msgstr "वैश्विक तंत्रिका फ़ीड"
+msgid "Global Logs Feed"
+msgstr "ग्लोबल लॉग्स फ़ीड"
 
 #: .\templates\dashboards\admin_dashboard.html:144
 msgid "Live Traffic"
@@ -838,7 +842,7 @@ msgstr "कुल दृश्य"
 
 #: .\templates\dashboards\bulk_upload.html:9
 msgid "Bulk Upload Places"
-msgstr "थोक अपलोड स्थान"
+msgstr ""
 
 #: .\templates\dashboards\bulk_upload.html:13
 msgid "Instructions"
@@ -846,11 +850,11 @@ msgstr "निर्देश"
 
 #: .\templates\dashboards\bulk_upload.html:15
 msgid "Upload a"
-msgstr ""
+msgstr "एक अपलोड करें"
 
 #: .\templates\dashboards\bulk_upload.html:15
 msgid "file containing an array of place objects."
-msgstr ""
+msgstr "फ़ाइल जिसमें स्थान वस्तुओं की एक सरणी है।"
 
 #: .\templates\dashboards\bulk_upload.html:16
 msgid "Ensure mandatory fields are included"
@@ -858,23 +862,23 @@ msgstr "सुनिश्चित करें कि अनिवार्य
 
 #: .\templates\dashboards\bulk_upload.html:16
 msgid "and"
-msgstr ""
+msgstr "और"
 
 #: .\templates\dashboards\bulk_upload.html:22
 msgid "Expected JSON Structure"
-msgstr ""
+msgstr "अपेक्षित JSON संरचना"
 
 #: .\templates\dashboards\bulk_upload.html:46
 msgid "Click to select JSON file"
-msgstr ""
+msgstr "JSON फ़ाइल चुनने के लिए क्लिक करें"
 
 #: .\templates\dashboards\bulk_upload.html:47
 msgid "Max file size: 5MB"
-msgstr ""
+msgstr "अधिकतम फ़ाइल आकार: 5एमबी"
 
 #: .\templates\dashboards\bulk_upload.html:54
 msgid "Start Bulk Import"
-msgstr ""
+msgstr "थोक आयात प्रारंभ करें"
 
 #: .\templates\dashboards\bulk_upload.html:57
 msgid "Cancel"
@@ -940,6 +944,81 @@ msgstr "कोई लंबित डेटासेट आइटम नही�
 msgid "All AI inferences have been reviewed."
 msgstr "सभी एआई अनुमानों की समीक्षा की गई है।"
 
+#: .\templates\dashboards\explorer_directory.html:11
+msgid "Explorer"
+msgstr "एक्सप्लोरर"
+
+#: .\templates\dashboards\explorer_directory.html:11
+msgid "Directory"
+msgstr "निर्देशिका"
+
+#: .\templates\dashboards\explorer_directory.html:14
+msgid "Monitoring field agent activity & neural node status"
+msgstr "फ़ील्ड एजेंट गतिविधि और तंत्रिका नोड स्थिति की निगरानी करना"
+
+#: .\templates\dashboards\explorer_directory.html:19
+#: .\templates\partials\base_admin.html:112
+msgid "Command Center"
+msgstr "कमांड सेंटर"
+
+#: .\templates\dashboards\explorer_directory.html:32
+msgid "Total Nodes"
+msgstr "कुल नोड्स"
+
+#: .\templates\dashboards\explorer_directory.html:42
+msgid "Active 24h"
+msgstr "24 घंटे सक्रिय"
+
+#: .\templates\dashboards\explorer_directory.html:52
+msgid "System Version"
+msgstr ""
+
+#: .\templates\dashboards\explorer_directory.html:76
+msgid "Explorer Node"
+msgstr "एक्सप्लोरर नोड"
+
+#: .\templates\dashboards\explorer_directory.html:77
+msgid "Neural Activity"
+msgstr "तंत्रिका गतिविधि"
+
+#: .\templates\dashboards\explorer_directory.html:78
+msgid "Last Uplink"
+msgstr "अंतिम अपलिंक"
+
+#: .\templates\dashboards\explorer_directory.html:79
+#: .\templates\dashboards\user_directory.html:35
+msgid "Access Level"
+msgstr "पहुंच स्तर"
+
+#: .\templates\dashboards\explorer_directory.html:80
+#: .\templates\dashboards\user_directory.html:38
+msgid "Actions"
+msgstr "कार्रवाई"
+
+#: .\templates\dashboards\explorer_directory.html:99
+msgid "Inferences"
+msgstr "अनुमान"
+
+#: .\templates\dashboards\explorer_directory.html:107
+msgid "Root Admin"
+msgstr "रूट एडमिन"
+
+#: .\templates\dashboards\explorer_directory.html:109
+msgid "Field Agent"
+msgstr "फ़ील्ड एजेंट"
+
+#: .\templates\dashboards\explorer_directory.html:115
+msgid "Deactivate"
+msgstr "निष्क्रिय करें"
+
+#: .\templates\dashboards\explorer_directory.html:115
+msgid "Activate"
+msgstr "सक्रिय करें"
+
+#: .\templates\dashboards\explorer_directory.html:124
+msgid "No explorer nodes found in the current sector."
+msgstr "मौजूदा सेक्टर में कोई एक्सप्लोरर नोड नहीं मिला."
+
 #: .\templates\dashboards\user_directory.html:10
 msgid "Explorer Directory"
 msgstr "एक्सप्लोरर निर्देशिका"
@@ -952,13 +1031,13 @@ msgstr "यात्री की पहचान और पहुंच प्�
 msgid "Registered Travelers"
 msgstr "पंजीकृत यात्री"
 
+#: .\templates\dashboards\user_directory.html:26
+msgid "Explorers"
+msgstr "खोजकर्ता"
+
 #: .\templates\dashboards\user_directory.html:34
 msgid "Traveler"
 msgstr "यात्री"
-
-#: .\templates\dashboards\user_directory.html:35
-msgid "Access Level"
-msgstr "पहुंच स्तर"
 
 #: .\templates\dashboards\user_directory.html:36
 msgid "Join Date"
@@ -967,10 +1046,6 @@ msgstr "सम्मिलित होने की तिथि"
 #: .\templates\dashboards\user_directory.html:37
 msgid "Profile Status"
 msgstr "प्रोफ़ाइल स्थिति"
-
-#: .\templates\dashboards\user_directory.html:38
-msgid "Actions"
-msgstr "कार्रवाई"
 
 #: .\templates\dashboards\user_directory.html:59
 msgid "Site Admin"
@@ -1031,7 +1106,7 @@ msgstr "अज्ञात नमूना"
 
 #: .\templates\history\history_detail.html:55
 msgid "Category"
-msgstr "वर्ग"
+msgstr ""
 
 #: .\templates\history\history_detail.html:64
 msgid "Inference Date"
@@ -1105,7 +1180,7 @@ msgstr "पहला स्कैन प्रारंभ करें"
 
 #: .\templates\landing.html:5
 msgid "Welcome | Image-Based Breed Recognition System"
-msgstr "स्वागत है | छवि-आधारित नस्ल पहचान प्रणाली"
+msgstr "स्वागत है |छवि-आधारित नस्ल पहचान प्रणाली"
 
 #: .\templates\landing.html:14
 msgid "Next-Gen Agri-Tech Solution"
@@ -1130,8 +1205,8 @@ msgid ""
 "here."
 msgstr ""
 "किसानों और पशु चिकित्सकों के लिए एक एआई-संचालित मंच जो सिर्फ एक तस्वीर का "
-"उपयोग करके मवेशियों और भैंसों की नस्लों को पहचान सकता है। सटीक पशुधन प्रबंधन"
-" यहीं से शुरू होता है।"
+"उपयोग करके मवेशियों और भैंसों की नस्लों को पहचान सकता है।सटीक पशुधन प्रबंधन "
+"यहीं से शुरू होता है।"
 
 #: .\templates\landing.html:27
 msgid "Learn More"
@@ -1199,7 +1274,6 @@ msgstr "अभी पंजीकरण करें"
 
 #: .\templates\notifications\notification_list.html:4
 #: .\templates\notifications\notification_list.html:12
-#: .\templates\partials\base_user.html:80
 #: .\templates\profiles\profile_view.html:110
 msgid "Notifications"
 msgstr "सूचनाएं"
@@ -1243,75 +1317,63 @@ msgstr "आप सब फंस गए हैं!"
 msgid "Admin Core"
 msgstr "व्यवस्थापक कोर"
 
-#: .\templates\partials\base_admin.html:106
+#: .\templates\partials\base_admin.html:75
 msgid "Main Console"
 msgstr "मुख्य कंसोल"
 
-#: .\templates\partials\base_admin.html:111
+#: .\templates\partials\base_admin.html:79
 msgid "System Overview"
 msgstr "तंत्र अवलोकन"
 
-#: .\templates\partials\base_admin.html:116
+#: .\templates\partials\base_admin.html:84
 msgid "Breed Intelligence"
 msgstr "नस्ल बुद्धि"
 
-#: .\templates\partials\base_admin.html:121
+#: .\templates\partials\base_admin.html:89
 msgid "Inference Logs"
 msgstr "अनुमान लॉग"
 
-#: .\templates\partials\base_admin.html:126
-msgid "Communication"
-msgstr "संचार"
-
-#: .\templates\partials\base_admin.html:131
-msgid "Broadcast Center"
-msgstr "प्रसारण केंद्र"
-
-#: .\templates\partials\base_admin.html:139
+#: .\templates\partials\base_admin.html:97
 msgid "AI Engine"
 msgstr "एआई इंजन"
 
-#: .\templates\partials\base_admin.html:140
+#: .\templates\partials\base_admin.html:98
 msgid "Operational"
 msgstr "आपरेशनल"
 
-#: .\templates\partials\base_admin.html:146
+#: .\templates\partials\base_admin.html:104
 msgid "Exit Portal"
 msgstr "निकास पोर्टल"
 
-#: .\templates\partials\base_admin.html:155
-msgid "Command Center"
-msgstr "कमांड सेंटर"
-
-#: .\templates\partials\base_admin.html:158
+#: .\templates\partials\base_admin.html:113
 msgid "Real-time agricultural telemetry"
 msgstr "वास्तविक समय कृषि टेलीमेट्री"
 
-#: .\templates\partials\base_admin.html:165
+#: .\templates\partials\base_admin.html:142
 msgid "Root Access"
 msgstr "रूट एक्सेस"
 
-#: .\templates\partials\base_admin.html:179
+#: .\templates\partials\base_admin.html:164
 msgid "Hardware Accelerated Admin Layer"
 msgstr "हार्डवेयर त्वरित व्यवस्थापक परत"
 
-#: .\templates\partials\base_user.html:7
+#: .\templates\partials\base_user.html:8
 msgid "Farmer Portal"
 msgstr "किसान पोर्टल"
 
-#: .\templates\partials\base_user.html:64
+#: .\templates\partials\base_user.html:65
 msgid "Neural Portal"
 msgstr "तंत्रिका पोर्टल"
 
-#: .\templates\partials\base_user.html:72
+#: .\templates\partials\base_user.html:73
 msgid "Dashboard"
 msgstr "डैशबोर्ड"
 
-#: .\templates\partials\base_user.html:94
-msgid "Verified Node"
-msgstr "सत्यापित नोड"
+#: .\templates\partials\base_user.html:109
+msgid "Node"
+msgstr "नोड"
 
-#: .\templates\partials\base_user.html:119
+#: .\templates\partials\base_user.html:131
 msgid "Sustainable Precision Agriculture"
 msgstr "सतत परिशुद्धता कृषि"
 
@@ -1337,9 +1399,9 @@ msgid ""
 "monastery, travel routes through the Himalayas, or spiritual insights, I am "
 "here to guide you."
 msgstr ""
-"ताशी डेलेक! मैं आपका एआई वर्चुअल भिक्षु हूं। चाहे आप किसी मठ का इतिहास, "
-"हिमालय के माध्यम से यात्रा मार्ग, या आध्यात्मिक अंतर्दृष्टि की तलाश करें, "
-"मैं आपका मार्गदर्शन करने के लिए यहां हूं।"
+"ताशी डेलेक!मैं आपका एआई वर्चुअल भिक्षु हूं।चाहे आप किसी मठ का इतिहास, हिमालय"
+" के माध्यम से यात्रा मार्ग, या आध्यात्मिक अंतर्दृष्टि की तलाश करें, मैं आपका"
+" मार्गदर्शन करने के लिए यहां हूं।"
 
 #: .\templates\partials\chatbot_body.html:89
 msgid "Ask about monasteries, routes, or heritage..."
@@ -1355,7 +1417,7 @@ msgstr "मठ बुद्धि"
 
 #: .\templates\partials\chatbot_body.html:197
 msgid "Spiritual connection lost. Try again."
-msgstr "आध्यात्मिक संबंध टूट गया. पुनः प्रयास करें।"
+msgstr "आध्यात्मिक संबंध टूट गया.पुनः प्रयास करें।"
 
 #: .\templates\partials\lens_body.html:12
 msgid "Sacred"
@@ -1407,7 +1469,7 @@ msgstr "दृष्टि रीसेट करें"
 
 #: .\templates\partials\lens_body.html:144
 msgid "The vision is blurred. Check connection."
-msgstr "दृष्टि धुंधली है. कनेक्शन की जाँच करें."
+msgstr "दृष्टि धुंधली है.कनेक्शन की जाँच करें."
 
 #: .\templates\portal\about.html:14
 msgid "Neural Livestock"
@@ -1423,7 +1485,7 @@ msgid ""
 "the gap between traditional farming and computer vision, enabling instant "
 "breed identification for cattle and buffalo with scientific accuracy."
 msgstr ""
-"हमारा एआई-संचालित प्लेटफॉर्म सटीक कृषि के लिए इंजीनियर किया गया है। हम "
+"हमारा एआई-संचालित प्लेटफॉर्म सटीक कृषि के लिए इंजीनियर किया गया है।हम "
 "वैज्ञानिक सटीकता के साथ मवेशियों और भैंसों के लिए तत्काल नस्ल की पहचान को "
 "सक्षम करके पारंपरिक खेती और कंप्यूटर दृष्टि के बीच अंतर को पाटते हैं।"
 
@@ -1431,7 +1493,7 @@ msgstr ""
 msgid "System Capabilities"
 msgstr "सिस्टम क्षमताएँ"
 
-#: .\templates\portal\about.html:41 .\templates\portal\user_dashboard.html:106
+#: .\templates\portal\about.html:41
 msgid "Breed Identification"
 msgstr "नस्ल की पहचान"
 
@@ -1521,7 +1583,7 @@ msgid ""
 "Your proprietary livestock data and images are fully encrypted. We maintain "
 "zero-knowledge storage—your scans are visible only to you."
 msgstr ""
-"आपका मालिकाना पशुधन डेटा और छवियां पूरी तरह से एन्क्रिप्टेड हैं। हम "
+"आपका मालिकाना पशुधन डेटा और छवियां पूरी तरह से एन्क्रिप्टेड हैं।हम "
 "शून्य-ज्ञान भंडारण बनाए रखते हैं—आपके स्कैन केवल आपको दिखाई देते हैं।"
 
 #: .\templates\portal\about.html:156
@@ -1582,8 +1644,7 @@ msgstr "खारिज करना"
 
 #: .\templates\portal\admin_dataset.html:135
 msgid "Queue is clear. No training data requires verification."
-msgstr ""
-"कतार स्पष्ट है. किसी भी प्रशिक्षण डेटा को सत्यापन की आवश्यकता नहीं है।"
+msgstr "कतार स्पष्ट है.किसी भी प्रशिक्षण डेटा को सत्यापन की आवश्यकता नहीं है।"
 
 #: .\templates\portal\home.html:11
 msgid "Next-Gen Agriculture"
@@ -1603,7 +1664,7 @@ msgid ""
 "identify breeds, track your scan history, and explore our comprehensive "
 "breed library."
 msgstr ""
-"आपकी AI-संचालित पशुधन वर्गीकरण प्रणाली तैयार है। नस्लों की पहचान करने, अपने "
+"आपकी AI-संचालित पशुधन वर्गीकरण प्रणाली तैयार है।नस्लों की पहचान करने, अपने "
 "स्कैन इतिहास को ट्रैक करने और हमारी व्यापक नस्ल लाइब्रेरी का पता लगाने के "
 "लिए फ़ोटो अपलोड करें।"
 
@@ -1703,7 +1764,7 @@ msgstr "फ़ीचर मैपिंग"
 
 #: .\templates\portal\home.html:139
 msgid "AI analyzes horns, hump, and coat patterns"
-msgstr "एआई सींग, कूबड़ और कोट पैटर्न का विश्लेषण करता है"
+msgstr ""
 
 #: .\templates\portal\home.html:143
 msgid "Insight Delivery"
@@ -1727,85 +1788,108 @@ msgstr "पूर्ण साइड-प्रोफ़ाइल कैप्च
 
 #: .\templates\portal\home.html:164
 msgid "Focus on unique horn sets"
-msgstr "अद्वितीय हॉर्न सेट पर ध्यान दें"
+msgstr ""
 
 #: .\templates\portal\home.html:167
 msgid "Avoid crowded backgrounds"
 msgstr "भीड़-भाड़ वाली पृष्ठभूमि से बचें"
 
-#: .\templates\portal\user_dashboard.html:12
-#: .\templates\recognition\result.html:14
-msgid "Recognition"
-msgstr "मान्यता"
-
-#: .\templates\portal\user_dashboard.html:14
-msgid "Control Center Overview"
-msgstr "नियंत्रण केंद्र अवलोकन"
-
-#: .\templates\portal\user_dashboard.html:24
-msgid "Lifetime Scans"
-msgstr "लाइफटाइम स्कैन"
-
-#: .\templates\portal\user_dashboard.html:29
-msgid "Activity This Week"
-msgstr "इस सप्ताह की गतिविधि"
+#: .\templates\portal\user_dashboard.html:26
+msgid "Kamadhenu Intel"
+msgstr "Kamadhenu Intel"
 
 #: .\templates\portal\user_dashboard.html:34
-msgid "Breeds Identified"
-msgstr "नस्लों की पहचान की गई"
+msgid "Precision Livestock Node"
+msgstr "परिशुद्ध पशुधन नोड"
 
 #: .\templates\portal\user_dashboard.html:47
-msgid "Breed Encyclopedia"
-msgstr "नस्ल विश्वकोश"
+msgid "Total Logs"
+msgstr "कुल लॉग"
 
-#: .\templates\portal\user_dashboard.html:55
-msgid "History"
-msgstr "इतिहास"
+#: .\templates\portal\user_dashboard.html:50
+msgid "Historical Observations"
+msgstr "ऐतिहासिक अवलोकन"
 
-#: .\templates\portal\user_dashboard.html:56
-msgid "Scan Archives"
-msgstr "पुरालेख स्कैन करें"
+#: .\templates\portal\user_dashboard.html:58
+msgid "7-Day Cycle"
+msgstr "7-दिवसीय चक्र"
 
-#: .\templates\portal\user_dashboard.html:64
-msgid "Reports"
-msgstr "रिपोर्टों"
+#: .\templates\portal\user_dashboard.html:61
+msgid "Active Monitoring"
+msgstr "सक्रिय निगरानी"
 
-#: .\templates\portal\user_dashboard.html:78
-msgid "Launch AI Recognition"
-msgstr "एआई पहचान लॉन्च करें"
+#: .\templates\portal\user_dashboard.html:69
+msgid "Biodiversity"
+msgstr "जैव विविधता"
 
-#: .\templates\portal\user_dashboard.html:80
-#, python-format
+#: .\templates\portal\user_dashboard.html:72
+msgid "Breed Varieties Cataloged"
+msgstr "नस्ल किस्मों को सूचीबद्ध किया गया"
+
+#: .\templates\portal\user_dashboard.html:82
+msgid "The Library"
+msgstr "पुस्तकालय"
+
+#: .\templates\portal\user_dashboard.html:83
+msgid "Breed Archives"
+msgstr "नस्ल पुरालेख"
+
+#: .\templates\portal\user_dashboard.html:92
+msgid "Scan Logs"
+msgstr "लॉग स्कैन करें"
+
+#: .\templates\portal\user_dashboard.html:93
+msgid "Audit History"
+msgstr "लेखापरीक्षा इतिहास"
+
+#: .\templates\portal\user_dashboard.html:102
+msgid "Insights"
+msgstr "इनसाइट्स"
+
+#: .\templates\portal\user_dashboard.html:103
+msgid "Data Analytics"
+msgstr "डेटा विश्लेषण"
+
+#: .\templates\portal\user_dashboard.html:117
+msgid "Initialize AI Vision"
+msgstr "एआई विजन आरंभ करें"
+
+#: .\templates\portal\user_dashboard.html:119
 msgid ""
-"Upload cattle or buffalo images for instant breed analysis with 95%%+ "
-"accuracy."
+"Engage our vision-transformer models to analyze morphological traits. Upload"
+" cattle or buffalo imagery for real-time breed classification."
 msgstr ""
-"95%%+ सटीकता के साथ तत्काल नस्ल विश्लेषण के लिए मवेशी या भैंस की छवियां "
-"अपलोड करें।"
+"रूपात्मक लक्षणों का विश्लेषण करने के लिए हमारे दृष्टि-परिवर्तक मॉडल को "
+"संलग्न करें।वास्तविक समय नस्ल वर्गीकरण के लिए मवेशी या भैंस की छवि अपलोड "
+"करें।"
 
-#: .\templates\portal\user_dashboard.html:86
-msgid "Start Scan"
-msgstr "स्कैन शुरू करें"
+#: .\templates\portal\user_dashboard.html:125
+msgid "Scan Now"
+msgstr "अब स्कैन करें"
 
-#: .\templates\portal\user_dashboard.html:94
-msgid "Recent Neural Scans"
-msgstr "हाल ही में तंत्रिका स्कैन"
+#: .\templates\portal\user_dashboard.html:135
+msgid "Recent Field Identifications"
+msgstr "हालिया फ़ील्ड पहचान"
 
-#: .\templates\portal\user_dashboard.html:98
-msgid "View Full Archive"
-msgstr "पूर्ण पुरालेख देखें"
+#: .\templates\portal\user_dashboard.html:138
+msgid "Access Archive"
+msgstr "पुरालेख तक पहुंचें"
 
-#: .\templates\portal\user_dashboard.html:108
-msgid "AI Confidence"
-msgstr "एआई आत्मविश्वास"
+#: .\templates\portal\user_dashboard.html:146
+msgid "Specimen / Breed"
+msgstr "नमूना/नस्ल"
 
-#: .\templates\portal\user_dashboard.html:109
-msgid "Date"
-msgstr "तारीख"
+#: .\templates\portal\user_dashboard.html:148
+msgid "AI Assurance"
+msgstr "एआई बीमा"
 
-#: .\templates\portal\user_dashboard.html:142
-msgid "No system activity detected yet."
-msgstr "अभी तक कोई सिस्टम गतिविधि नहीं पाई गई."
+#: .\templates\portal\user_dashboard.html:149
+msgid "Logged Date"
+msgstr "लॉग दिनांक"
+
+#: .\templates\portal\user_dashboard.html:197
+msgid "No data logs detected in this node."
+msgstr "इस नोड में कोई डेटा लॉग नहीं पाया गया।"
 
 #: .\templates\profiles\profile_edit.html:12
 msgid "Edit Profile"
@@ -1830,7 +1914,7 @@ msgstr "फ़ोन नंबर"
 
 #: .\templates\profiles\profile_edit.html:55
 msgid "+91 00000 00000"
-msgstr "+91 00000 00000"
+msgstr ""
 
 #: .\templates\profiles\profile_edit.html:61
 msgid "Farm Location"
@@ -1910,6 +1994,10 @@ msgid "Secure Logout"
 msgstr "सुरक्षित लॉगआउट"
 
 #: .\templates\recognition\result.html:14
+msgid "Recognition"
+msgstr "मान्यता"
+
+#: .\templates\recognition\result.html:14
 msgid "Result"
 msgstr "परिणाम"
 
@@ -1941,7 +2029,7 @@ msgid ""
 "            "
 msgstr ""
 "%(breed)s को विशेष रूप से इसकी विशिष्ट भौतिक विशेषताओं और पर्यावरणीय अनुकूलन"
-" क्षमता के लिए पहचाना जाता है। पूर्ण विवरण के लिए लाइब्रेरी की जाँच करें।"
+" क्षमता के लिए पहचाना जाता है।पूर्ण विवरण के लिए लाइब्रेरी की जाँच करें।"
 
 #: .\templates\recognition\upload.html:14
 #: .\templates\registration\password_reset_email.html:10
@@ -1969,20 +2057,20 @@ msgstr ""
 "करें।"
 
 #: .\templates\recognition\upload.html:48
-msgid "Open Camera"
-msgstr "कैमरा खोलें"
+msgid "Camera"
+msgstr "कैमरा"
 
 #: .\templates\recognition\upload.html:49
-msgid "Capture a new photo from the field"
-msgstr "फ़ील्ड से एक नया फ़ोटो कैप्चर करें"
+msgid "New Photo"
+msgstr "नई तस्वीर"
 
 #: .\templates\recognition\upload.html:58
-msgid "Browse Gallery"
-msgstr "गैलरी ब्राउज़ करें"
+msgid "Gallery"
+msgstr "गैलरी"
 
 #: .\templates\recognition\upload.html:59
-msgid "Select an existing image from storage"
-msgstr "भंडारण से एक मौजूदा छवि का चयन करें"
+msgid "Upload File"
+msgstr "फ़ाइल अपलोड करें"
 
 #: .\templates\recognition\upload.html:76
 msgid "Analyzing Breed"
@@ -2017,7 +2105,7 @@ msgid ""
 "Your security credentials have been successfully re-configured. The access "
 "portal is ready for re-authentication."
 msgstr ""
-"आपके सुरक्षा क्रेडेंशियल सफलतापूर्वक पुन: कॉन्फ़िगर कर दिए गए हैं. एक्सेस "
+"आपके सुरक्षा क्रेडेंशियल सफलतापूर्वक पुन: कॉन्फ़िगर कर दिए गए हैं.एक्सेस "
 "पोर्टल पुनः प्रमाणीकरण के लिए तैयार है।"
 
 #: .\templates\registration\password_reset_complete.html:26
@@ -2093,8 +2181,8 @@ msgid ""
 "Check your inbox for the recovery email. The system has dispatched reset "
 "instructions to your registered account email."
 msgstr ""
-"पुनर्प्राप्ति ईमेल के लिए अपना इनबॉक्स जांचें। सिस्टम ने आपके पंजीकृत खाते "
-"के ईमेल पर रीसेट निर्देश भेज दिए हैं।"
+"पुनर्प्राप्ति ईमेल के लिए अपना इनबॉक्स जांचें।सिस्टम ने आपके पंजीकृत खाते के"
+" ईमेल पर रीसेट निर्देश भेज दिए हैं।"
 
 #: .\templates\registration\password_reset_done.html:24
 msgid ""
@@ -2153,18 +2241,18 @@ msgid ""
 "remains secure and no changes have been made."
 msgstr ""
 "यदि आपने इस परिवर्तन का अनुरोध नहीं किया है, तो कृपया इस ईमेल को अनदेखा "
-"करें। आपका खाता सुरक्षित रहता है और कोई परिवर्तन नहीं किया गया है."
+"करें।आपका खाता सुरक्षित रहता है और कोई परिवर्तन नहीं किया गया है."
 
 #: .\templates\registration\password_reset_email.html:61
 #, python-format
 msgid ""
 "\n"
-"                System Core,<br>\n"
-"                The %(site_name)s Technical Team\n"
+"System Core,<br>\n"
+"The %(site_name)s Technical Team\n"
 "                "
 msgstr ""
 "सिस्टम कोर,<br>\n"
-"                %(site_name)s तकनीकी टीम"
+"%(site_name)s तकनीकी टीम"
 
 #: .\templates\registration\password_reset_form.html:4
 msgid "Account Recovery"
