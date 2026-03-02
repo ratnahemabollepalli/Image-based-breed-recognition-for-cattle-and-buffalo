@@ -3,14 +3,42 @@ from django.contrib.auth import views as auth_views
 from .views import login_view, logout_view, signup_view, verify_otp_view
 
 urlpatterns = [
-    # Custom Authentication & OTP Flow (Verified in Batch 1 & 2 Extraction)
-    path('login/', login_view, name='login'), 
-    path('signup/', signup_view, name='signup'), 
-    path('logout/', logout_view, name='logout'), 
-    path('verify-otp/', verify_otp_view, name='verify_otp'),
+# custom auth
+path('login/', login_view, name='login'),
+path('signup/', signup_view, name='signup'),
+path('logout/', logout_view, name='logout'),
+path('verify-otp/', verify_otp_view, name='verify_otp'),
 
-    # Password Reset Logic (Required for B.Tech academic completeness)
-    # This single line handles password_reset, password_reset_done, etc.
-    # It will automatically look for the files in your 'templates/registration' folder
-    path('', include('django.contrib.auth.urls')), 
+# ✅ PASSWORD RESET (HTML enabled)
+path(
+    'password_reset/',
+    auth_views.PasswordResetView.as_view(
+        template_name='registration/password_reset_form.html',
+        email_template_name='registration/password_reset_email.html',
+        html_email_template_name='registration/password_reset_email.html',  # ⭐ CRITICAL
+    ),
+    name='password_reset'
+),
+path(
+    'password_reset/done/',
+    auth_views.PasswordResetDoneView.as_view(
+        template_name='registration/password_reset_done.html'
+    ),
+    name='password_reset_done'
+),
+path(
+    'reset/<uidb64>/<token>/',
+    auth_views.PasswordResetConfirmView.as_view(
+        template_name='registration/password_reset_confirm.html'
+    ),
+    name='password_reset_confirm'
+),
+path(
+    'reset/done/',
+    auth_views.PasswordResetCompleteView.as_view(
+        template_name='registration/password_reset_complete.html'
+    ),
+    name='password_reset_complete'
+),
+
 ]
