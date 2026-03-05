@@ -37,6 +37,7 @@
         <form method="post" enctype="multipart/form-data" class="space-y-10">
             {% csrf_token %}
 
+            <!-- Basic Information -->
             <div>
                 <div class="flex items-center gap-3 mb-6">
                     <div class="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center">
@@ -64,6 +65,8 @@
 
             <hr class="border-slate-100">
 
+            <!-- Visual Assets -->
+            <!-- Visual Assets -->
             <div>
                 <div class="flex items-center gap-3 mb-6">
                     <div class="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center">
@@ -76,30 +79,40 @@
                     <label class="block text-[12px] font-black uppercase tracking-widest text-slate-400 ml-1">
                         {% trans "Thumbnail Identity Image" %}
                     </label>
-                    <div class="relative border-2 border-dashed border-purple-200 rounded-[1.5rem] p-10 text-center hover:border-purple-400 hover:bg-purple-50/50 transition-all group">
-                        <div class="bg-purple-100 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                            <i class="fa-solid fa-cloud-arrow-up text-2xl text-purple-600"></i>
+
+                    <div id="uploadBox"
+                        class="relative border-2 border-dashed border-purple-200 rounded-[1.5rem] p-10 text-center hover:border-purple-400 hover:bg-purple-50/50 transition-all cursor-pointer">
+
+                        <!-- Django File Input -->
+                        {{ form.thumbnail }}
+
+                        <!-- Preview Image -->
+                        <img id="previewImage"
+                            src=""
+                            class="hidden mx-auto mb-4 rounded-xl max-h-48 object-cover shadow">
+
+                        <!-- Upload UI -->
+                        <div id="uploadPlaceholder">
+                            <div class="bg-purple-100 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fa-solid fa-cloud-arrow-up text-2xl text-purple-600"></i>
+                            </div>
+
+                            <p class="text-sm font-bold text-slate-700">
+                                {% trans "Click to browse or drag and drop" %}
+                            </p>
+
+                            <p class="text-[12px] text-slate-400 mt-1 uppercase tracking-widest">
+                                {% trans "High resolution JPG/PNG preferred" %}
+                            </p>
                         </div>
-                        <p class="text-sm font-bold text-slate-700">{% trans "Click to browse or drag and drop" %}</p>
-                        <p class="text-[12px] text-slate-400 mt-1 uppercase tracking-widest">{% trans "High resolution JPG/PNG preferred" %}</p>
-                        
-                        <div class="mt-4 flex justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                             {{ form.thumbnail }}
-                        </div>
-                        <style>
-                            input[type="file"] {
-                                position: absolute;
-                                inset: 0;
-                                opacity: 0;
-                                cursor: pointer;
-                            }
-                        </style>
+
                     </div>
                 </div>
             </div>
 
             <hr class="border-slate-100">
 
+            <!-- Characteristics -->
             <div>
                 <div class="flex items-center gap-3 mb-6">
                     <div class="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center">
@@ -135,6 +148,7 @@
                     <label class="block text-[12px] font-black uppercase tracking-widest text-slate-400 ml-1">
                         {% trans "External Reference Video Link" %}
                     </label>
+
                     <div class="relative">
                         <i class="fa-brands fa-youtube absolute left-4 top-1/2 -translate-y-1/2 text-red-500"></i>
                         <div class="pl-10">
@@ -144,22 +158,30 @@
                 </div>
             </div>
 
+            <!-- Visibility -->
             <div class="bg-slate-50 p-6 rounded-2xl flex items-center justify-between border border-slate-100">
                 <div class="flex items-center gap-4">
                     <div class="p-2 bg-white rounded-lg shadow-sm">
                         <i class="fa-solid fa-eye text-emerald-500"></i>
                     </div>
                     <div>
-                        <p class="text-xs font-bold text-slate-700 uppercase tracking-wider">{% trans "Visibility Status" %}</p>
-                        <p class="text-[12px] text-slate-400 font-medium">{% trans "Toggle if this breed is visible to AI recognition system" %}</p>
+                        <p class="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                            {% trans "Visibility Status" %}
+                        </p>
+                        <p class="text-[12px] text-slate-400 font-medium">
+                            {% trans "Toggle if this breed is visible to AI recognition system" %}
+                        </p>
                     </div>
                 </div>
+
                 <div class="scale-125 mr-4">
                     {{ form.is_active }}
                 </div>
             </div>
 
+            <!-- Buttons -->
             <div class="flex items-center justify-end gap-6 pt-6">
+
                 <a href="{% url 'breeds:admin_breed_manage' %}"
                    class="text-xs font-bold uppercase tracking-[0.2em] text-slate-400 hover:text-slate-900 transition-colors">
                     {% trans "Discard Changes" %}
@@ -170,35 +192,75 @@
                     <i class="fa-solid fa-floppy-disk"></i>
                     {% if edit_mode %}{% trans "Update Breed" %}{% else %}{% trans "Commit to Database" %}{% endif %}
                 </button>
+
             </div>
 
         </form>
 
     </div>
+
 </div>
 
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const fileInput = document.querySelector('input[type="file"]');
+    const preview = document.getElementById("previewImage");
+    const placeholder = document.getElementById("uploadPlaceholder");
+
+    if(fileInput){
+        fileInput.addEventListener("change", function(e){
+
+            const file = e.target.files[0];
+
+            if(!file) return;
+
+            const reader = new FileReader();
+
+            reader.onload = function(event){
+                preview.src = event.target.result;
+                preview.classList.remove("hidden");
+                placeholder.style.display = "none";
+            };
+
+            reader.readAsDataURL(file);
+        });
+    }
+
+});
+</script>
+
 <style>
-    input[type="text"], input[type="email"], select, textarea {
-        width: 100%;
-        padding: 0.875rem 1.25rem;
-        background-color: #f8fafc;
-        border: 1px solid #e2e8f0;
-        border-radius: 1rem;
-        font-weight: 500;
-        color: #1e293b;
-        transition: all 0.3s ease;
-        outline: none;
-    }
 
-    input:focus, select:focus, textarea:focus {
-        border-color: #7C3AED;
-        background-color: white;
-        box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.1);
-    }
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+    width: 100%;
+    padding: 0.875rem 1.25rem;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+    font-weight: 500;
+    color: #1e293b;
+    transition: all 0.3s ease;
+    outline: none;
+}
 
-    textarea {
-        min-height: 120px;
-    }
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #7C3AED;
+    background-color: white;
+    box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.1);
+}
+
+textarea {
+    min-height: 120px;
+}
+
+
+
 </style>
 
 {% endblock %}

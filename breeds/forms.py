@@ -45,7 +45,7 @@ class BreedForm(forms.ModelForm):
                 }),
 
                 'thumbnail': forms.ClearableFileInput(attrs={
-                    'class': 'hidden'  # hidden because you are using custom upload UI
+                        'class': 'absolute inset-0 w-full h-full opacity-0 cursor-pointer'
                 }),
 
                 'description': forms.Textarea(attrs={

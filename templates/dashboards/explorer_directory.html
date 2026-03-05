@@ -76,8 +76,8 @@
                             <th class="px-8 py-5">{% translate "Explorer Node" %}</th>
                             <th class="px-8 py-5">{% translate "Neural Activity" %}</th>
                             <th class="px-8 py-5">{% translate "Last Uplink" %}</th>
-                            <th class="px-8 py-5">{% translate "Access Level" %}</th>
-                            <th class="px-8 py-5 text-right">{% translate "Actions" %}</th>
+                            <!-- <th class="px-8 py-5">{% translate "Access Level" %}</th> -->
+                            <!-- <th class="px-8 py-5 text-right">{% translate "Actions" %}</th> -->
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-50">
@@ -109,13 +109,13 @@
                                     <span class="text-[9px] font-black text-slate-400 uppercase">{% translate "Field Agent" %}</span>
                                 {% endif %}
                             </td>
-                            <td class="px-8 py-6 text-right">
+                            <!-- <td class="px-8 py-6 text-right">
                                 {% if not explorer.is_superuser %}
                                 <a href="{% url 'portal:toggle_user' explorer.id %}" class="px-5 py-2 {% if explorer.is_active %}bg-slate-900 text-white{% else %}bg-emerald-500 text-white{% endif %} rounded-lg text-[9px] font-black uppercase tracking-widest hover:shadow-lg transition-all">
                                     {% if explorer.is_active %}{% translate "Deactivate" %}{% else %}{% translate "Activate" %}{% endif %}
                                 </a>
                                 {% endif %}
-                            </td>
+                            </td> -->
                         </tr>
                         {% empty %}
                         <tr>

@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-
+DOMAIN = "127.0.0.1:8000"
 # ---------------- SECURITY ----------------
 SECRET_KEY = 'django-insecure-change-this-later'
 DEBUG = True

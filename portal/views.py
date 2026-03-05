@@ -182,25 +182,26 @@ def explorer_directory_view(request):
     Calculates activity stats and lists all system nodes (users).
     """
     User = get_user_model()
-    
-    # Fetch all users and count their individual BreedScans
+
     explorers = User.objects.annotate(
-        scan_count=Count('breedscan')
+        scan_count=Count('scans')   # FIXED HERE
     ).order_by('-date_joined')
 
     context = {
         'explorers': explorers,
         'total_explorers': explorers.count(),
-        # Count users who logged in within the last 24 hours
+
         'active_nodes': explorers.filter(
             last_login__gte=timezone.now() - timedelta(days=1)
         ).count(),
+
         'header_title': "Explorer Directory",
         'system_status': 'Operational',
         'model_version': 'v3.2.1-Quantum'
     }
-    
-    return render(request, 'portal/explorer_directory.html', context)
+
+    return render(request, 'dashboards/explorer_directory.html', context)
+
 
 # Add this under the "USER PORTAL" section
 @login_required
